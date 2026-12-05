@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="32" viewBox="0 0 40 32">
+<style>.c-outline{fill:#12171e}.c-med_trim{fill:#8fa0a8}.c-med_body{fill:#cfd8dc}.c-cloth_white{fill:#dde3d5}.c-steel_mid{fill:#344457}.c-med_red{fill:#d94343}</style><rect class="c-outline" x="2" y="2" width="36" height="28" rx="2" />
+  <rect class="c-med_trim" x="4" y="4" width="32" height="24" rx="1" />
+  <rect class="c-med_body" x="6" y="6" width="28" height="20" rx="1" />
+  <rect class="c-cloth_white" x="8" y="8" width="24" height="16" />
+  <rect class="c-steel_mid" x="4" y="9" width="3" height="4" />
+  <rect class="c-steel_mid" x="4" y="19" width="3" height="4" />
+  <rect class="c-steel_mid" x="33" y="9" width="3" height="4" />
+  <rect class="c-steel_mid" x="33" y="19" width="3" height="4" />
+  <rect class="c-med_red" x="18" y="10" width="4" height="12" />
+  <rect class="c-med_red" x="14" y="14" width="12" height="4" />
+</svg>

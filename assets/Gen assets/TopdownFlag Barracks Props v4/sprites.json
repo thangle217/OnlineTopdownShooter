@@ -1,0 +1,106 @@
+[
+  {
+    "id": "barracks-mat",
+    "image": "sprites/barracks-mat.png",
+    "size_px": [
+      56,
+      30
+    ],
+    "anchor_px": [
+      28,
+      15
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "camp-cot",
+    "image": "sprites/camp-cot.png",
+    "size_px": [
+      30,
+      54
+    ],
+    "anchor_px": [
+      15,
+      27
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "bedroll",
+    "image": "sprites/bedroll.png",
+    "size_px": [
+      31,
+      18
+    ],
+    "anchor_px": [
+      15,
+      9
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "locker",
+    "image": "sprites/locker.png",
+    "size_px": [
+      39,
+      31
+    ],
+    "anchor_px": [
+      19,
+      15
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "briefing-table",
+    "image": "sprites/briefing-table.png",
+    "size_px": [
+      52,
+      38
+    ],
+    "anchor_px": [
+      26,
+      19
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "kit-bag",
+    "image": "sprites/kit-bag.png",
+    "size_px": [
+      35,
+      28
+    ],
+    "anchor_px": [
+      17,
+      14
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "blanket-stack",
+    "image": "sprites/blanket-stack.png",
+    "size_px": [
+      33,
+      25
+    ],
+    "anchor_px": [
+      16,
+      12
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "equipment-mat",
+    "image": "sprites/equipment-mat.png",
+    "size_px": [
+      48,
+      48
+    ],
+    "anchor_px": [
+      24,
+      24
+    ],
+    "art_source": "host_image"
+  }
+]

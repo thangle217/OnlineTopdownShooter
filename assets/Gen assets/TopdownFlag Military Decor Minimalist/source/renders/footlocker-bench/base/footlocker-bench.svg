@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="30" viewBox="0 0 52 30">
+<style>.c-outline{fill:#12171e}.c-steel_dark{fill:#1d2733}.c-olive_dark{fill:#3b492d}.c-olive_mid{fill:#53653f}.c-steel_light{fill:#6784a1}.c-warn_yellow{fill:#e0b341}.c-steel_mid{fill:#344457}.c-wood_dark{fill:#4e3927}.c-wood_mid{fill:#72553a}.c-wood_light{fill:#967350}</style><rect class="c-outline" x="2" y="2" width="48" height="26" rx="2" />
+  <rect class="c-steel_dark" x="4" y="4" width="44" height="11" />
+  <rect class="c-olive_dark" x="5" y="5" width="26" height="9" />
+  <rect class="c-olive_mid" x="7" y="6" width="22" height="7" />
+  <rect class="c-steel_light" x="11" y="5" width="2" height="9" />
+  <rect class="c-steel_light" x="23" y="5" width="2" height="9" />
+  <rect class="c-warn_yellow" x="16" y="12" width="4" height="2" />
+  <rect class="c-steel_mid" x="33" y="5" width="14" height="9" />
+  <rect class="c-steel_light" x="35" y="7" width="10" height="5" />
+  <rect class="c-wood_dark" x="4" y="17" width="44" height="9" />
+  <rect class="c-wood_mid" x="6" y="18" width="40" height="3" />
+  <rect class="c-wood_light" x="6" y="22" width="40" height="3" />
+  <rect class="c-steel_light" x="9" y="17" width="3" height="9" />
+  <rect class="c-steel_light" x="40" y="17" width="3" height="9" />
+</svg>

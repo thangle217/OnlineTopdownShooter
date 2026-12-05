@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/combat/gun.gd" id="1_gun"]
+[ext_resource type="PackedScene" path="res://game/combat/projectile.tscn" id="2_projectile"]
+[ext_resource type="PackedScene" path="res://game/combat/surface_impact.tscn" id="3_impact"]
+[ext_resource type="Resource" path="res://game/combat/pistols/standard_pistol.tres" id="4_example"]
+
+[node name="Gun" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_gun")
+definition = ExtResource("4_example")
+projectile_scene = ExtResource("2_projectile")
+impact_scene = ExtResource("3_impact")
+
+[node name="HeldArt" type="Sprite2D" parent="."]
+centered = false
+
+[node name="Muzzle" type="Marker2D" parent="."]
+
+[node name="ShotTimer" type="Timer" parent="."]
+process_callback = 0
+one_shot = true
+
+[node name="ReloadTimer" type="Timer" parent="."]
+process_callback = 0
+one_shot = true

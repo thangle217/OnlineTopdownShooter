@@ -1,0 +1,314 @@
+[
+  {
+    "id": "olive-crate",
+    "image": "military/olive-crate.png",
+    "size_px": [
+      38,
+      28
+    ],
+    "anchor_px": [
+      19,
+      14
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "bridge-crate",
+    "image": "military/bridge-crate.png",
+    "size_px": [
+      42,
+      26
+    ],
+    "anchor_px": [
+      21,
+      13
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "open-supply-crate",
+    "image": "military/open-supply-crate.png",
+    "size_px": [
+      38,
+      30
+    ],
+    "anchor_px": [
+      19,
+      15
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "wood-crate-cluster",
+    "image": "military/wood-crate-cluster.png",
+    "size_px": [
+      42,
+      41
+    ],
+    "anchor_px": [
+      21,
+      20
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "armory-table",
+    "image": "military/armory-table.png",
+    "size_px": [
+      58,
+      45
+    ],
+    "anchor_px": [
+      29,
+      22
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "grenade-tray",
+    "image": "military/grenade-tray.png",
+    "size_px": [
+      36,
+      24
+    ],
+    "anchor_px": [
+      18,
+      12
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "radio-table",
+    "image": "military/radio-table.png",
+    "size_px": [
+      48,
+      39
+    ],
+    "anchor_px": [
+      24,
+      19
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "canvas-kit",
+    "image": "military/canvas-kit.png",
+    "size_px": [
+      40,
+      32
+    ],
+    "anchor_px": [
+      20,
+      16
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "drums",
+    "image": "military/drums.png",
+    "size_px": [
+      34,
+      32
+    ],
+    "anchor_px": [
+      17,
+      16
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "sandbag-cover",
+    "image": "military/sandbag-cover.png",
+    "size_px": [
+      48,
+      33
+    ],
+    "anchor_px": [
+      24,
+      16
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "toolbox",
+    "image": "military/toolbox.png",
+    "size_px": [
+      28,
+      16
+    ],
+    "anchor_px": [
+      14,
+      8
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "spool",
+    "image": "military/spool.png",
+    "size_px": [
+      32,
+      32
+    ],
+    "anchor_px": [
+      16,
+      16
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "broadleaf-round",
+    "image": "nature/broadleaf-round.png",
+    "size_px": [
+      54,
+      53
+    ],
+    "anchor_px": [
+      27,
+      26
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "broadleaf-irregular",
+    "image": "nature/broadleaf-irregular.png",
+    "size_px": [
+      58,
+      56
+    ],
+    "anchor_px": [
+      29,
+      28
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "pine-canopy",
+    "image": "nature/pine-canopy.png",
+    "size_px": [
+      51,
+      54
+    ],
+    "anchor_px": [
+      25,
+      27
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "scrub-bush",
+    "image": "nature/scrub-bush.png",
+    "size_px": [
+      32,
+      26
+    ],
+    "anchor_px": [
+      16,
+      13
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "rock-pair",
+    "image": "nature/rock-pair.png",
+    "size_px": [
+      36,
+      24
+    ],
+    "anchor_px": [
+      18,
+      12
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "sandstone-boulder",
+    "image": "nature/sandstone-boulder.png",
+    "size_px": [
+      33,
+      29
+    ],
+    "anchor_px": [
+      16,
+      14
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "pebbles",
+    "image": "nature/pebbles.png",
+    "size_px": [
+      26,
+      24
+    ],
+    "anchor_px": [
+      13,
+      12
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "marble-rubble",
+    "image": "nature/marble-rubble.png",
+    "size_px": [
+      37,
+      30
+    ],
+    "anchor_px": [
+      18,
+      15
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "dry-grass",
+    "image": "nature/dry-grass.png",
+    "size_px": [
+      25,
+      22
+    ],
+    "anchor_px": [
+      12,
+      11
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "reeds",
+    "image": "nature/reeds.png",
+    "size_px": [
+      23,
+      25
+    ],
+    "anchor_px": [
+      11,
+      12
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "dirt-patch",
+    "image": "nature/dirt-patch.png",
+    "size_px": [
+      47,
+      31
+    ],
+    "anchor_px": [
+      23,
+      15
+    ],
+    "art_source": "host_image"
+  },
+  {
+    "id": "silt-patch",
+    "image": "nature/silt-patch.png",
+    "size_px": [
+      45,
+      28
+    ],
+    "anchor_px": [
+      22,
+      14
+    ],
+    "art_source": "host_image"
+  }
+]

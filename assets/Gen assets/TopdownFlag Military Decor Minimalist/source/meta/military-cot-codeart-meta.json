@@ -1,0 +1,135 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "svg_render.py",
+  "spec_sha256": "9f571e754689a202c5ab94f088169447868257097becfa26e580d1c493b258a3",
+  "renderer": {
+    "backend": "chrome",
+    "name": "chrome",
+    "version": "158.0.8127.89",
+    "zoom": 4,
+    "size": [
+      224,
+      128
+    ]
+  },
+  "palette": {
+    "colors": {
+      "outline": "#12171e",
+      "steel_dark": "#1d2733",
+      "steel_mid": "#344457",
+      "steel_light": "#6784a1",
+      "steel_hi": "#9cb8d4",
+      "olive_dark": "#3b492d",
+      "olive_mid": "#53653f",
+      "olive_light": "#758c5b",
+      "wood_dark": "#4e3927",
+      "wood_mid": "#72553a",
+      "wood_light": "#967350",
+      "cloth_dark": "#4a4e45",
+      "cloth_light": "#b6bca8",
+      "cloth_white": "#dde3d5",
+      "med_body": "#cfd8dc",
+      "med_trim": "#8fa0a8",
+      "med_red": "#d94343",
+      "warn_yellow": "#e0b341",
+      "blue_team": "#3fa7ff",
+      "red_team": "#f05650",
+      "paper_map": "#c8bf9b",
+      "sand_map": "#b29a68",
+      "water_map": "#2b7e92"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "base/military-cot.svg",
+      "sha256": "f1e7ca0e838b40da1effeeafd7761419235452ccdd54b9913872ede98b4113b8",
+      "bytes": 1288
+    },
+    {
+      "path": "base/military-cot.png",
+      "sha256": "3132752fdeaeb9d87e5a8064bbdbcde6b7bb5a220a60a82c222a3125fc29fcb6",
+      "bytes": 1540
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "svg_render.py render: every variant's compiled SVG passed codeart_core.lint_portable_svg (portable profile) before rasterizing",
+    "notProven": [
+      "Appearance, readability and appeal; look at the PNGs at game size.",
+      "Agreement with other renderers on this machine; run svg_render.py doctor (renders are bit-exact only for the recorded renderer version).",
+      "That the art matches the brief and the intent of the SVG.",
+      "Pixel gates: vector renders are anti-aliased by design, so partial alpha and colours outside the palette are expected and not checked (render with --crisp for pixel art)."
+    ],
+    "checks": [
+      {
+        "id": "lint",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0,
+        "profile": "portable"
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../../../../../../.tools/topdownflag-minimal-decor/military-cot.svg",
+        "sha256": "9f571e754689a202c5ab94f088169447868257097becfa26e580d1c493b258a3",
+        "bytes": 1060
+      },
+      {
+        "path": "../../../../../../../../.tools/topdownflag-minimal-decor/palette.json",
+        "sha256": "ca9360918c1f5f292bdddb2813cc80ab4c6f65bfb7b908a906ad1e0ca8eff270",
+        "bytes": 696
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/military-cot.svg",
+        "sha256": "f1e7ca0e838b40da1effeeafd7761419235452ccdd54b9913872ede98b4113b8",
+        "bytes": 1288
+      },
+      {
+        "path": "base/military-cot.png",
+        "sha256": "3132752fdeaeb9d87e5a8064bbdbcde6b7bb5a220a60a82c222a3125fc29fcb6",
+        "bytes": 1540
+      }
+    ],
+    "tool": {
+      "name": "svg_render.py render",
+      "version": "0.6.0"
+    }
+  },
+  "svg": {
+    "mode": "vector",
+    "profile": "portable",
+    "zoom": 4,
+    "canvas": [
+      56,
+      32
+    ],
+    "anchor_px": null,
+    "palette_source": "file",
+    "variants": {
+      "base": "base"
+    },
+    "images": [
+      {
+        "variant": "base",
+        "file": "base/military-cot.png",
+        "scale": 4,
+        "size": [
+          224,
+          128
+        ],
+        "anchor_px": null,
+        "visible": 23264,
+        "partial_alpha": 60,
+        "off_palette": 154,
+        "colors": 75
+      }
+    ]
+  }
+}

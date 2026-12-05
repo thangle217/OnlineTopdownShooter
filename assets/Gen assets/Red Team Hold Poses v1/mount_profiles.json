@@ -1,0 +1,97 @@
+[
+  {
+    "pose": "MachineGun",
+    "file": "Terrorist_MachineGun_KhungCamSung1.png",
+    "hero_template": "Hero_MachineGun_KhungCamSung1.png",
+    "size": [
+      64,
+      64
+    ],
+    "facing": "+Y",
+    "body_pivot_px": [
+      32,
+      32
+    ],
+    "weapon_top_left_px": [
+      23,
+      38
+    ],
+    "alpha_sha256": "91f4064feda8e8f3512d95c4d2383d26b7619629947e0b4c24ff33977dd38313"
+  },
+  {
+    "pose": "GrenadeLauncher",
+    "file": "Terrorist_GrenadeLauncher_KhungCamSung2.png",
+    "hero_template": "Hero_GrenadeLauncher_KhungCamSung2.png",
+    "size": [
+      64,
+      64
+    ],
+    "facing": "+Y",
+    "body_pivot_px": [
+      32,
+      32
+    ],
+    "weapon_top_left_px": [
+      20,
+      15
+    ],
+    "alpha_sha256": "00d39471ffd763caa71370a9551ddda549bdd4499c43edf7d559b26f16b6eb23"
+  },
+  {
+    "pose": "Flamethrower",
+    "file": "Terrorist_Flamethrower_KhungCamSung3.png",
+    "hero_template": "Hero_Flamethrower_KhungCamSung3.png",
+    "size": [
+      64,
+      64
+    ],
+    "facing": "+Y",
+    "body_pivot_px": [
+      32,
+      32
+    ],
+    "weapon_top_left_px": [
+      23,
+      19
+    ],
+    "alpha_sha256": "91f4064feda8e8f3512d95c4d2383d26b7619629947e0b4c24ff33977dd38313"
+  },
+  {
+    "pose": "Pistol",
+    "file": "Terrorist_Pistol_KhungCamSung4.png",
+    "hero_template": "Hero_Pistol_KhungCamSung4.png",
+    "size": [
+      64,
+      64
+    ],
+    "facing": "+Y",
+    "body_pivot_px": [
+      32,
+      32
+    ],
+    "weapon_top_left_px": [
+      30,
+      40
+    ],
+    "alpha_sha256": "8c58c365590d0105fc086e44f31aa2042c4bb333bd9f7d450c244f09f6bfc088"
+  },
+  {
+    "pose": "Rifle",
+    "file": "Terrorist_Rifle_KhungCamSung5.png",
+    "hero_template": "Hero_Rifle_KhungCamSung5.png",
+    "size": [
+      64,
+      64
+    ],
+    "facing": "+Y",
+    "body_pivot_px": [
+      32,
+      32
+    ],
+    "weapon_top_left_px": [
+      27,
+      37
+    ],
+    "alpha_sha256": "91f4064feda8e8f3512d95c4d2383d26b7619629947e0b4c24ff33977dd38313"
+  }
+]

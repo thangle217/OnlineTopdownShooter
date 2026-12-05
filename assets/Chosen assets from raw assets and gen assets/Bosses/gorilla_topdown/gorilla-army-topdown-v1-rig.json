@@ -1,0 +1,65 @@
+{
+  "projectId": "gorilla-topdown-static-1794047260293",
+  "width": 160,
+  "height": 160,
+  "frameCount": 1,
+  "view": "orthographic overhead",
+  "forward": {
+    "x": 0,
+    "y": 1
+  },
+  "origin": {
+    "x": 80,
+    "y": 74
+  },
+  "placements": {
+    "body": {
+      "x": 32,
+      "y": 18
+    },
+    "leftArm": {
+      "x": 43,
+      "y": 56
+    },
+    "rightArm": {
+      "x": 72,
+      "y": 54
+    },
+    "gun": {
+      "x": 65,
+      "y": 92
+    }
+  },
+  "handTargets": {
+    "left": {
+      "x": 66,
+      "y": 112
+    },
+    "right": {
+      "x": 94,
+      "y": 110
+    }
+  },
+  "gunMuzzle": {
+    "x": 80,
+    "y": 153
+  },
+  "drawOrder": [
+    "body",
+    "gun",
+    "left-arm",
+    "right-arm",
+    "helmet"
+  ],
+  "movableParts": [
+    "gun",
+    "left-arm",
+    "right-arm"
+  ],
+  "fixedParts": [
+    "body",
+    "helmet"
+  ],
+  "generationTool": "built-in image_gen",
+  "animationClips": []
+}

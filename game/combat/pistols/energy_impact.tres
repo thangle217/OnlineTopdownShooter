@@ -1,0 +1,32 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cnwslck8lu1fa"]
+
+[ext_resource type="Texture2D" uid="uid://kyctcpt43xt3" path="res://assets/Gen assets/Pistol Arcade v1/energy/surface_impact.png" id="4_impact"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0"]
+atlas = ExtResource("4_impact")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("4_impact")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("4_impact")
+region = Rect2(48, 0, 24, 24)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 2.5,
+"texture": SubResource("AtlasTexture_0")
+}, {
+"duration": 4.2,
+"texture": SubResource("AtlasTexture_1")
+}, {
+"duration": 4.6,
+"texture": SubResource("AtlasTexture_2")
+}],
+"loop": 0,
+"name": &"impact",
+"speed": 100.0
+}]

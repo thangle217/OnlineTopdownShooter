@@ -1,0 +1,50 @@
+[gd_resource type="TileSet" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="sand.png" id="1_sand"]
+[ext_resource type="Texture2D" path="grass.png" id="2_grass"]
+[ext_resource type="Texture2D" path="water.png" id="3_water"]
+
+[sub_resource type="TileSetAtlasSource" id="Atlas_sand"]
+resource_name = "Sand"
+texture = ExtResource("1_sand")
+texture_region_size = Vector2i(16, 16)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="Atlas_grass"]
+resource_name = "Grass"
+texture = ExtResource("2_grass")
+texture_region_size = Vector2i(16, 16)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="Atlas_water"]
+resource_name = "Water"
+texture = ExtResource("3_water")
+texture_region_size = Vector2i(16, 16)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+
+[resource]
+tile_size = Vector2i(16, 16)
+sources/0 = SubResource("Atlas_sand")
+sources/1 = SubResource("Atlas_grass")
+sources/2 = SubResource("Atlas_water")

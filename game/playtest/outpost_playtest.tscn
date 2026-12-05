@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/arena/outpost_v4.tscn" id="1_map"]
+[ext_resource type="PackedScene" uid="uid://0j6q3sm2t4hf" path="res://game/player/player.tscn" id="2_player"]
+[ext_resource type="Script" uid="uid://bo4qwuvl06mpt" path="res://game/playtest/playtest_camera.gd" id="3_camera"]
+[ext_resource type="PackedScene" path="res://game/playtest/training_dummy.tscn" id="6_dummy"]
+[ext_resource type="PackedScene" path="res://game/playtest/playtest_hud.tscn" id="7_hud"]
+
+[node name="OutpostPlaytest" type="Node2D"]
+
+[node name="Backdrop" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Fill" type="ColorRect" parent="Backdrop"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.073, 0.08, 1)
+
+[node name="OutpostV4" parent="." instance=ExtResource("1_map")]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(1665, 558)
+scale = Vector2(2, 2)
+
+[node name="PreviewCamera" type="Camera2D" parent="Player"]
+zoom = Vector2(0.5, 0.5)
+limit_left = 0
+limit_top = 0
+limit_right = 17370
+limit_bottom = 7335
+script = ExtResource("3_camera")
+
+[node name="TrainingDummy" parent="." instance=ExtResource("6_dummy")]
+position = Vector2(2520, 549)
+
+[node name="HUD" parent="." node_paths=PackedStringArray("player", "dummy") instance=ExtResource("7_hud")]
+player = NodePath("../Player")
+dummy = NodePath("../TrainingDummy")

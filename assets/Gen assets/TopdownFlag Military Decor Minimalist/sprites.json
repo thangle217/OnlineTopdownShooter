@@ -1,0 +1,194 @@
+[
+  {
+    "id": "military-rug-olive",
+    "image": "props/military-rug-olive.png",
+    "size_px": [
+      256,
+      176
+    ],
+    "anchor_px": [
+      128,
+      88
+    ],
+    "walkable": true,
+    "description": "Thảm quân đội xanh rêu olive đặt dưới sàn chỉ huy / doanh trại",
+    "art_source": "code",
+    "disclosure": "code-drawn, no image model"
+  },
+  {
+    "id": "military-rug-tactical",
+    "image": "props/military-rug-tactical.png",
+    "size_px": [
+      256,
+      176
+    ],
+    "anchor_px": [
+      128,
+      88
+    ],
+    "walkable": true,
+    "description": "Thảm bạt chiến thuật xanh-đen navy có vạch góc thép sáng hợp sàn base",
+    "art_source": "code",
+    "disclosure": "code-drawn, no image model"
+  },
+  {
+    "id": "military-cot",
+    "image": "props/military-cot.png",
+    "size_px": [
+      224,
+      128
+    ],
+    "anchor_px": [
+      112,
+      64
+    ],
+    "walkable": false,
+    "description": "Giường xếp quân đội nhìn thẳng từ trên xuống: khung thép, nệm bạt, gối & chăn gấp",
+    "art_source": "code",
+    "disclosure": "code-drawn, no image model"
+  },
+  {
+    "id": "sleeping-mat-pack",
+    "image": "props/sleeping-mat-pack.png",
+    "size_px": [
+      192,
+      128
+    ],
+    "anchor_px": [
+      96,
+      64
+    ],
+    "walkable": true,
+    "description": "Chiếu/túi ngủ dã chiến trải gọn kèm ba lô quân trang đặt ở đầu",
+    "art_source": "code",
+    "disclosure": "code-drawn, no image model"
+  },
+  {
+    "id": "command-map-table",
+    "image": "props/command-map-table.png",
+    "size_px": [
+      256,
+      176
+    ],
+    "anchor_px": [
+      128,
+      88
+    ],
+    "walkable": false,
+    "description": "Bàn sa bàn chỉ huy mặt thép tối có bản đồ chiến thuật & đèn bàn nhỏ",
+    "art_source": "code",
+    "disclosure": "code-drawn, no image model"
+  },
+  {
+    "id": "footlocker-bench",
+    "image": "props/footlocker-bench.png",
+    "size_px": [
+      208,
+      120
+    ],
+    "anchor_px": [
+      104,
+      60
+    ],
+    "walkable": false,
+    "description": "Rương quân trang bằng thép olive đặt liền băng ghế gỗ quân đội",
+    "art_source": "code",
+    "disclosure": "code-drawn, no image model"
+  },
+  {
+    "id": "weapon-rack",
+    "image": "props/weapon-rack.png",
+    "size_px": [
+      224,
+      104
+    ],
+    "anchor_px": [
+      112,
+      52
+    ],
+    "walkable": false,
+    "description": "Giá súng dài ngang áp tường (3 khẩu súng trường xếp gọn nhìn từ trên)",
+    "art_source": "code",
+    "disclosure": "code-drawn, no image model"
+  },
+  {
+    "id": "medkit-station",
+    "image": "props/medkit-station.png",
+    "size_px": [
+      160,
+      128
+    ],
+    "anchor_px": [
+      80,
+      64
+    ],
+    "walkable": false,
+    "description": "Thùng/trạm y tế dã chiến màu xám sáng có dấu thập đỏ rõ nét",
+    "art_source": "code",
+    "disclosure": "code-drawn, no image model"
+  },
+  {
+    "id": "field-generator",
+    "image": "props/field-generator.png",
+    "size_px": [
+      192,
+      144
+    ],
+    "anchor_px": [
+      96,
+      72
+    ],
+    "walkable": false,
+    "description": "Máy phát điện dã chiến olive/thép tối có lưới tản nhiệt và nắp nhiên liệu",
+    "art_source": "code",
+    "disclosure": "code-drawn, no image model"
+  },
+  {
+    "id": "ammo-pallet",
+    "image": "props/ammo-pallet.png",
+    "size_px": [
+      192,
+      160
+    ],
+    "anchor_px": [
+      96,
+      80
+    ],
+    "walkable": false,
+    "description": "Pallet gỗ chất 2 thùng đạn olive buộc dây đai gọn",
+    "art_source": "code",
+    "disclosure": "code-drawn, no image model"
+  },
+  {
+    "id": "comms-radar-dish",
+    "image": "props/comms-radar-dish.png",
+    "size_px": [
+      176,
+      176
+    ],
+    "anchor_px": [
+      88,
+      88
+    ],
+    "walkable": false,
+    "description": "Trạm đĩa radar/ăng-ten liên lạc di động nhìn thẳng từ trên xuống",
+    "art_source": "code",
+    "disclosure": "code-drawn, no image model"
+  },
+  {
+    "id": "gate-barrier",
+    "image": "props/gate-barrier.png",
+    "size_px": [
+      224,
+      96
+    ],
+    "anchor_px": [
+      112,
+      48
+    ],
+    "walkable": false,
+    "description": "Thanh chắn cổng / rào chắn thép blue-black có vạch cảnh báo vàng-đen",
+    "art_source": "code",
+    "disclosure": "code-drawn, no image model"
+  }
+]

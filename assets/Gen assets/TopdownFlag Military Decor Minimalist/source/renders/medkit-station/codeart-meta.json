@@ -1,0 +1,135 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "svg_render.py",
+  "spec_sha256": "ee15a29f2b191a7809172d5a23352f0ed4fcdef51a21fefbef9ba48f40c1cb89",
+  "renderer": {
+    "backend": "chrome",
+    "name": "chrome",
+    "version": "158.0.8127.89",
+    "zoom": 4,
+    "size": [
+      160,
+      128
+    ]
+  },
+  "palette": {
+    "colors": {
+      "outline": "#12171e",
+      "steel_dark": "#1d2733",
+      "steel_mid": "#344457",
+      "steel_light": "#6784a1",
+      "steel_hi": "#9cb8d4",
+      "olive_dark": "#3b492d",
+      "olive_mid": "#53653f",
+      "olive_light": "#758c5b",
+      "wood_dark": "#4e3927",
+      "wood_mid": "#72553a",
+      "wood_light": "#967350",
+      "cloth_dark": "#4a4e45",
+      "cloth_light": "#b6bca8",
+      "cloth_white": "#dde3d5",
+      "med_body": "#cfd8dc",
+      "med_trim": "#8fa0a8",
+      "med_red": "#d94343",
+      "warn_yellow": "#e0b341",
+      "blue_team": "#3fa7ff",
+      "red_team": "#f05650",
+      "paper_map": "#c8bf9b",
+      "sand_map": "#b29a68",
+      "water_map": "#2b7e92"
+    },
+    "variants": {}
+  },
+  "outputs": [
+    {
+      "path": "base/medkit-station.svg",
+      "sha256": "9f1b18c8a9e01f574d7673c048209a4efc09da0d7c859c03a5f6a6cd083a134b",
+      "bytes": 928
+    },
+    {
+      "path": "base/medkit-station.png",
+      "sha256": "38322a3cf8559d3f1a49d1bbaf43971e6249daf735b5e0733f7cb6e5c8c0400c",
+      "bytes": 1187
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "svg_render.py render: every variant's compiled SVG passed codeart_core.lint_portable_svg (portable profile) before rasterizing",
+    "notProven": [
+      "Appearance, readability and appeal; look at the PNGs at game size.",
+      "Agreement with other renderers on this machine; run svg_render.py doctor (renders are bit-exact only for the recorded renderer version).",
+      "That the art matches the brief and the intent of the SVG.",
+      "Pixel gates: vector renders are anti-aliased by design, so partial alpha and colours outside the palette are expected and not checked (render with --crisp for pixel art)."
+    ],
+    "checks": [
+      {
+        "id": "lint",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0,
+        "profile": "portable"
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../../../../../../.tools/topdownflag-minimal-decor/medkit-station.svg",
+        "sha256": "ee15a29f2b191a7809172d5a23352f0ed4fcdef51a21fefbef9ba48f40c1cb89",
+        "bytes": 764
+      },
+      {
+        "path": "../../../../../../../../.tools/topdownflag-minimal-decor/palette.json",
+        "sha256": "ca9360918c1f5f292bdddb2813cc80ab4c6f65bfb7b908a906ad1e0ca8eff270",
+        "bytes": 696
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/medkit-station.svg",
+        "sha256": "9f1b18c8a9e01f574d7673c048209a4efc09da0d7c859c03a5f6a6cd083a134b",
+        "bytes": 928
+      },
+      {
+        "path": "base/medkit-station.png",
+        "sha256": "38322a3cf8559d3f1a49d1bbaf43971e6249daf735b5e0733f7cb6e5c8c0400c",
+        "bytes": 1187
+      }
+    ],
+    "tool": {
+      "name": "svg_render.py render",
+      "version": "0.6.0"
+    }
+  },
+  "svg": {
+    "mode": "vector",
+    "profile": "portable",
+    "zoom": 4,
+    "canvas": [
+      40,
+      32
+    ],
+    "anchor_px": null,
+    "palette_source": "file",
+    "variants": {
+      "base": "base"
+    },
+    "images": [
+      {
+        "variant": "base",
+        "file": "base/medkit-station.png",
+        "scale": 4,
+        "size": [
+          160,
+          128
+        ],
+        "anchor_px": null,
+        "visible": 16096,
+        "partial_alpha": 60,
+        "off_palette": 108,
+        "colors": 46
+      }
+    ]
+  }
+}

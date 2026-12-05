@@ -1,0 +1,29 @@
+{
+  "canvas": [
+    160,
+    160
+  ],
+  "frames": 1,
+  "layers": 5,
+  "native_layer_PNGs_exact_RGBA": true,
+  "composite_max_channel_error": 1,
+  "nearest_neighbor_preview_exact": true,
+  "no_visible_clipping": true,
+  "hand_weapon_contact_pixels": {
+    "left": 126,
+    "right": 90
+  },
+  "visible_pixels_by_layer": {
+    "body": 3963,
+    "gun": 1235,
+    "left-arm": 1809,
+    "right-arm": 1829,
+    "helmet": 1174
+  },
+  "movable_parts": [
+    "gun",
+    "left-arm",
+    "right-arm"
+  ],
+  "animation_clips": []
+}

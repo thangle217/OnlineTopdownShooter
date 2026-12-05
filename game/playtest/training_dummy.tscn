@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/playtest/training_dummy.gd" id="1_dummy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dummy"]
+radius = 17.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_back"]
+bg_color = Color(0.14902, 0.145098, 0.203922, 1)
+content_margin_left = 2.0
+content_margin_top = 1.0
+content_margin_right = 2.0
+content_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_fill"]
+bg_color = Color(0.956863, 0.784314, 0.415686, 1)
+
+[node name="TrainingDummy" type="StaticBody2D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_dummy")
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_dummy")
+
+[node name="Recovery" type="Timer" parent="."]
+one_shot = true
+
+[node name="Flash" type="Timer" parent="."]
+wait_time = 0.12
+one_shot = true
+
+[node name="TargetArt" type="Node2D" parent="."]
+
+[node name="Rim" type="Polygon2D" parent="TargetArt"]
+color = Color(0.14902, 0.145098, 0.203922, 1)
+polygon = PackedVector2Array(17, 0, 16.67, 3.32, 15.71, 6.51, 14.13, 9.44, 12.02, 12.02, 9.44, 14.13, 6.51, 15.71, 3.32, 16.67, 0, 17, -3.32, 16.67, -6.51, 15.71, -9.44, 14.13, -12.02, 12.02, -14.13, 9.44, -15.71, 6.51, -16.67, 3.32, -17, 0, -16.67, -3.32, -15.71, -6.51, -14.13, -9.44, -12.02, -12.02, -9.44, -14.13, -6.51, -15.71, -3.32, -16.67, 0, -17, 3.32, -16.67, 6.51, -15.71, 9.44, -14.13, 12.02, -12.02, 14.13, -9.44, 15.71, -6.51, 16.67, -3.32)
+
+[node name="Face" type="Polygon2D" parent="TargetArt"]
+color = Color(0.576471, 0.294118, 0.207843, 1)
+polygon = PackedVector2Array(14, 0, 13.73, 2.73, 12.93, 5.36, 11.64, 7.78, 9.9, 9.9, 7.78, 11.64, 5.36, 12.93, 2.73, 13.73, 0, 14, -2.73, 13.73, -5.36, 12.93, -7.78, 11.64, -9.9, 9.9, -11.64, 7.78, -12.93, 5.36, -13.73, 2.73, -14, 0, -13.73, -2.73, -12.93, -5.36, -11.64, -7.78, -9.9, -9.9, -7.78, -11.64, -5.36, -12.93, -2.73, -13.73, 0, -14, 2.73, -13.73, 5.36, -12.93, 7.78, -11.64, 9.9, -9.9, 11.64, -7.78, 12.93, -5.36, 13.73, -2.73)
+
+[node name="InnerRing" type="Polygon2D" parent="TargetArt"]
+color = Color(0.905882, 0.839216, 0.631373, 1)
+polygon = PackedVector2Array(9, 0, 8.83, 1.76, 8.31, 3.44, 7.48, 5, 6.36, 6.36, 5, 7.48, 3.44, 8.31, 1.76, 8.83, 0, 9, -1.76, 8.83, -3.44, 8.31, -5, 7.48, -6.36, 6.36, -7.48, 5, -8.31, 3.44, -8.83, 1.76, -9, 0, -8.83, -1.76, -8.31, -3.44, -7.48, -5, -6.36, -6.36, -5, -7.48, -3.44, -8.31, -1.76, -8.83, 0, -9, 1.76, -8.83, 3.44, -8.31, 5, -7.48, 6.36, -6.36, 7.48, -5, 8.31, -3.44, 8.83, -1.76)
+
+[node name="Center" type="Polygon2D" parent="TargetArt"]
+color = Color(0.576471, 0.294118, 0.207843, 1)
+polygon = PackedVector2Array(5, 0, 4.9, 0.98, 4.62, 1.91, 4.16, 2.78, 3.54, 3.54, 2.78, 4.16, 1.91, 4.62, 0.98, 4.9, 0, 5, -0.98, 4.9, -1.91, 4.62, -2.78, 4.16, -3.54, 3.54, -4.16, 2.78, -4.62, 1.91, -4.9, 0.98, -5, 0, -4.9, -0.98, -4.62, -1.91, -4.16, -2.78, -3.54, -3.54, -2.78, -4.16, -1.91, -4.62, -0.98, -4.9, 0, -5, 0.98, -4.9, 1.91, -4.62, 2.78, -4.16, 3.54, -3.54, 4.16, -2.78, 4.62, -1.91, 4.9, -0.98)
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+offset_left = -23.0
+offset_top = -29.0
+offset_right = 23.0
+offset_bottom = -23.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_health_back")
+theme_override_styles/fill = SubResource("StyleBoxFlat_health_fill")
+value = 100.0
+show_percentage = false
+
+[node name="Caption" type="Label" parent="."]
+offset_left = -60.0
+offset_top = 20.0
+offset_right = 60.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.07, 0.08, 0.09, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 15
+text = "DUMMY"
+horizontal_alignment = 1

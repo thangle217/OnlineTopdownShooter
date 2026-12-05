@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://0j6q3sm2t4hf"]
+
+[ext_resource type="Script" path="res://game/player/player.gd" id="1_player"]
+[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/First team character/Khung mẫu cầm súng cho nhân vật 1/Hero_Pistol_KhungCamSung4.png" id="2_body"]
+[ext_resource type="PackedScene" path="res://game/combat/pistols/standard_pistol.tscn" id="3_standard"]
+[ext_resource type="PackedScene" path="res://game/combat/pistols/energy_pistol.tscn" id="4_energy"]
+[ext_resource type="Script" path="res://game/player/player_foot_shadow.gd" id="5_foot_shadow"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 14.0
+
+[node name="Player" type="CharacterBody2D"]
+texture_filter = 1
+collision_layer = 2
+collision_mask = 7
+motion_mode = 1
+script = ExtResource("1_player")
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_player")
+
+[node name="FootShadow" type="Node2D" parent="."]
+z_index = -1
+script = ExtResource("5_foot_shadow")
+
+[node name="Visual" type="Node2D" parent="."]
+scale = Vector2(1.5, 1.5)
+
+[node name="Body" type="Sprite2D" parent="Visual"]
+texture = ExtResource("2_body")
+
+[node name="GunSlots" type="Node2D" parent="Visual"]
+
+[node name="StandardPistol" parent="Visual/GunSlots" instance=ExtResource("3_standard")]
+
+[node name="EnergyPistol" parent="Visual/GunSlots" instance=ExtResource("4_energy")]
+visible = false

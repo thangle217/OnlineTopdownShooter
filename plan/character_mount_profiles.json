@@ -1,0 +1,82 @@
+[
+  {
+    "pose": "Rifle",
+    "emptySHA256": "1257c84786194edf96bd29651fd91a4fd70512d51e11c77093f9482c90f94fe0",
+    "weapon": "Rifle.png",
+    "gun_size": [
+      4,
+      13
+    ],
+    "gun_top_left_in_64_frame": [
+      27,
+      37
+    ],
+    "gun_behind_body": false,
+    "visible_pixel_difference_from_original_armed": 0,
+    "score": 0
+  },
+  {
+    "pose": "Pistol",
+    "emptySHA256": "94bd0368d1b677cfaf488a2dca2dca2191b9f529309454d428facce5f0cb6163",
+    "weapon": "Pistol.png",
+    "gun_size": [
+      3,
+      9
+    ],
+    "gun_top_left_in_64_frame": [
+      30,
+      40
+    ],
+    "gun_behind_body": false,
+    "visible_pixel_difference_from_original_armed": 0,
+    "score": 0
+  },
+  {
+    "pose": "MachineGun",
+    "emptySHA256": "1257c84786194edf96bd29651fd91a4fd70512d51e11c77093f9482c90f94fe0",
+    "weapon": "MachineGun.png",
+    "gun_size": [
+      9,
+      13
+    ],
+    "gun_top_left_in_64_frame": [
+      23,
+      38
+    ],
+    "gun_behind_body": false,
+    "visible_pixel_difference_from_original_armed": 0,
+    "score": 0
+  },
+  {
+    "pose": "Flamethrower",
+    "emptySHA256": "694407541c0b453bcd50bcbb615cde167f8f139343be108660cb08bfbadcc481",
+    "weapon": "Flamethrower.png",
+    "gun_size": [
+      16,
+      33
+    ],
+    "gun_top_left_in_64_frame": [
+      23,
+      19
+    ],
+    "gun_behind_body": false,
+    "visible_pixel_difference_from_original_armed": 2,
+    "score": 662
+  },
+  {
+    "pose": "GrenadeLauncher",
+    "emptySHA256": "6d6cedde81483e4f251837217b59795d3bae915f2d432bc0c73f9b1d1a858afb",
+    "weapon": "Grenade Launcher.png",
+    "gun_size": [
+      10,
+      36
+    ],
+    "gun_top_left_in_64_frame": [
+      20,
+      15
+    ],
+    "gun_behind_body": false,
+    "visible_pixel_difference_from_original_armed": 2,
+    "score": 444
+  }
+]

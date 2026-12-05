@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="44" viewBox="0 0 64 44">
+<rect class="c-outline" x="2" y="2" width="60" height="40" rx="2"/>
+  <rect class="c-olive_dark" x="4" y="4" width="56" height="36" rx="1"/>
+  <rect class="c-olive_mid" x="7" y="7" width="50" height="30"/>
+  <rect class="c-olive_light" x="10" y="10" width="44" height="24"/>
+  <rect class="c-olive_mid" x="12" y="12" width="40" height="20"/>
+  <rect class="c-olive_dark" x="20" y="19" width="24" height="6" rx="1"/>
+  <rect class="c-olive_light" x="23" y="21" width="18" height="2"/>
+  <rect class="c-steel_light" x="5" y="5" width="4" height="4"/>
+  <rect class="c-steel_light" x="55" y="5" width="4" height="4"/>
+  <rect class="c-steel_light" x="5" y="35" width="4" height="4"/>
+  <rect class="c-steel_light" x="55" y="35" width="4" height="4"/>
+</svg>
