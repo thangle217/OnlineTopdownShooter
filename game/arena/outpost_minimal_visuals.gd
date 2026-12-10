@@ -159,10 +159,15 @@ extends Node2D
 	set(value):
 		contact_shadow_color = value
 		queue_redraw()
-@export var draw_furniture_placeholders := true:
+@export_group("Editor Preview")
+## Shows geometry guides in the 2D editor without changing physics.
+@export var show_collision_overlays := false:
 	set(value):
-		draw_furniture_placeholders = value
-		queue_redraw()
+		show_collision_overlays = value
+		if Engine.is_editor_hint() and is_node_ready():
+			_update_collision_overlays()
+
+@export_tool_button("Refresh Layout Art") var refresh_layout_art := queue_redraw
 
 const _BASE_GATE_WALL_NAMES := {
 	&"Body05": true, &"Body06": true,
@@ -187,9 +192,36 @@ const _LEFT_CLEARINGS_NORM := [
 
 
 func _ready() -> void:
-	set_process(false)
-	set_physics_process(false)
+	_update_collision_overlays()
 	queue_redraw()
+
+
+func _update_collision_overlays() -> void:
+	var show_shapes := not Engine.is_editor_hint() or show_collision_overlays
+	var arena := get_parent()
+	for shape_type in ["CollisionShape2D", "CollisionPolygon2D"]:
+		for shape in arena.find_children("*", shape_type, true, false):
+			shape.visible = show_shapes
+
+
+func get_body_hit_color(body: Node) -> Color:
+	if body == null or body.get_parent() == null:
+		return wall_trim_color
+	var group_name := body.get_parent().name
+	match group_name:
+		&"Walls":
+			if _BASE_GATE_WALL_NAMES.has(body.name):
+				return wall_gate_trim_color
+			return wall_fill_color.lerp(wall_trim_color, 0.48)
+		&"CoverCrates":
+			if _BOSS_COVER_NAMES.has(body.name):
+				return boss_cover_fill_color
+			return crate_inner_color
+		&"Furniture":
+			return Color("#526655")
+		&"Bounds":
+			return wall_trim_color
+	return wall_trim_color
 
 
 func _draw() -> void:
@@ -203,8 +235,6 @@ func _draw() -> void:
 	_draw_objectives()
 	_draw_walls()
 	_draw_covers()
-	if draw_furniture_placeholders:
-		_draw_furniture()
 
 
 func _draw_grass_and_clearings() -> void:
@@ -630,19 +660,6 @@ func _draw_covers() -> void:
 				draw_rect(lid, Color(0.70, 0.78, 0.56, 0.45), false, 4.0)
 				draw_line(lid.position, lid.end, Color(0.18, 0.24, 0.14, 0.65), 4.0, false)
 				draw_line(Vector2(lid.end.x, lid.position.y), Vector2(lid.position.x, lid.end.y), Color(0.18, 0.24, 0.14, 0.65), 4.0, false)
-
-
-func _draw_furniture() -> void:
-	var furn_node := get_node_or_null("../Furniture")
-	if furn_node == null:
-		return
-	var bodies := _collect_rect_bodies(furn_node)
-	for item in bodies:
-		var r: Rect2 = item["rect"]
-		draw_rect(Rect2(r.position + Vector2(6.0, 6.0), r.size), Color(0.0, 0.0, 0.0, 0.18), true)
-		draw_rect(r, Color("#12171e"), true)
-		draw_rect(_inset_rect(r, 6.0), Color("#38473b"), true)
-		draw_rect(_inset_rect(r, 14.0), Color("#596d5a"), false, 4.0)
 
 
 func _collect_rect_bodies(parent_node: Node) -> Array[Dictionary]:

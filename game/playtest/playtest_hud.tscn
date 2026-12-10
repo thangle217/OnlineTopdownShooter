@@ -1,60 +1,11 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" uid="uid://31b33tn66i0a" path="res://game/playtest/playtest_hud.gd" id="1_hud"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
-bg_color = Color(0.03, 0.075, 0.09, 0.62)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.72, 0.9, 0.94, 0.28)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[ext_resource type="PackedScene" path="res://game/ui/match_hud.tscn" id="2_layout"]
 
 [node name="HUD" type="CanvasLayer"]
+process_mode = 3
+layer = 10
 script = ExtResource("1_hud")
 
-[node name="Panel" type="PanelContainer" parent="."]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 24.0
-offset_top = -127.0
-offset_right = 334.0
-offset_bottom = -24.0
-grow_vertical = 0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
-
-[node name="Margin" type="MarginContainer" parent="Panel"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 14
-theme_override_constants/margin_top = 9
-theme_override_constants/margin_right = 14
-theme_override_constants/margin_bottom = 9
-
-[node name="Rows" type="VBoxContainer" parent="Panel/Margin"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 3
-
-[node name="Weapon" type="Label" parent="Panel/Margin/Rows"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 19
-text = "Súng   — / —"
-
-[node name="Target" type="Label" parent="Panel/Margin/Rows"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.78, 0.89, 0.91, 1)
-theme_override_font_sizes/font_size = 14
-text = "Dummy   — HP"
-
-[node name="Controls" type="Label" parent="Panel/Margin/Rows"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.78, 0.89, 0.91, 1)
-theme_override_font_sizes/font_size = 13
-text = "Outpost v4   •   WASD di chuyển   •   LMB bắn   •   R nạp   •   1/2 đổi"
+[node name="MatchHUD" parent="." instance=ExtResource("2_layout")]

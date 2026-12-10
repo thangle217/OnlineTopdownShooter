@@ -1,3 +1,8 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Local planning files and source art
+/plan/
+/assets/Gen assets/
+/assets/Raw downloaded assets/

@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" path="res://game/playtest/training_dummy.tscn" id="6_dummy"]
 [ext_resource type="PackedScene" path="res://game/playtest/playtest_hud.tscn" id="7_hud"]
 
+[ext_resource type="PackedScene" path="res://game/playtest/sniper_loot/base_sniper_loot.tscn" id="8_loot"]
+
 [node name="OutpostPlaytest" type="Node2D"]
 
 [node name="Backdrop" type="CanvasLayer" parent="."]
@@ -37,6 +39,9 @@ script = ExtResource("3_camera")
 [node name="TrainingDummy" parent="." instance=ExtResource("6_dummy")]
 position = Vector2(2520, 549)
 
-[node name="HUD" parent="." node_paths=PackedStringArray("player", "dummy") instance=ExtResource("7_hud")]
+[node name="BaseSniperLoot" parent="." instance=ExtResource("8_loot")]
+
+[node name="HUD" parent="." node_paths=PackedStringArray("player", "dummy", "arena") instance=ExtResource("7_hud")]
 player = NodePath("../Player")
 dummy = NodePath("../TrainingDummy")
+arena = NodePath("../OutpostV4")

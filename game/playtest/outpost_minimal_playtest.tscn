@@ -1,17 +1,19 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://tkbtdivb1057"]
 
-[ext_resource type="PackedScene" path="res://game/arena/outpost_v4_minimal.tscn" id="1_map"]
+[ext_resource type="PackedScene" uid="uid://btmym2xpcxr3r" path="res://game/arena/outpost_v4_minimal.tscn" id="1_map"]
 [ext_resource type="PackedScene" uid="uid://0j6q3sm2t4hf" path="res://game/player/player.tscn" id="2_player"]
 [ext_resource type="Script" uid="uid://bo4qwuvl06mpt" path="res://game/playtest/playtest_camera.gd" id="3_camera"]
 [ext_resource type="PackedScene" path="res://game/playtest/training_dummy.tscn" id="6_dummy"]
 [ext_resource type="PackedScene" path="res://game/playtest/playtest_hud.tscn" id="7_hud"]
 
-[node name="OutpostMinimalPlaytest" type="Node2D"]
+[ext_resource type="PackedScene" path="res://game/playtest/sniper_loot/base_sniper_loot.tscn" id="8_loot"]
 
-[node name="Backdrop" type="CanvasLayer" parent="."]
+[node name="OutpostMinimalPlaytest" type="Node2D" unique_id=363755507]
+
+[node name="Backdrop" type="CanvasLayer" parent="." unique_id=337301180]
 layer = -1
 
-[node name="Fill" type="ColorRect" parent="Backdrop"]
+[node name="Fill" type="ColorRect" parent="Backdrop" unique_id=749162248]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -20,23 +22,31 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.05, 0.073, 0.08, 1)
 
-[node name="OutpostV4Minimal" parent="." instance=ExtResource("1_map")]
+[node name="OutpostV4Minimal" parent="." unique_id=421472904 instance=ExtResource("1_map")]
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
+[node name="Player" parent="." unique_id=1601886766 instance=ExtResource("2_player")]
 position = Vector2(1665, 558)
-scale = Vector2(2, 2)
+scale = Vector2(4, 4)
 
-[node name="PreviewCamera" type="Camera2D" parent="Player"]
+[node name="PreviewCamera" type="Camera2D" parent="Player" unique_id=2100976745]
+scale = Vector2(1.0872835, 1.0811455)
 zoom = Vector2(0.5, 0.5)
-limit_left = 0
+limit_left = 7
 limit_top = 0
-limit_right = 17370
+limit_right = 17377
 limit_bottom = 7335
 script = ExtResource("3_camera")
+zoom_multiplier = 0.4
 
-[node name="TrainingDummy" parent="." instance=ExtResource("6_dummy")]
+[node name="TrainingDummy" parent="." unique_id=1460753234 instance=ExtResource("6_dummy")]
 position = Vector2(2520, 549)
+scale = Vector2(2, 2)
 
-[node name="HUD" parent="." node_paths=PackedStringArray("player", "dummy") instance=ExtResource("7_hud")]
+[node name="BaseSniperLoot" parent="." instance=ExtResource("8_loot")]
+
+[node name="HUD" parent="." unique_id=777150784 node_paths=PackedStringArray("player", "dummy", "arena") instance=ExtResource("7_hud")]
+process_mode = 0
+layer = 1
 player = NodePath("../Player")
 dummy = NodePath("../TrainingDummy")
+arena = NodePath("../OutpostV4Minimal")

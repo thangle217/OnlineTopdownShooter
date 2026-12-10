@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[node name="Placeholder" type="Polygon2D"]
+color = Color(0.07, 0.09, 0.12, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Shadow" type="Polygon2D" parent="."]
+z_index = -1
+position = Vector2(0.025, 0.025)
+color = Color(0, 0, 0, 0.18)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Face" type="Polygon2D" parent="."]
+color = Color(0.219608, 0.278431, 0.231373, 1)
+polygon = PackedVector2Array(-0.475, -0.475, 0.475, -0.475, 0.475, 0.475, -0.475, 0.475)
+
+[node name="Trim" type="Line2D" parent="."]
+points = PackedVector2Array(-0.44, -0.44, 0.44, -0.44, 0.44, 0.44, -0.44, 0.44)
+closed = true
+width = 0.017
+default_color = Color(0.34902, 0.427451, 0.352941, 1)

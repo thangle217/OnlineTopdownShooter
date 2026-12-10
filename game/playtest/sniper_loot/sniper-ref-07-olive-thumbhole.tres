@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="GunDefinition" format=3]
+
+[ext_resource type="Script" path="res://game/combat/gun_definition.gd" id="1_def"]
+[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Sniper/sniper-ref-07-olive-thumbhole.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Sniper/held/sniper-ref-07-olive-thumbhole.png" id="3_held"]
+[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Sniper/projectiles/sniper-ref-07-olive-thumbhole.png" id="4_projectile"]
+
+[resource]
+script = ExtResource("1_def")
+display_name = "Sniper Olive"
+damage = 55
+shot_interval = 0.85
+magazine_size = 5
+starting_reserve = 20
+reload_duration = 1.65
+projectile_speed = 1850.0
+projectile_range = 2800.0
+spread_per_shot = 1.5
+max_spread = 3.0
+inventory_icon = ExtResource("2_icon")
+use_rifle_hold_pose = true
+held_texture = ExtResource("3_held")
+held_top_left = Vector2(-5, 4)
+muzzle_offset = Vector2(-3, 23)
+projectile_texture = ExtResource("4_projectile")
+projectile_scale = 3.0
+trail_enabled = false

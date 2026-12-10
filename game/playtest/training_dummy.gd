@@ -9,6 +9,7 @@ const HIT_COLOR := Color("#ffdc87")
 
 @export_range(1, 1000, 1, "or_greater") var max_health := 100
 @export_range(0.1, 10.0, 0.1, "or_greater") var reset_delay := 1.25
+@export var hit_surface: StringName = &"flesh"
 
 @onready var recovery: Timer = $Recovery
 @onready var flash: Timer = $Flash
@@ -23,6 +24,10 @@ func _ready() -> void:
 	recovery.timeout.connect(_reset_health)
 	flash.timeout.connect(_refresh_display)
 	_reset_health()
+
+
+func get_hit_surface() -> StringName:
+	return hit_surface if health > 0 else &"wall"
 
 
 func apply_hit(amount: int) -> void:

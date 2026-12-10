@@ -17,18 +17,23 @@ signal ammo_changed
 				_watch_definition()
 @export var projectile_scene: PackedScene
 @export var impact_scene: PackedScene
+@export var flesh_impact_scene: PackedScene
+@export var surface_pixel_scene: PackedScene
 @export_flags_2d_physics var shot_collision_mask := 3
 
 @onready var held_art: Sprite2D = $HeldArt
 @onready var muzzle: Marker2D = $Muzzle
+@onready var muzzle_flash: MuzzleFlash = $Muzzle/MuzzleFlash
 @onready var shot_timer: Timer = $ShotTimer
 @onready var reload_timer: Timer = $ReloadTimer
 
 var magazine_ammo := 0
 var reserve_ammo := 0
+var _spread := 0.0
 
 
 func _ready() -> void:
+	set_physics_process(false)
 	_refresh_art()
 	if Engine.is_editor_hint():
 		_watch_definition()
@@ -38,6 +43,15 @@ func _ready() -> void:
 	magazine_ammo = definition.magazine_size
 	reserve_ammo = definition.starting_reserve
 	reload_timer.timeout.connect(_finish_reload)
+
+
+func _physics_process(delta: float) -> void:
+	if definition == null:
+		_spread = 0.0
+	else:
+		_spread = move_toward(_spread, 0.0, definition.spread_recovery * delta)
+	if _spread == 0.0:
+		set_physics_process(false)
 
 
 func _watch_definition() -> void:
@@ -63,7 +77,9 @@ func try_fire(shooter: CharacterBody2D) -> bool:
 		return false
 
 	var world := shooter.get_parent()
-	var direction := global_transform.y.normalized()
+	var aim_direction := global_transform.y.normalized()
+	var half_angle := minf(_spread, definition.max_spread)
+	var direction := aim_direction.rotated(deg_to_rad(randf_range(-half_angle, half_angle)))
 	var query := Projectile.make_hit_query(
 		shooter.global_position, muzzle.global_position, shot_collision_mask, shooter.get_rid()
 	)
@@ -71,16 +87,34 @@ func try_fire(shooter: CharacterBody2D) -> bool:
 
 	magazine_ammo -= 1
 	shot_timer.start(definition.shot_interval)
+	_spread = minf(half_angle + definition.spread_per_shot, definition.max_spread)
+	set_physics_process(_spread > 0.0)
 	ammo_changed.emit()
+
+	if muzzle_flash != null and definition.muzzle_flash_enabled:
+		muzzle_flash.trigger(
+			definition.muzzle_flash_color,
+			definition.muzzle_flash_scale,
+			definition.muzzle_flash_duration
+		)
 
 	# The muzzle art can overlap cover before the player's collider touches it.
 	if not near_hit.is_empty():
-		Projectile.resolve_hit(world, impact_scene, definition, near_hit, direction)
+		Projectile.resolve_hit(world, impact_scene, definition, near_hit, direction, flesh_impact_scene, surface_pixel_scene)
 		return true
 
 	var projectile := projectile_scene.instantiate() as Projectile
 	world.add_child(projectile)
-	projectile.launch(muzzle.global_position, direction, definition, shooter.get_rid(), shot_collision_mask, impact_scene)
+	projectile.launch(
+		muzzle.global_position,
+		direction,
+		definition,
+		shooter.get_rid(),
+		shot_collision_mask,
+		impact_scene,
+		flesh_impact_scene,
+		surface_pixel_scene
+	)
 	return true
 
 
@@ -99,6 +133,8 @@ func holster() -> void:
 	if is_reloading():
 		reload_timer.stop()
 		ammo_changed.emit()
+	if muzzle_flash != null:
+		muzzle_flash.stop_flash()
 	hide()
 
 

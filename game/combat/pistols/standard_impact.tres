@@ -1,6 +1,6 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://bfbv1snl5ovnj"]
 
-[ext_resource type="Texture2D" uid="uid://c7wvflkofc38x" path="res://assets/Gen assets/Pistol Arcade v1/standard/surface_impact.png" id="4_impact"]
+[ext_resource type="Texture2D" uid="uid://c7wvflkofc38x" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Pistol/standard/surface_impact.png" id="4_impact"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0"]
 atlas = ExtResource("4_impact")

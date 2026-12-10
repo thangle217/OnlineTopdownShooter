@@ -1,0 +1,1416 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/ui/match_hud.gd" id="1_hud"]
+[ext_resource type="Theme" path="res://game/ui/outpost_theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://game/ui/hud_icon.gd" id="3_icon"]
+[ext_resource type="Script" path="res://game/ui/hud_minimap.gd" id="4_minimap"]
+[ext_resource type="Script" path="res://game/ui/reload_ring.gd" id="5_ring"]
+
+[node name="MatchHUD" type="Control"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+theme = ExtResource("2_theme")
+
+[node name="InGame" type="Control" parent="."]
+mouse_filter = 2
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+unique_name_in_owner = true
+
+[node name="Mode" type="PanelContainer" parent="InGame"]
+mouse_filter = 2
+layout_mode = 1
+anchor_left = 0.00
+anchor_top = 0.00
+anchor_right = 0.00
+anchor_bottom = 0.00
+offset_left = 22.0
+offset_top = 20.0
+offset_right = 194.0
+offset_bottom = 63.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="ModeLabel" type="Label" parent="InGame/Mode"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 15
+text = "OUTPOST  /  PLAYTEST"
+
+[node name="MatchBanner" type="PanelContainer" parent="InGame"]
+mouse_filter = 2
+layout_mode = 1
+anchor_left = 0.50
+anchor_top = 0.00
+anchor_right = 0.50
+anchor_bottom = 0.00
+offset_left = -151.0
+offset_top = 16.0
+offset_right = 151.0
+offset_bottom = 108.0
+grow_horizontal = 2
+grow_vertical = 1
+
+[node name="Rows" type="VBoxContainer" parent="InGame/MatchBanner"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Scoreline" type="HBoxContainer" parent="InGame/MatchBanner/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="BlueTeam" type="VBoxContainer" parent="InGame/MatchBanner/Rows/Scoreline"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+custom_minimum_size = Vector2(54, 0)
+
+[node name="Blue" type="Label" parent="InGame/MatchBanner/Rows/Scoreline/BlueTeam"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.33, 0.86, 1, 1)
+text = "BLUE"
+horizontal_alignment = 1
+
+[node name="Rule" type="ColorRect" parent="InGame/MatchBanner/Rows/Scoreline/BlueTeam"]
+mouse_filter = 2
+color = Color(0.33, 0.86, 1, 1)
+layout_mode = 2
+custom_minimum_size = Vector2(0, 2)
+
+[node name="Score" type="Label" parent="InGame/MatchBanner/Rows/Scoreline"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 31
+text = "—  :  —"
+horizontal_alignment = 1
+
+[node name="RedTeam" type="VBoxContainer" parent="InGame/MatchBanner/Rows/Scoreline"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+custom_minimum_size = Vector2(54, 0)
+
+[node name="Red" type="Label" parent="InGame/MatchBanner/Rows/Scoreline/RedTeam"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.5, 0.48, 1)
+text = "RED"
+horizontal_alignment = 1
+
+[node name="Rule" type="ColorRect" parent="InGame/MatchBanner/Rows/Scoreline/RedTeam"]
+mouse_filter = 2
+color = Color(1, 0.5, 0.48, 1)
+layout_mode = 2
+custom_minimum_size = Vector2(0, 2)
+
+[node name="MatchClock" type="Label" parent="InGame/MatchBanner/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
+text = "--:--"
+horizontal_alignment = 1
+
+[node name="MinimapPanel" type="PanelContainer" parent="InGame"]
+mouse_filter = 2
+layout_mode = 1
+anchor_left = 1.00
+anchor_top = 0.00
+anchor_right = 1.00
+anchor_bottom = 0.00
+offset_left = -298.0
+offset_top = 20.0
+offset_right = -22.0
+offset_bottom = 190.0
+grow_horizontal = 0
+grow_vertical = 1
+
+[node name="Rows" type="VBoxContainer" parent="InGame/MinimapPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="InGame/MinimapPanel/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="InGame/MinimapPanel/Rows/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "MINIMAP"
+size_flags_horizontal = 3
+
+[node name="North" type="Label" parent="InGame/MinimapPanel/Rows/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
+text = "N ↑"
+
+[node name="Minimap" type="Control" parent="InGame/MinimapPanel/Rows"]
+layout_mode = 2
+mouse_filter = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 120)
+size_flags_vertical = 3
+clip_contents = true
+script = ExtResource("4_minimap")
+
+[node name="FlagDirections" type="HBoxContainer" parent="InGame"]
+layout_mode = 1
+mouse_filter = 2
+theme_override_constants/separation = 9
+anchor_left = 0.50
+anchor_top = 0.00
+anchor_right = 0.50
+anchor_bottom = 0.00
+offset_left = -186.0
+offset_top = 120.0
+offset_right = 186.0
+offset_bottom = 167.0
+grow_horizontal = 2
+grow_vertical = 1
+alignment = 1
+
+[node name="Blue" type="PanelContainer" parent="InGame/FlagDirections"]
+mouse_filter = 2
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(88, 0)
+
+[node name="Rows" type="HBoxContainer" parent="InGame/FlagDirections/Blue"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Flag" type="Control" parent="InGame/FlagDirections/Blue/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(24, 24)
+script = ExtResource("3_icon")
+icon = 4
+ink = Color(0.33, 0.86, 1, 1)
+
+[node name="BlueArrow" type="Label" parent="InGame/FlagDirections/Blue/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.33, 0.86, 1, 1)
+text = "→"
+horizontal_alignment = 1
+
+[node name="Red" type="PanelContainer" parent="InGame/FlagDirections"]
+mouse_filter = 2
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(88, 0)
+
+[node name="Rows" type="HBoxContainer" parent="InGame/FlagDirections/Red"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Flag" type="Control" parent="InGame/FlagDirections/Red/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(24, 24)
+script = ExtResource("3_icon")
+icon = 4
+ink = Color(1, 0.5, 0.48, 1)
+
+[node name="RedArrow" type="Label" parent="InGame/FlagDirections/Red/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.5, 0.48, 1)
+text = "→"
+horizontal_alignment = 1
+
+[node name="Eliminations" type="PanelContainer" parent="InGame"]
+mouse_filter = 2
+layout_mode = 1
+anchor_left = 0.00
+anchor_top = 0.00
+anchor_right = 0.00
+anchor_bottom = 0.00
+offset_left = 22.0
+offset_top = 144.0
+offset_right = 232.0
+offset_bottom = 231.0
+grow_horizontal = 1
+grow_vertical = 1
+unique_name_in_owner = true
+visible = false
+
+[node name="Rows" type="VBoxContainer" parent="InGame/Eliminations"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="KillFeed" type="Label" parent="InGame/Eliminations/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 14
+text = ""
+
+[node name="Objectives" type="VBoxContainer" parent="InGame"]
+layout_mode = 1
+mouse_filter = 2
+theme_override_constants/separation = 8
+anchor_left = 1.00
+anchor_top = 0.00
+anchor_right = 1.00
+anchor_bottom = 0.00
+offset_left = -241.0
+offset_top = 201.0
+offset_right = -22.0
+offset_bottom = 376.0
+grow_horizontal = 0
+grow_vertical = 1
+
+[node name="FlagStatus" type="PanelContainer" parent="InGame/Objectives"]
+mouse_filter = 2
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+
+[node name="Row" type="HBoxContainer" parent="InGame/Objectives/FlagStatus"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="Icon" type="Control" parent="InGame/Objectives/FlagStatus/Row"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(24, 24)
+script = ExtResource("3_icon")
+icon = 4
+ink = Color(1, 0.5, 0.48, 1)
+
+[node name="FlagStatusText" type="Label" parent="InGame/Objectives/FlagStatus/Row"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.5, 0.48, 1)
+text = "FLAG AWAY"
+
+[node name="BossStatus" type="PanelContainer" parent="InGame/Objectives"]
+mouse_filter = 2
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+
+[node name="Row" type="HBoxContainer" parent="InGame/Objectives/BossStatus"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="Icon" type="Control" parent="InGame/Objectives/BossStatus/Row"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(24, 24)
+script = ExtResource("3_icon")
+icon = 5
+ink = Color(1, 0.79, 0.45, 1)
+
+[node name="BossStatusText" type="Label" parent="InGame/Objectives/BossStatus/Row"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.79, 0.45, 1)
+text = "BOSS RETURNS"
+
+[node name="TankStatus" type="PanelContainer" parent="InGame/Objectives"]
+mouse_filter = 2
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+
+[node name="Row" type="HBoxContainer" parent="InGame/Objectives/TankStatus"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="Icon" type="Control" parent="InGame/Objectives/TankStatus/Row"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(24, 24)
+script = ExtResource("3_icon")
+icon = 6
+ink = Color(0.33, 0.86, 1, 1)
+
+[node name="TankStatusText" type="Label" parent="InGame/Objectives/TankStatus/Row"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.33, 0.86, 1, 1)
+text = "TANK READY"
+
+[node name="LootPhase" type="PanelContainer" parent="InGame"]
+mouse_filter = 2
+layout_mode = 1
+anchor_left = 0.00
+anchor_top = 1.00
+anchor_right = 0.00
+anchor_bottom = 1.00
+offset_left = 22.0
+offset_top = -191.0
+offset_right = 192.0
+offset_bottom = -149.0
+grow_horizontal = 1
+grow_vertical = 0
+unique_name_in_owner = true
+visible = false
+
+[node name="Row" type="HBoxContainer" parent="InGame/LootPhase"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="Control" parent="InGame/LootPhase/Row"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(24, 24)
+script = ExtResource("3_icon")
+icon = 7
+ink = Color(1, 0.79, 0.45, 1)
+
+[node name="LootText" type="Label" parent="InGame/LootPhase/Row"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.79, 0.45, 1)
+text = "LOOT PHASE"
+
+[node name="Vitals" type="PanelContainer" parent="InGame"]
+mouse_filter = 2
+layout_mode = 1
+anchor_left = 0.00
+anchor_top = 1.00
+anchor_right = 0.00
+anchor_bottom = 1.00
+offset_left = 22.0
+offset_top = -105.0
+offset_right = 245.0
+offset_bottom = -22.0
+grow_horizontal = 1
+grow_vertical = 0
+
+[node name="Rows" type="VBoxContainer" parent="InGame/Vitals"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Header" type="HBoxContainer" parent="InGame/Vitals/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Health" type="Label" parent="InGame/Vitals/Rows/Header"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 17
+text = "HP  —"
+size_flags_horizontal = 3
+
+[node name="Effects" type="Label" parent="InGame/Vitals/Rows/Header"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.33, 0.86, 1, 1)
+text = ""
+visible = false
+
+[node name="HealthBar" type="ProgressBar" parent="InGame/Vitals/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 6)
+show_percentage = false
+value = 0.0
+
+[node name="Target" type="Label" parent="InGame/Vitals/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
+text = "Dummy  — HP"
+
+[node name="Loadout" type="VBoxContainer" parent="InGame"]
+layout_mode = 1
+mouse_filter = 2
+theme_override_constants/separation = 6
+anchor_left = 0.50
+anchor_top = 1.00
+anchor_right = 0.50
+anchor_bottom = 1.00
+offset_left = -194.0
+offset_top = -130.0
+offset_right = 194.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="EquippedName" type="Label" parent="InGame/Loadout"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
+text = ""
+horizontal_alignment = 1
+
+[node name="Slots" type="HBoxContainer" parent="InGame/Loadout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+alignment = 1
+
+[node name="Slot1" type="PanelContainer" parent="InGame/Loadout/Slots"]
+mouse_filter = 2
+layout_mode = 2
+custom_minimum_size = Vector2(69, 81)
+unique_name_in_owner = true
+tooltip_text = "Primary"
+theme_type_variation = &"ActiveSlot"
+
+[node name="Rows" type="VBoxContainer" parent="InGame/Loadout/Slots/Slot1"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="Key" type="Label" parent="InGame/Loadout/Slots/Slot1/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
+text = "1"
+horizontal_alignment = 1
+
+[node name="Slot1Icon" type="TextureRect" parent="InGame/Loadout/Slots/Slot1/Rows"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Slot1Count" type="Label" parent="InGame/Loadout/Slots/Slot1/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 15
+text = "— / —"
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Slot2" type="PanelContainer" parent="InGame/Loadout/Slots"]
+mouse_filter = 2
+layout_mode = 2
+custom_minimum_size = Vector2(69, 81)
+unique_name_in_owner = true
+tooltip_text = "Secondary"
+theme_type_variation = &"Slot"
+
+[node name="Rows" type="VBoxContainer" parent="InGame/Loadout/Slots/Slot2"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="Key" type="Label" parent="InGame/Loadout/Slots/Slot2/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
+text = "2"
+horizontal_alignment = 1
+
+[node name="Slot2Icon" type="TextureRect" parent="InGame/Loadout/Slots/Slot2/Rows"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Slot2Count" type="Label" parent="InGame/Loadout/Slots/Slot2/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 15
+text = "— / —"
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Slot3" type="PanelContainer" parent="InGame/Loadout/Slots"]
+mouse_filter = 2
+layout_mode = 2
+custom_minimum_size = Vector2(69, 81)
+unique_name_in_owner = true
+tooltip_text = "Melee"
+theme_type_variation = &"Slot"
+
+[node name="Rows" type="VBoxContainer" parent="InGame/Loadout/Slots/Slot3"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="Key" type="Label" parent="InGame/Loadout/Slots/Slot3/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
+text = "3"
+horizontal_alignment = 1
+
+[node name="Icon" type="Control" parent="InGame/Loadout/Slots/Slot3/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(30, 25)
+script = ExtResource("3_icon")
+icon = 1
+
+[node name="Slot3Count" type="Label" parent="InGame/Loadout/Slots/Slot3/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
+text = "—"
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Slot4" type="PanelContainer" parent="InGame/Loadout/Slots"]
+mouse_filter = 2
+layout_mode = 2
+custom_minimum_size = Vector2(69, 81)
+unique_name_in_owner = true
+tooltip_text = "Cards"
+theme_type_variation = &"Slot"
+
+[node name="Rows" type="VBoxContainer" parent="InGame/Loadout/Slots/Slot4"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="Key" type="Label" parent="InGame/Loadout/Slots/Slot4/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
+text = "4"
+horizontal_alignment = 1
+
+[node name="Icon" type="Control" parent="InGame/Loadout/Slots/Slot4/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(30, 25)
+script = ExtResource("3_icon")
+icon = 2
+
+[node name="Slot4Count" type="Label" parent="InGame/Loadout/Slots/Slot4/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
+text = "—"
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Slot5" type="PanelContainer" parent="InGame/Loadout/Slots"]
+mouse_filter = 2
+layout_mode = 2
+custom_minimum_size = Vector2(69, 81)
+unique_name_in_owner = true
+tooltip_text = "Grenades"
+theme_type_variation = &"Slot"
+
+[node name="Rows" type="VBoxContainer" parent="InGame/Loadout/Slots/Slot5"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="Key" type="Label" parent="InGame/Loadout/Slots/Slot5/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
+text = "5"
+horizontal_alignment = 1
+
+[node name="Icon" type="Control" parent="InGame/Loadout/Slots/Slot5/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(30, 25)
+script = ExtResource("3_icon")
+icon = 3
+
+[node name="Slot5Count" type="Label" parent="InGame/Loadout/Slots/Slot5/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
+text = "—"
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="PickupPrompt" type="PanelContainer" parent="InGame"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -172.0
+offset_top = -204.0
+offset_right = 172.0
+offset_bottom = -160.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="PickupLabel" type="Label" parent="InGame/PickupPrompt"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="Shortcuts" type="PanelContainer" parent="InGame"]
+mouse_filter = 2
+layout_mode = 1
+anchor_left = 1.00
+anchor_top = 1.00
+anchor_right = 1.00
+anchor_bottom = 1.00
+offset_left = -230.0
+offset_top = -60.0
+offset_right = -22.0
+offset_bottom = -22.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_type_variation = &"Inset"
+
+[node name="Hint" type="Label" parent="InGame/Shortcuts"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
+text = "TAB  Scoreboard   ·   ESC  Menu"
+horizontal_alignment = 1
+
+[node name="Capture" type="PanelContainer" parent="InGame"]
+mouse_filter = 2
+layout_mode = 1
+anchor_left = 0.50
+anchor_top = 0.50
+anchor_right = 0.50
+anchor_bottom = 0.50
+offset_left = -124.0
+offset_top = 83.0
+offset_right = 124.0
+offset_bottom = 145.0
+grow_horizontal = 2
+grow_vertical = 2
+unique_name_in_owner = true
+visible = false
+
+[node name="Rows" type="VBoxContainer" parent="InGame/Capture"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="CaptureText" type="Label" parent="InGame/Capture/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 14
+text = "F   HOLD TO CAPTURE"
+horizontal_alignment = 1
+
+[node name="CaptureBar" type="ProgressBar" parent="InGame/Capture/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 6)
+show_percentage = false
+value = 60.0
+
+[node name="Reload" type="Control" parent="InGame"]
+mouse_filter = 2
+layout_mode = 1
+anchor_left = 0.50
+anchor_top = 0.50
+anchor_right = 0.50
+anchor_bottom = 0.50
+offset_left = -46.0
+offset_top = -57.0
+offset_right = 46.0
+offset_bottom = 43.0
+grow_horizontal = 2
+grow_vertical = 2
+unique_name_in_owner = true
+visible = false
+
+[node name="ReloadTime" type="Label" parent="InGame/Reload"]
+layout_mode = 1
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 18
+text = "0.8 s"
+horizontal_alignment = 1
+anchor_left = 0.50
+anchor_top = 0.00
+anchor_right = 0.50
+anchor_bottom = 0.00
+offset_left = -46.0
+offset_top = 0.0
+offset_right = 46.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 1
+
+[node name="Ring" type="Control" parent="InGame/Reload"]
+layout_mode = 1
+anchor_left = 0.50
+anchor_top = 0.00
+anchor_right = 0.50
+anchor_bottom = 0.00
+offset_left = -28.0
+offset_top = 29.0
+offset_right = 28.0
+offset_bottom = 85.0
+grow_horizontal = 2
+grow_vertical = 1
+mouse_filter = 2
+unique_name_in_owner = true
+script = ExtResource("5_ring")
+
+[node name="ReloadLabel" type="Label" parent="InGame/Reload"]
+layout_mode = 1
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
+text = "RELOADING"
+horizontal_alignment = 1
+anchor_left = 0.50
+anchor_top = 0.00
+anchor_right = 0.50
+anchor_bottom = 0.00
+offset_left = -46.0
+offset_top = 85.0
+offset_right = 46.0
+offset_bottom = 103.0
+grow_horizontal = 2
+grow_vertical = 1
+
+[node name="Overlays" type="Control" parent="."]
+mouse_filter = 2
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+unique_name_in_owner = true
+visible = false
+
+[node name="Scrim" type="ColorRect" parent="Overlays"]
+mouse_filter = 0
+color = Color(0.025, 0.055, 0.075, 0.42)
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Scoreboard" type="PanelContainer" parent="Overlays"]
+mouse_filter = 2
+layout_mode = 1
+anchor_left = 0.50
+anchor_top = 0.50
+anchor_right = 0.50
+anchor_bottom = 0.50
+offset_left = -367.0
+offset_top = -194.0
+offset_right = 367.0
+offset_bottom = 194.0
+grow_horizontal = 2
+grow_vertical = 2
+unique_name_in_owner = true
+visible = false
+theme_type_variation = &"Modal"
+
+[node name="Rows" type="VBoxContainer" parent="Overlays/Scoreboard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 13
+
+[node name="Tabs" type="HBoxContainer" parent="Overlays/Scoreboard/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="TabScoreboard" type="Button" parent="Overlays/Scoreboard/Rows/Tabs"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(148, 38)
+text = "SCOREBOARD"
+toggle_mode = true
+
+[node name="TabMatch" type="Button" parent="Overlays/Scoreboard/Rows/Tabs"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(148, 38)
+text = "MATCH"
+toggle_mode = true
+
+[node name="TabObjectives" type="Button" parent="Overlays/Scoreboard/Rows/Tabs"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(148, 38)
+text = "OBJECTIVES"
+toggle_mode = true
+
+[node name="Divider" type="HSeparator" parent="Overlays/Scoreboard/Rows"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Tables" type="HBoxContainer" parent="Overlays/Scoreboard/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+unique_name_in_owner = true
+size_flags_vertical = 3
+
+[node name="BlueTable" type="PanelContainer" parent="Overlays/Scoreboard/Rows/Tables"]
+mouse_filter = 2
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Inset"
+
+[node name="Rows" type="VBoxContainer" parent="Overlays/Scoreboard/Rows/Tables/BlueTable"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 9
+
+[node name="Team" type="Label" parent="Overlays/Scoreboard/Rows/Tables/BlueTable/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.33, 0.86, 1, 1)
+text = "BLUE TEAM"
+
+[node name="BlueGrid" type="GridContainer" parent="Overlays/Scoreboard/Rows/Tables/BlueTable/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+mouse_filter = 2
+columns = 5
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+
+[node name="RedTable" type="PanelContainer" parent="Overlays/Scoreboard/Rows/Tables"]
+mouse_filter = 2
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Inset"
+
+[node name="Rows" type="VBoxContainer" parent="Overlays/Scoreboard/Rows/Tables/RedTable"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 9
+
+[node name="Team" type="Label" parent="Overlays/Scoreboard/Rows/Tables/RedTable/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.5, 0.48, 1)
+text = "RED TEAM"
+
+[node name="RedGrid" type="GridContainer" parent="Overlays/Scoreboard/Rows/Tables/RedTable/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+mouse_filter = 2
+columns = 5
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+
+[node name="Summary" type="VBoxContainer" parent="Overlays/Scoreboard/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+unique_name_in_owner = true
+visible = false
+size_flags_vertical = 3
+alignment = 1
+
+[node name="SummaryTitle" type="Label" parent="Overlays/Scoreboard/Rows/Summary"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 25
+text = ""
+horizontal_alignment = 1
+
+[node name="SummaryDetail" type="Label" parent="Overlays/Scoreboard/Rows/Summary"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
+text = ""
+horizontal_alignment = 1
+
+[node name="BoardHint" type="Label" parent="Overlays/Scoreboard/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
+text = "TAB / ESC   Close"
+horizontal_alignment = 1
+
+[node name="Pause" type="HBoxContainer" parent="Overlays"]
+layout_mode = 1
+mouse_filter = 2
+theme_override_constants/separation = 13
+anchor_left = 0.50
+anchor_top = 0.50
+anchor_right = 0.50
+anchor_bottom = 0.50
+offset_left = -295.0
+offset_top = -149.0
+offset_right = 295.0
+offset_bottom = 149.0
+grow_horizontal = 2
+grow_vertical = 2
+unique_name_in_owner = true
+visible = false
+
+[node name="Menu" type="PanelContainer" parent="Overlays/Pause"]
+mouse_filter = 2
+layout_mode = 2
+custom_minimum_size = Vector2(215, 275)
+theme_type_variation = &"Modal"
+
+[node name="Rows" type="VBoxContainer" parent="Overlays/Pause/Menu"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 11
+
+[node name="Title" type="Label" parent="Overlays/Pause/Menu/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "PAUSE"
+
+[node name="Resume" type="Button" parent="Overlays/Pause/Menu/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+text = "Resume"
+theme_type_variation = &"Accent"
+
+[node name="Settings" type="Button" parent="Overlays/Pause/Menu/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+text = "Settings"
+toggle_mode = true
+button_pressed = true
+
+[node name="Leave" type="Button" parent="Overlays/Pause/Menu/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+text = "Leave playtest"
+
+[node name="SettingsPanel" type="PanelContainer" parent="Overlays/Pause"]
+mouse_filter = 2
+layout_mode = 2
+custom_minimum_size = Vector2(340, 275)
+size_flags_horizontal = 3
+unique_name_in_owner = true
+theme_type_variation = &"Modal"
+
+[node name="Rows" type="VBoxContainer" parent="Overlays/Pause/SettingsPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 11
+
+[node name="Title" type="Label" parent="Overlays/Pause/SettingsPanel/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "SETTINGS"
+
+[node name="VolumeRow" type="HBoxContainer" parent="Overlays/Pause/SettingsPanel/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 9
+
+[node name="Audio" type="Label" parent="Overlays/Pause/SettingsPanel/Rows/VolumeRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Audio"
+
+[node name="Volume" type="HSlider" parent="Overlays/Pause/SettingsPanel/Rows/VolumeRow"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 24)
+size_flags_horizontal = 3
+max_value = 100.0
+value = 100.0
+
+[node name="VolumeText" type="Label" parent="Overlays/Pause/SettingsPanel/Rows/VolumeRow"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 13
+text = "100%"
+custom_minimum_size = Vector2(42, 0)
+
+[node name="Divider" type="HSeparator" parent="Overlays/Pause/SettingsPanel/Rows"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Controls" type="Label" parent="Overlays/Pause/SettingsPanel/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
+text = "WASD  Move    ·    LMB  Shoot\n1 / 2  Equip    ·    R  Reload"
+theme_override_constants/line_spacing = 7
+
+[node name="Fullscreen" type="CheckButton" parent="Overlays/Pause/SettingsPanel/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+text = "Fullscreen"
+
+[node name="Connection" type="PanelContainer" parent="Overlays"]
+mouse_filter = 2
+layout_mode = 1
+anchor_left = 0.50
+anchor_top = 0.50
+anchor_right = 0.50
+anchor_bottom = 0.50
+offset_left = -124.0
+offset_top = -163.0
+offset_right = 124.0
+offset_bottom = -105.0
+grow_horizontal = 2
+grow_vertical = 2
+unique_name_in_owner = true
+visible = false
+theme_type_variation = &"Inset"
+
+[node name="Reconnect" type="Button" parent="Overlays/Connection"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+text = "Reconnect"
+
+[node name="Respawn" type="PanelContainer" parent="Overlays"]
+mouse_filter = 2
+layout_mode = 1
+anchor_left = 0.50
+anchor_top = 0.50
+anchor_right = 0.50
+anchor_bottom = 0.50
+offset_left = -169.0
+offset_top = -86.0
+offset_right = 169.0
+offset_bottom = 86.0
+grow_horizontal = 2
+grow_vertical = 2
+unique_name_in_owner = true
+visible = false
+theme_type_variation = &"Modal"
+
+[node name="Rows" type="VBoxContainer" parent="Overlays/Respawn"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 9
+
+[node name="Title" type="Label" parent="Overlays/Respawn/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
+text = "RESPAWN"
+horizontal_alignment = 1
+
+[node name="Time" type="HBoxContainer" parent="Overlays/Respawn/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 13
+alignment = 1
+
+[node name="LeftRule" type="ColorRect" parent="Overlays/Respawn/Rows/Time"]
+mouse_filter = 2
+color = Color(0.33, 0.86, 1, 1)
+layout_mode = 2
+custom_minimum_size = Vector2(34, 2)
+size_flags_vertical = 4
+
+[node name="RespawnTime" type="Label" parent="Overlays/Respawn/Rows/Time"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 42
+text = "00:07"
+horizontal_alignment = 1
+
+[node name="RightRule" type="ColorRect" parent="Overlays/Respawn/Rows/Time"]
+mouse_filter = 2
+color = Color(1, 0.5, 0.48, 1)
+layout_mode = 2
+custom_minimum_size = Vector2(34, 2)
+size_flags_vertical = 4
+
+[node name="Spectate" type="HBoxContainer" parent="Overlays/Respawn/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="SpectatePrevious" type="Button" parent="Overlays/Respawn/Rows/Spectate"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 34)
+text = "‹"
+
+[node name="SpectateNext" type="Button" parent="Overlays/Respawn/Rows/Spectate"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 34)
+text = "›"
+
+[node name="SpectateLabel" type="Label" parent="Overlays/Respawn/Rows/Spectate"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 14
+text = "Spectate"
+custom_minimum_size = Vector2(105, 0)
+
+[node name="Results" type="PanelContainer" parent="Overlays"]
+mouse_filter = 2
+layout_mode = 1
+anchor_left = 0.50
+anchor_top = 0.50
+anchor_right = 0.50
+anchor_bottom = 0.50
+offset_left = -227.0
+offset_top = -178.0
+offset_right = 227.0
+offset_bottom = 178.0
+grow_horizontal = 2
+grow_vertical = 2
+unique_name_in_owner = true
+visible = false
+theme_type_variation = &"Modal"
+
+[node name="Rows" type="VBoxContainer" parent="Overlays/Results"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 11
+
+[node name="ResultTitle" type="Label" parent="Overlays/Results/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.33, 0.86, 1, 1)
+text = "Victory"
+horizontal_alignment = 1
+
+[node name="Time" type="HBoxContainer" parent="Overlays/Results/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="LeftRule" type="ColorRect" parent="Overlays/Results/Rows/Time"]
+mouse_filter = 2
+color = Color(0.33, 0.86, 1, 1)
+layout_mode = 2
+custom_minimum_size = Vector2(46, 2)
+size_flags_vertical = 4
+
+[node name="ResultScore" type="Label" parent="Overlays/Results/Rows/Time"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 35
+text = "5  :  3"
+horizontal_alignment = 1
+
+[node name="RightRule" type="ColorRect" parent="Overlays/Results/Rows/Time"]
+mouse_filter = 2
+color = Color(1, 0.5, 0.48, 1)
+layout_mode = 2
+custom_minimum_size = Vector2(46, 2)
+size_flags_vertical = 4
+
+[node name="Roster" type="HBoxContainer" parent="Overlays/Results/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+size_flags_vertical = 3
+
+[node name="BlueRoster" type="PanelContainer" parent="Overlays/Results/Rows/Roster"]
+mouse_filter = 2
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Inset"
+
+[node name="Rows" type="VBoxContainer" parent="Overlays/Results/Rows/Roster/BlueRoster"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Team" type="Label" parent="Overlays/Results/Rows/Roster/BlueRoster/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.33, 0.86, 1, 1)
+text = "BLUE TEAM"
+
+[node name="ResultBlue" type="Label" parent="Overlays/Results/Rows/Roster/BlueRoster/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 14
+text = ""
+theme_override_constants/line_spacing = 4
+
+[node name="RedRoster" type="PanelContainer" parent="Overlays/Results/Rows/Roster"]
+mouse_filter = 2
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Inset"
+
+[node name="Rows" type="VBoxContainer" parent="Overlays/Results/Rows/Roster/RedRoster"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Team" type="Label" parent="Overlays/Results/Rows/Roster/RedRoster/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.5, 0.48, 1)
+text = "RED TEAM"
+
+[node name="ResultRed" type="Label" parent="Overlays/Results/Rows/Roster/RedRoster/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 14
+text = ""
+theme_override_constants/line_spacing = 4
+
+[node name="Actions" type="HBoxContainer" parent="Overlays/Results/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Rematch" type="Button" parent="Overlays/Results/Rows/Actions"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+text = "Rematch"
+theme_type_variation = &"Accent"
+size_flags_horizontal = 3
+
+[node name="Back" type="Button" parent="Overlays/Results/Rows/Actions"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+text = "Back"
+size_flags_horizontal = 3
+
+[node name="LeaveConfirm" type="PanelContainer" parent="Overlays"]
+mouse_filter = 2
+layout_mode = 1
+anchor_left = 0.50
+anchor_top = 0.50
+anchor_right = 0.50
+anchor_bottom = 0.50
+offset_left = -211.0
+offset_top = -98.0
+offset_right = 211.0
+offset_bottom = 98.0
+grow_horizontal = 2
+grow_vertical = 2
+unique_name_in_owner = true
+visible = false
+theme_type_variation = &"Modal"
+
+[node name="Rows" type="VBoxContainer" parent="Overlays/LeaveConfirm"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="ExitTitle" type="Label" parent="Overlays/LeaveConfirm/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Leave the playtest?"
+horizontal_alignment = 1
+
+[node name="Detail" type="Label" parent="Overlays/LeaveConfirm/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
+text = "Start a fresh session when you return."
+horizontal_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="Overlays/LeaveConfirm/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Stay" type="Button" parent="Overlays/LeaveConfirm/Rows/Actions"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+text = "Stay"
+size_flags_horizontal = 3
+
+[node name="ConfirmLeave" type="Button" parent="Overlays/LeaveConfirm/Rows/Actions"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+text = "Leave"
+theme_type_variation = &"Accent"
+size_flags_horizontal = 3
+
+[node name="Lobby" type="PanelContainer" parent="Overlays"]
+mouse_filter = 2
+layout_mode = 1
+anchor_left = 0.50
+anchor_top = 0.50
+anchor_right = 0.50
+anchor_bottom = 0.50
+offset_left = -192.0
+offset_top = -84.0
+offset_right = 192.0
+offset_bottom = 84.0
+grow_horizontal = 2
+grow_vertical = 2
+unique_name_in_owner = true
+visible = false
+theme_type_variation = &"Modal"
+
+[node name="Rows" type="VBoxContainer" parent="Overlays/Lobby"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="Overlays/Lobby/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "OUTPOST"
+horizontal_alignment = 1
+
+[node name="PlayAgain" type="Button" parent="Overlays/Lobby/Rows"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+text = "Start playtest"
+theme_type_variation = &"Accent"
