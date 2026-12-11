@@ -1,14 +1,24 @@
 [gd_scene format=3 uid="uid://tkbtdivb1057"]
 
-[ext_resource type="PackedScene" uid="uid://btmym2xpcxr3r" path="res://game/arena/outpost_v4_minimal.tscn" id="1_map"]
-[ext_resource type="PackedScene" uid="uid://0j6q3sm2t4hf" path="res://game/player/player.tscn" id="2_player"]
-[ext_resource type="Script" uid="uid://bo4qwuvl06mpt" path="res://game/playtest/playtest_camera.gd" id="3_camera"]
-[ext_resource type="PackedScene" path="res://game/playtest/training_dummy.tscn" id="6_dummy"]
-[ext_resource type="PackedScene" path="res://game/playtest/playtest_hud.tscn" id="7_hud"]
-
-[ext_resource type="PackedScene" path="res://game/playtest/sniper_loot/base_sniper_loot.tscn" id="8_loot"]
+[ext_resource type="PackedScene" uid="uid://btmym2xpcxr3r" path="res://game/arena/outpost_v4_minimal.tscn" id="arena"]
+[ext_resource type="Script" uid="uid://bo4qwuvl06mpt" path="res://game/playtest/playtest_camera.gd" id="camera"]
+[ext_resource type="Script" uid="uid://cw7gf6hgonbl4" path="res://game/weapons/effects/demo_combat.gd" id="combat"]
+[ext_resource type="Script" uid="uid://bouhgkaftrq4r" path="res://game/weapons/shared/gun_definition.gd" id="gun_type"]
+[ext_resource type="PackedScene" path="res://game/ui/demo_hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://game/playtest/demo_loot.tscn" id="loot"]
+[ext_resource type="Script" uid="uid://wmtyjuuqry01" path="res://game/playtest/demo_match.gd" id="match"]
+[ext_resource type="PackedScene" path="res://game/player/demo_pawn.tscn" id="pawn"]
+[ext_resource type="Resource" uid="uid://d4nb1k0q74iof" path="res://game/weapons/rifles/rifle_t1_ice_blue.tres" id="phase1"]
+[ext_resource type="Resource" uid="uid://cf1yk88bxlvpx" path="res://game/weapons/snipers/sniper_01_sand_gold.tres" id="phase2"]
+[ext_resource type="Resource" uid="uid://bkpe050tgp8aa" path="res://game/weapons/snipers/sniper_03_steel_blue.tres" id="phase3"]
+[ext_resource type="Resource" uid="uid://bwnby3mcnthpj" path="res://game/weapons/snipers/sniper_05_heavy_graphite.tres" id="phase4"]
+[ext_resource type="Resource" uid="uid://6kjdw2077qpf" path="res://game/weapons/pistols/pistol_standard.tres" id="starter"]
+[ext_resource type="Resource" path="res://game/player/poses/hero.tres" id="hero_pose"]
+[ext_resource type="Resource" path="res://game/player/poses/terrorist.tres" id="red_pose"]
 
 [node name="OutpostMinimalPlaytest" type="Node2D" unique_id=363755507]
+script = ExtResource("match")
+respawn_guns = Array[ExtResource("gun_type")]([ExtResource("starter"), ExtResource("phase1"), ExtResource("phase2"), ExtResource("phase3"), ExtResource("phase4")])
 
 [node name="Backdrop" type="CanvasLayer" parent="." unique_id=337301180]
 layer = -1
@@ -22,11 +32,13 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.05, 0.073, 0.08, 1)
 
-[node name="OutpostV4Minimal" parent="." unique_id=421472904 instance=ExtResource("1_map")]
+[node name="OutpostV4Minimal" parent="." unique_id=421472904 instance=ExtResource("arena")]
 
-[node name="Player" parent="." unique_id=1601886766 instance=ExtResource("2_player")]
+[node name="Player" parent="." unique_id=1601886766 instance=ExtResource("pawn")]
 position = Vector2(1665, 558)
 scale = Vector2(4, 4)
+move_speed = 550.0
+poses = ExtResource("hero_pose")
 
 [node name="PreviewCamera" type="Camera2D" parent="Player" unique_id=2100976745]
 scale = Vector2(1.0872835, 1.0811455)
@@ -35,18 +47,20 @@ limit_left = 7
 limit_top = 0
 limit_right = 17377
 limit_bottom = 7335
-script = ExtResource("3_camera")
+script = ExtResource("camera")
 zoom_multiplier = 0.4
 
-[node name="TrainingDummy" parent="." unique_id=1460753234 instance=ExtResource("6_dummy")]
-position = Vector2(2520, 549)
-scale = Vector2(2, 2)
+[node name="RedBot" parent="." unique_id=1656620267 instance=ExtResource("pawn")]
+position = Vector2(15705, 558)
+scale = Vector2(4, 4)
+team_id = 1
+poses = ExtResource("red_pose")
 
-[node name="BaseSniperLoot" parent="." instance=ExtResource("8_loot")]
+[node name="Combat" type="Node2D" parent="." unique_id=797306908]
+script = ExtResource("combat")
 
-[node name="HUD" parent="." unique_id=777150784 node_paths=PackedStringArray("player", "dummy", "arena") instance=ExtResource("7_hud")]
-process_mode = 0
-layer = 1
-player = NodePath("../Player")
-dummy = NodePath("../TrainingDummy")
-arena = NodePath("../OutpostV4Minimal")
+[node name="PlayerDrops" type="Node2D" parent="." unique_id=1727510744]
+
+[node name="LootSpawns" parent="." unique_id=1620287587 instance=ExtResource("loot")]
+
+[node name="HUD" parent="." unique_id=777150784 instance=ExtResource("hud")]

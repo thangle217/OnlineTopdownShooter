@@ -1,18 +1,20 @@
 [gd_scene format=3 uid="uid://btmym2xpcxr3r"]
 
-[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/crates/crate-olive-standard.png" id="2_h5qu3"]
-[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/crates/crate-wood-heavy.png" id="3_k60xu"]
-[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/props/command-map-table.png" id="3_ld5yc"]
-[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/props/comms-radar-dish.png" id="4_g8qse"]
-[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/crates/crate-steel-blueblack.png" id="4_lfmuj"]
-[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/props/field-generator.png" id="5_bngfq"]
-[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/props/footlocker-bench.png" id="6_bngfq"]
-[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/props/medkit-station.png" id="7_d118r"]
-[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/props/military-cot.png" id="8_4va5t"]
-[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/props/weapon-rack.png" id="9_bxgfs"]
-[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/props/tool-chest.png" id="9_r7fyt"]
-[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/props/ammo-pallet.png" id="10_yvgpa"]
-[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/props/armory-workbench.png" id="11_h5qu3"]
+[ext_resource type="Texture2D" uid="uid://ctg36ejc651j5" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/crates/crate-olive-standard.png" id="2_h5qu3"]
+[ext_resource type="Texture2D" uid="uid://cnkgghv75uxuf" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/props/cable-spool.png" id="2_lfmuj"]
+[ext_resource type="Texture2D" uid="uid://cou4ojqqxtedv" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/crates/crate-wood-heavy.png" id="3_k60xu"]
+[ext_resource type="Texture2D" uid="uid://cxyvtailycqnq" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/props/command-map-table.png" id="3_ld5yc"]
+[ext_resource type="Texture2D" uid="uid://divw8q3wattep" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/props/sandbag-corner.png" id="3_ytfmy"]
+[ext_resource type="Texture2D" uid="uid://dtug348bduiua" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/props/comms-radar-dish.png" id="4_g8qse"]
+[ext_resource type="Texture2D" uid="uid://cloukfkqpq2gq" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/crates/crate-steel-blueblack.png" id="4_lfmuj"]
+[ext_resource type="Texture2D" uid="uid://b5brnq6tsiuk5" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/props/field-generator.png" id="5_bngfq"]
+[ext_resource type="Texture2D" uid="uid://cplq6gi4140pc" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/props/footlocker-bench.png" id="6_bngfq"]
+[ext_resource type="Texture2D" uid="uid://b88y4uyt8sn71" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/props/medkit-station.png" id="7_d118r"]
+[ext_resource type="Texture2D" uid="uid://cl5x6nj6flsv7" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/props/military-cot.png" id="8_4va5t"]
+[ext_resource type="Texture2D" uid="uid://dt8ni2hct7ux1" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/props/weapon-rack.png" id="9_bxgfs"]
+[ext_resource type="Texture2D" uid="uid://bsrpcqhwnid32" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/props/tool-chest.png" id="9_r7fyt"]
+[ext_resource type="Texture2D" uid="uid://balc2t6ubfw5w" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/props/ammo-pallet.png" id="10_yvgpa"]
+[ext_resource type="Texture2D" uid="uid://dm5hdj2j0smap" path="res://assets/Chosen assets from raw assets and gen assets/Objects/TopdownFlag Military Decor Minimalist/props/armory-workbench.png" id="11_h5qu3"]
 [ext_resource type="PackedScene" path="res://game/arena/furniture_placeholder.tscn" id="furniture_art"]
 [ext_resource type="Script" uid="uid://88b2clevyrqi" path="res://game/arena/outpost_minimal_visuals.gd" id="minimal_visuals"]
 
@@ -133,14 +135,26 @@ size = Vector2(288, 144)
 [sub_resource type="RectangleShape2D" id="Rect_38"]
 size = Vector2(252, 171)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_wt34f"]
+radius = 47.668125
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3skrd"]
+radius = 47.668125
+
 [sub_resource type="RectangleShape2D" id="Rect_39"]
 size = Vector2(288, 153)
 
-[sub_resource type="RectangleShape2D" id="Rect_40"]
-size = Vector2(549, 135)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wt34f"]
+size = Vector2(231, 146)
 
-[sub_resource type="RectangleShape2D" id="Rect_41"]
-size = Vector2(549, 126)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t1ppb"]
+size = Vector2(160, 344.98462)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u0ya7"]
+size = Vector2(59.999878, 132.66656)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jri8q"]
+size = Vector2(82.99997, 55.66664)
 
 [sub_resource type="RectangleShape2D" id="Rect_42"]
 size = Vector2(324, 261)
@@ -192,27 +206,6 @@ size = Vector2(364.37573, 267.94916)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3skrd"]
 size = Vector2(223.12505, 117.94892)
-
-[sub_resource type="RectangleShape2D" id="Rect_54"]
-size = Vector2(270, 369)
-
-[sub_resource type="RectangleShape2D" id="Rect_55"]
-size = Vector2(324, 279)
-
-[sub_resource type="RectangleShape2D" id="Rect_56"]
-size = Vector2(288, 531)
-
-[sub_resource type="RectangleShape2D" id="Rect_57"]
-size = Vector2(297, 495)
-
-[sub_resource type="RectangleShape2D" id="Rect_58"]
-size = Vector2(270, 306)
-
-[sub_resource type="RectangleShape2D" id="Rect_59"]
-size = Vector2(450, 297)
-
-[sub_resource type="RectangleShape2D" id="Rect_60"]
-size = Vector2(414, 243)
 
 [sub_resource type="RectangleShape2D" id="Rect_61"]
 size = Vector2(360, 279)
@@ -1013,13 +1006,34 @@ collision_mask = 0
 visible = false
 shape = SubResource("Rect_38")
 
-[node name="Body07" type="StaticBody2D" parent="CoverCrates" unique_id=1566865952]
+[node name="Body09" type="StaticBody2D" parent="CoverCrates" unique_id=1095462476]
 position = Vector2(4203, 4450.5)
+scale = Vector2(3, 3)
 collision_mask = 0
 
-[node name="Collider" type="CollisionShape2D" parent="CoverCrates/Body07" unique_id=2125932375]
+[node name="Collider" type="CollisionShape2D" parent="CoverCrates/Body09" unique_id=986801207]
 visible = false
-shape = SubResource("Rect_38")
+shape = SubResource("CircleShape2D_wt34f")
+
+[node name="Sprite2D" type="Sprite2D" parent="CoverCrates/Body09" unique_id=714845930]
+position = Vector2(0.00012207031, -0.06267625)
+scale = Vector2(0.7881935, 0.7977419)
+texture = ExtResource("2_lfmuj")
+
+[node name="Body14" type="StaticBody2D" parent="CoverCrates" unique_id=1390889440]
+position = Vector2(4440, 4470)
+scale = Vector2(3, 3)
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape2D" parent="CoverCrates/Body14" unique_id=1615829678]
+visible = false
+position = Vector2(347.33328, 240.33331)
+shape = SubResource("CircleShape2D_3skrd")
+
+[node name="Sprite2D" type="Sprite2D" parent="CoverCrates/Body14" unique_id=304120788]
+position = Vector2(347.3333, 239.99997)
+scale = Vector2(0.7881935, 0.7977419)
+texture = ExtResource("2_lfmuj")
 
 [node name="Body08" type="StaticBody2D" parent="CoverCrates" unique_id=1758956410]
 position = Vector2(13167, 4450.5)
@@ -1028,14 +1042,6 @@ collision_mask = 0
 [node name="Collider" type="CollisionShape2D" parent="CoverCrates/Body08" unique_id=40041355]
 visible = false
 shape = SubResource("Rect_38")
-
-[node name="Body09" type="StaticBody2D" parent="CoverCrates" unique_id=182589409]
-position = Vector2(5643, 5584.5)
-collision_mask = 0
-
-[node name="Collider" type="CollisionShape2D" parent="CoverCrates/Body09" unique_id=1370925346]
-visible = false
-shape = SubResource("Rect_39")
 
 [node name="Body10" type="StaticBody2D" parent="CoverCrates" unique_id=603915213]
 position = Vector2(11727, 5584.5)
@@ -1062,36 +1068,90 @@ visible = false
 shape = SubResource("Rect_36")
 
 [node name="Body13" type="StaticBody2D" parent="CoverCrates" unique_id=1989682457]
-position = Vector2(7564.5, 2785.5)
+position = Vector2(7642, 2657)
+scale = Vector2(1.2, 1.2)
 collision_mask = 0
 
-[node name="Collider" type="CollisionShape2D" parent="CoverCrates/Body13" unique_id=1906674261]
-visible = false
-shape = SubResource("Rect_40")
+[node name="Sprite2D" type="Sprite2D" parent="CoverCrates/Body13" unique_id=2059634423]
+position = Vector2(116.499756, 191.50003)
+scale = Vector2(2.5965884, 2.2244322)
+texture = ExtResource("3_ytfmy")
 
-[node name="Body14" type="StaticBody2D" parent="CoverCrates" unique_id=302987237]
-position = Vector2(9805.5, 2785.5)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CoverCrates/Body13" unique_id=837597501]
+visible = false
+position = Vector2(199.5, 91)
+shape = SubResource("RectangleShape2D_wt34f")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="CoverCrates/Body13" unique_id=1677525110]
+visible = false
+position = Vector2(2.9736328, 190.49219)
+rotation = 0.004423915
+shape = SubResource("RectangleShape2D_t1ppb")
+
+[node name="Body23" type="StaticBody2D" parent="CoverCrates" unique_id=1270109656]
+position = Vector2(9700.001, 4587)
+rotation = 3.1415927
+scale = Vector2(1.2, 1.2)
 collision_mask = 0
 
-[node name="Collider" type="CollisionShape2D" parent="CoverCrates/Body14" unique_id=1819518070]
+[node name="Sprite2D" type="Sprite2D" parent="CoverCrates/Body23" unique_id=1474165442]
+position = Vector2(116.499756, 191.50003)
+scale = Vector2(2.5965884, 2.2244322)
+texture = ExtResource("3_ytfmy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CoverCrates/Body23" unique_id=355277414]
 visible = false
-shape = SubResource("Rect_40")
+position = Vector2(199.5, 91)
+shape = SubResource("RectangleShape2D_wt34f")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="CoverCrates/Body23" unique_id=1107718093]
+visible = false
+position = Vector2(2.9736328, 190.49219)
+rotation = 0.004423915
+shape = SubResource("RectangleShape2D_t1ppb")
 
 [node name="Body15" type="StaticBody2D" parent="CoverCrates" unique_id=1274387155]
-position = Vector2(7564.5, 4545)
+position = Vector2(7550, 4476)
+scale = Vector2(3, 3)
 collision_mask = 0
 
-[node name="Collider" type="CollisionShape2D" parent="CoverCrates/Body15" unique_id=706968610]
-visible = false
-shape = SubResource("Rect_41")
+[node name="Sprite2D" type="Sprite2D" parent="CoverCrates/Body15" unique_id=73090568]
+position = Vector2(88.33334, -41.33329)
+rotation = -1.5707964
+scale = Vector2(0.85982686, 0.949056)
+texture = ExtResource("3_ytfmy")
 
-[node name="Body16" type="StaticBody2D" parent="CoverCrates" unique_id=1583043808]
-position = Vector2(9805.5, 4545)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CoverCrates/Body15" unique_id=1786622248]
+visible = false
+position = Vector2(45.666748, -41.333252)
+shape = SubResource("RectangleShape2D_u0ya7")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="CoverCrates/Body15" unique_id=363768006]
+visible = false
+position = Vector2(117.83325, -2.833252)
+shape = SubResource("RectangleShape2D_jri8q")
+
+[node name="Body16" type="StaticBody2D" parent="CoverCrates" unique_id=1314068437]
+position = Vector2(9834, 2752)
+rotation = 3.1415927
+scale = Vector2(3, 3)
 collision_mask = 0
 
-[node name="Collider" type="CollisionShape2D" parent="CoverCrates/Body16" unique_id=991215732]
+[node name="Sprite2D" type="Sprite2D" parent="CoverCrates/Body16" unique_id=1394811597]
+position = Vector2(88.33334, -41.33329)
+rotation = -1.5707964
+scale = Vector2(0.85982686, 0.949056)
+texture = ExtResource("3_ytfmy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CoverCrates/Body16" unique_id=1313701170]
 visible = false
-shape = SubResource("Rect_41")
+position = Vector2(45.666748, -41.333252)
+shape = SubResource("RectangleShape2D_u0ya7")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="CoverCrates/Body16" unique_id=1346296211]
+visible = false
+position = Vector2(117.83325, -2.833252)
+shape = SubResource("RectangleShape2D_jri8q")
 
 [node name="Body17" type="StaticBody2D" parent="CoverCrates" unique_id=1767923124]
 position = Vector2(8145, 1102.5)
@@ -1101,6 +1161,11 @@ collision_mask = 0
 visible = false
 shape = SubResource("Rect_42")
 
+[node name="Sprite2D" type="Sprite2D" parent="CoverCrates/Body17" unique_id=1291786679]
+position = Vector2(-1.5002956, -0.50006247)
+scale = Vector2(2.3312445, 2.0833335)
+texture = ExtResource("3_k60xu")
+
 [node name="Body18" type="StaticBody2D" parent="CoverCrates" unique_id=864045164]
 position = Vector2(9216, 1102.5)
 collision_mask = 0
@@ -1108,6 +1173,11 @@ collision_mask = 0
 [node name="Collider" type="CollisionShape2D" parent="CoverCrates/Body18" unique_id=1300939052]
 visible = false
 shape = SubResource("Rect_42")
+
+[node name="Sprite2D" type="Sprite2D" parent="CoverCrates/Body18" unique_id=958664524]
+position = Vector2(-1.5002956, -0.50006247)
+scale = Vector2(2.3312445, 2.0833335)
+texture = ExtResource("3_k60xu")
 
 [node name="Body19" type="StaticBody2D" parent="CoverCrates" unique_id=1315817013]
 position = Vector2(8685, 1516.5)
@@ -1117,6 +1187,11 @@ collision_mask = 0
 visible = false
 shape = SubResource("Rect_43")
 
+[node name="Sprite2D" type="Sprite2D" parent="CoverCrates/Body19" unique_id=2145620836]
+position = Vector2(-1.5002956, -0.50006247)
+scale = Vector2(2.3312445, 2.0833335)
+texture = ExtResource("3_k60xu")
+
 [node name="Body20" type="StaticBody2D" parent="CoverCrates" unique_id=621286628]
 position = Vector2(8145, 5845.5)
 collision_mask = 0
@@ -1124,6 +1199,11 @@ collision_mask = 0
 [node name="Collider" type="CollisionShape2D" parent="CoverCrates/Body20" unique_id=1466658024]
 visible = false
 shape = SubResource("Rect_43")
+
+[node name="Sprite2D" type="Sprite2D" parent="CoverCrates/Body20" unique_id=1176584222]
+position = Vector2(-1.5002956, -0.50006247)
+scale = Vector2(2.3312445, 2.0833335)
+texture = ExtResource("2_h5qu3")
 
 [node name="Body21" type="StaticBody2D" parent="CoverCrates" unique_id=776781077]
 position = Vector2(9216, 5845.5)
@@ -1133,6 +1213,11 @@ collision_mask = 0
 visible = false
 shape = SubResource("Rect_43")
 
+[node name="Sprite2D" type="Sprite2D" parent="CoverCrates/Body21" unique_id=333572745]
+position = Vector2(-1.5002956, -0.50006247)
+scale = Vector2(2.3312445, 2.0833335)
+texture = ExtResource("2_h5qu3")
+
 [node name="Body22" type="StaticBody2D" parent="CoverCrates" unique_id=926546749]
 position = Vector2(8685, 6250.5)
 collision_mask = 0
@@ -1140,6 +1225,11 @@ collision_mask = 0
 [node name="Collider" type="CollisionShape2D" parent="CoverCrates/Body22" unique_id=479646627]
 visible = false
 shape = SubResource("Rect_42")
+
+[node name="Sprite2D" type="Sprite2D" parent="CoverCrates/Body22" unique_id=301743616]
+position = Vector2(6.999852, -1.9998884)
+scale = Vector2(2.3750036, 2.2734423)
+texture = ExtResource("2_h5qu3")
 
 [node name="Furniture" type="Node2D" parent="." unique_id=1980549839]
 
@@ -1149,6 +1239,7 @@ collision_mask = 0
 metadata/_edit_group_ = true
 
 [node name="Collider" type="CollisionShape2D" parent="Furniture/Body01" unique_id=368815760]
+visible = false
 position = Vector2(0.5, -1.5)
 scale = Vector2(1.8, 1.48)
 shape = SubResource("RectangleShape2D_d118r")
@@ -1165,6 +1256,7 @@ collision_mask = 0
 metadata/_edit_group_ = true
 
 [node name="Collider" type="CollisionShape2D" parent="Furniture/Body02" unique_id=1671630131]
+visible = false
 position = Vector2(0.5, -1.5)
 scale = Vector2(1.8, 1.48)
 shape = SubResource("RectangleShape2D_d118r")
@@ -1181,6 +1273,7 @@ collision_mask = 0
 metadata/_edit_group_ = true
 
 [node name="Collider" type="CollisionShape2D" parent="Furniture/Body03" unique_id=54887040]
+visible = false
 position = Vector2(0.5, -1.5)
 scale = Vector2(1.8, 1.48)
 shape = SubResource("RectangleShape2D_d118r")
@@ -1535,6 +1628,7 @@ collision_mask = 0
 metadata/_edit_group_ = true
 
 [node name="Collider" type="CollisionShape2D" parent="Furniture/Body25" unique_id=248361502]
+visible = false
 position = Vector2(24.0625, -33.97441)
 shape = SubResource("RectangleShape2D_rrt76")
 
@@ -1552,6 +1646,7 @@ collision_mask = 0
 metadata/_edit_group_ = true
 
 [node name="Collider" type="CollisionShape2D" parent="Furniture/Body27" unique_id=450820779]
+visible = false
 position = Vector2(24.375244, -33.974426)
 shape = SubResource("RectangleShape2D_ei4m6")
 
@@ -1569,6 +1664,7 @@ collision_mask = 0
 metadata/_edit_group_ = true
 
 [node name="Collider" type="CollisionShape2D" parent="Furniture/Body29" unique_id=849308026]
+visible = false
 position = Vector2(-66.25, -91.02581)
 shape = SubResource("RectangleShape2D_h3a1o")
 
@@ -1649,90 +1745,6 @@ texture_filter = 1
 position = Vector2(24.375, -33.97452)
 scale = Vector2(-1.0469271, -1.3005459)
 texture = ExtResource("9_bxgfs")
-
-[node name="Body22" type="StaticBody2D" parent="Furniture" unique_id=244843595]
-position = Vector2(17010, 4810.5)
-collision_mask = 0
-metadata/_edit_group_ = true
-
-[node name="Collider" type="CollisionShape2D" parent="Furniture/Body22" unique_id=1492248623]
-visible = false
-shape = SubResource("Rect_54")
-
-[node name="Placeholder" parent="Furniture/Body22" unique_id=1997213150 instance=ExtResource("furniture_art")]
-scale = Vector2(270, 369)
-
-[node name="Body24" type="StaticBody2D" parent="Furniture" unique_id=591858565]
-position = Vector2(16956, 5386.5)
-collision_mask = 0
-metadata/_edit_group_ = true
-
-[node name="Collider" type="CollisionShape2D" parent="Furniture/Body24" unique_id=396715962]
-visible = false
-shape = SubResource("Rect_55")
-
-[node name="Placeholder" parent="Furniture/Body24" unique_id=580476503 instance=ExtResource("furniture_art")]
-scale = Vector2(324, 279)
-
-[node name="Body26" type="StaticBody2D" parent="Furniture" unique_id=1460530951]
-position = Vector2(16956, 5908.5)
-collision_mask = 0
-metadata/_edit_group_ = true
-
-[node name="Collider" type="CollisionShape2D" parent="Furniture/Body26" unique_id=1169173384]
-visible = false
-shape = SubResource("Rect_56")
-
-[node name="Placeholder" parent="Furniture/Body26" unique_id=1190231598 instance=ExtResource("furniture_art")]
-scale = Vector2(288, 531)
-
-[node name="Body28" type="StaticBody2D" parent="Furniture" unique_id=1559196676]
-position = Vector2(15583.5, 5593.5)
-collision_mask = 0
-metadata/_edit_group_ = true
-
-[node name="Collider" type="CollisionShape2D" parent="Furniture/Body28" unique_id=290278685]
-visible = false
-shape = SubResource("Rect_57")
-
-[node name="Placeholder" parent="Furniture/Body28" unique_id=1919944011 instance=ExtResource("furniture_art")]
-scale = Vector2(297, 495)
-
-[node name="Body30" type="StaticBody2D" parent="Furniture" unique_id=1872709341]
-position = Vector2(15606, 6057)
-collision_mask = 0
-metadata/_edit_group_ = true
-
-[node name="Collider" type="CollisionShape2D" parent="Furniture/Body30" unique_id=488376769]
-visible = false
-shape = SubResource("Rect_58")
-
-[node name="Placeholder" parent="Furniture/Body30" unique_id=608160475 instance=ExtResource("furniture_art")]
-scale = Vector2(270, 306)
-
-[node name="Body32" type="StaticBody2D" parent="Furniture" unique_id=95784736]
-position = Vector2(16155, 6385.5)
-collision_mask = 0
-metadata/_edit_group_ = true
-
-[node name="Collider" type="CollisionShape2D" parent="Furniture/Body32" unique_id=1653227629]
-visible = false
-shape = SubResource("Rect_59")
-
-[node name="Placeholder" parent="Furniture/Body32" unique_id=1257822955 instance=ExtResource("furniture_art")]
-scale = Vector2(450, 297)
-
-[node name="Body34" type="StaticBody2D" parent="Furniture" unique_id=588905575]
-position = Vector2(16893, 6430.5)
-collision_mask = 0
-metadata/_edit_group_ = true
-
-[node name="Collider" type="CollisionShape2D" parent="Furniture/Body34" unique_id=158604498]
-visible = false
-shape = SubResource("Rect_60")
-
-[node name="Placeholder" parent="Furniture/Body34" unique_id=1042075006 instance=ExtResource("furniture_art")]
-scale = Vector2(414, 243)
 
 [node name="Body36" type="StaticBody2D" parent="Furniture" unique_id=917981899]
 position = Vector2(16947, 6835.5)

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="GunDefinition" format=3 uid="uid://dy2mc47wvgp4c"]
+
+[ext_resource type="Script" uid="uid://bouhgkaftrq4r" path="res://game/weapons/shared/gun_definition.gd" id="1_def"]
+[ext_resource type="Texture2D" uid="uid://d3mrindyjwx31" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Sniper/sniper-ref-08-dark-steel.png" id="2_icon"]
+[ext_resource type="Texture2D" uid="uid://k7t1ec7orwvj" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Sniper/held_v2/sniper_08_dark_steel_held.png" id="3_held"]
+[ext_resource type="Texture2D" uid="uid://l3uko75j4rh1" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Sniper/projectiles/sniper-ref-08-dark-steel.png" id="4_projectile"]
+
+[resource]
+script = ExtResource("1_def")
+display_name = "Sniper Thép tối"
+tier = 4
+damage = 55
+shot_interval = 0.85
+magazine_size = 5
+starting_reserve = 20
+reload_duration = 1.65
+projectile_speed = 1850.0
+projectile_range = 2800.0
+spread_per_shot = 1.5
+max_spread = 3.0
+inventory_icon = ExtResource("2_icon")
+use_rifle_hold_pose = true
+held_texture = ExtResource("3_held")
+held_texture_scale = 0.25
+held_top_left = Vector2(-8, 4)
+muzzle_offset = Vector2(-3, 28)
+projectile_texture = ExtResource("4_projectile")
+projectile_scale = 3.0
+trail_enabled = false

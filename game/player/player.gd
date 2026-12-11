@@ -9,7 +9,12 @@ const PICKUP_BLOCKERS := 1 | 4
 
 @export_range(0.0, 1000.0, 1.0, "or_greater") var move_speed := 360.0
 
-@export var rifle_hold_pose: Texture2D
+@export var poses: CharacterPoses
+
+@export_group("Shallow Water")
+@export var water_ripple_scene: PackedScene
+@export_range(16.0, 300.0, 2.0, "suffix:px") var water_ripple_step_distance := 92.0
+@export_range(0.05, 1.0, 0.02, "suffix:s") var water_ripple_min_interval := 0.16
 
 @onready var visual: Node2D = $Visual
 @onready var body: Sprite2D = $Visual/Body
@@ -20,24 +25,27 @@ var equipped_slot := -1
 var _controls_enabled := true
 var _fire_blocked_until_release := false
 var _pickup_target: GunDrop
-var _default_hold_pose: Texture2D
+var _water_zones: Dictionary = {}
+var _water_ripple_distance := 0.0
+var _water_ripple_cooldown := 0.0
 
 
 func _ready() -> void:
-	_default_hold_pose = body.texture
 	for child in gun_slots.get_children():
 		if child is Gun:
 			child.hide()
 	equip(0)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not _controls_enabled:
 		velocity = Vector2.ZERO
 		return
 	var move_direction := Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
-	velocity = move_direction * move_speed
+	var previous_position := global_position
+	velocity = move_direction * get_effective_move_speed()
 	move_and_slide()
+	_update_water_ripples(delta, global_position.distance_to(previous_position))
 	aim_at(get_global_mouse_position())
 
 	if Input.is_action_just_pressed(&"equip_primary"):
@@ -69,6 +77,39 @@ func set_controls_enabled(enabled: bool) -> void:
 
 func get_hit_surface() -> StringName:
 	return &"flesh"
+
+
+func enter_shallow_water(zone: Object, speed_multiplier: float) -> void:
+	if zone == null:
+		return
+	var was_dry := _water_zones.is_empty()
+	_water_zones[zone.get_instance_id()] = clampf(speed_multiplier, 0.1, 1.0)
+	if was_dry:
+		_water_ripple_distance = 0.0
+		_water_ripple_cooldown = water_ripple_min_interval
+		_spawn_water_ripple()
+
+
+func exit_shallow_water(zone: Object) -> void:
+	if zone == null:
+		return
+	_water_zones.erase(zone.get_instance_id())
+	if _water_zones.is_empty():
+		_water_ripple_distance = 0.0
+		_water_ripple_cooldown = 0.0
+
+
+func is_in_shallow_water() -> bool:
+	return not _water_zones.is_empty()
+
+
+func get_effective_move_speed() -> float:
+	if _water_zones.is_empty():
+		return move_speed
+	var min_mult := 1.0
+	for mult_value: float in _water_zones.values():
+		min_mult = minf(min_mult, mult_value)
+	return move_speed * min_mult
 
 
 func aim_at(world_position: Vector2) -> void:
@@ -116,11 +157,19 @@ func try_pick_up_gun(drop: GunDrop) -> bool:
 
 
 func _present_equipped_gun() -> void:
-	body.texture = _default_hold_pose
-	if equipped_gun.definition.use_rifle_hold_pose and rifle_hold_pose != null:
-		body.texture = rifle_hold_pose
+	if poses != null:
+		var pose := poses.for_gun(equipped_gun.definition.gun_type)
+		apply_hold_pose(pose)
+		equipped_gun.set_grip(pose.grip)
 	equipped_gun.show()
 	equipped_gun_changed.emit(equipped_gun)
+
+
+func apply_hold_pose(pose: HoldPose) -> void:
+	body.texture = pose.body
+	var front_hand := visual.get_node_or_null("FrontHand") as Sprite2D
+	if front_hand != null:
+		front_hand.texture = pose.front_hand
 
 
 func _can_reach_drop(drop: GunDrop) -> bool:
@@ -154,3 +203,26 @@ func _set_pickup_target(drop: GunDrop) -> void:
 	if drop != null:
 		drop.set_highlighted(true)
 	pickup_target_changed.emit(drop)
+
+
+func _update_water_ripples(delta: float, moved_distance: float) -> void:
+	if _water_zones.is_empty():
+		return
+	_water_ripple_cooldown = maxf(0.0, _water_ripple_cooldown - delta)
+	if moved_distance <= 0.5:
+		return
+	_water_ripple_distance += moved_distance
+	if _water_ripple_distance >= water_ripple_step_distance and _water_ripple_cooldown <= 0.0:
+		_water_ripple_distance = 0.0
+		_water_ripple_cooldown = water_ripple_min_interval
+		_spawn_water_ripple()
+
+
+func _spawn_water_ripple() -> void:
+	if water_ripple_scene == null or get_parent() == null:
+		return
+	var ripple := water_ripple_scene.instantiate() as Node2D
+	if ripple == null:
+		return
+	get_parent().add_child(ripple)
+	ripple.global_position = global_position

@@ -12,7 +12,6 @@ enum Screen { GAME, SCOREBOARD, PAUSE, LEAVE_CONFIRM, LOBBY, RESPAWN, RESULTS }
 
 const TEAM_COLORS := [Color("#54dcff"), Color("#ff817d")]
 const TABLE_HEADERS := ["PLAYER", "K", "D", "CAPS", "RTT"]
-const ARROWS := ["→", "↘", "↓", "↙", "←", "↖", "↑", "↗"]
 
 @onready var minimap = %Minimap
 
@@ -75,7 +74,7 @@ func set_target(health: int, maximum: int) -> void:
 
 
 func set_match(blue_score: int, red_score: int, seconds_left: float) -> void:
-	%Score.text = "—  :  —" if blue_score < 0 else "%d  :  %d" % [blue_score, red_score]
+	%Score.text = "—  :  —" if blue_score < 0 else "%d  –  %d" % [blue_score, red_score]
 	_clock = format_seconds(seconds_left)
 	%MatchClock.text = _clock
 	_score_summary = "BLUE   %s   RED" % %Score.text
@@ -93,7 +92,7 @@ func set_health(value: int, maximum: int, effects: String = "") -> void:
 func set_pickup_prompt(weapon_name: String, slot: int) -> void:
 	%PickupPrompt.visible = not weapon_name.is_empty()
 	if %PickupPrompt.visible:
-		%PickupLabel.text = "F   ·   %s   →   Ô %d" % [weapon_name, slot]
+		%PickupLabel.text = "F   ·   %s   ·   Ô %d" % [weapon_name, slot]
 
 
 func set_gun_icon(slot: int, texture: Texture2D) -> void:
@@ -139,10 +138,10 @@ func set_objectives(flag_status: String, boss_status: String, tank_status: Strin
 
 func set_flag_direction(team: int, offset: Vector2) -> void:
 	var chip: PanelContainer = %Blue if team == 0 else %Red
-	var arrow: Label = %BlueArrow if team == 0 else %RedArrow
+	var arrow: Control = %BlueArrow if team == 0 else %RedArrow
 	chip.visible = offset.is_finite() and not offset.is_zero_approx()
 	if chip.visible:
-		arrow.text = ARROWS[posmod(roundi(offset.angle() / (PI / 4.0)), ARROWS.size())]
+		arrow.set(&"direction", offset.normalized())
 
 
 func set_capture(progress: float) -> void:
@@ -169,9 +168,9 @@ func set_respawn(seconds_left: float, disconnected: bool, spectating: String) ->
 
 func set_results(title: String, blue_score: int, red_score: int, blue_names: PackedStringArray, red_names: PackedStringArray) -> void:
 	%ResultTitle.text = title
-	var title_color: Color = {"Victory": TEAM_COLORS[0], "Defeat": TEAM_COLORS[1]}.get(title, Color.WHITE)
+	var title_color: Color = {"Victory": TEAM_COLORS[0], "Defeat": TEAM_COLORS[1], "Đội xanh thắng": TEAM_COLORS[0], "Đội đỏ thắng": TEAM_COLORS[1]}.get(title, Color.WHITE)
 	%ResultTitle.add_theme_color_override(&"font_color", title_color)
-	%ResultScore.text = "%d  :  %d" % [blue_score, red_score]
+	%ResultScore.text = "%d  –  %d" % [blue_score, red_score]
 	%ResultBlue.text = "▪  " + "\n▪  ".join(blue_names)
 	%ResultRed.text = "▪  " + "\n▪  ".join(red_names)
 
@@ -234,3 +233,30 @@ static func format_seconds(seconds: float) -> String:
 	var whole := ceili(seconds)
 	@warning_ignore("integer_division")
 	return "%02d:%02d" % [whole / 60, whole % 60]
+
+
+func set_interact_prompt(message: String) -> void:
+	%PickupPrompt.visible = not message.is_empty()
+	%PickupLabel.text = message
+
+
+func set_extra_slot(slot: int, item: ItemDefinition, count: int) -> void:
+	var container: Control = get_node("InGame/Loadout/Slots/Slot%d/Rows" % slot)
+	var quantity: Label = container.get_node("Slot%dCount" % slot)
+	quantity.text = "%d" % count if count > 0 else "—"
+	var glyph := container.get_node("Icon") as Control
+	var art := container.get_node_or_null("ItemArt") as TextureRect
+	if art == null:
+		art = TextureRect.new()
+		art.name = "ItemArt"
+		art.custom_minimum_size = glyph.custom_minimum_size
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		container.add_child(art)
+		container.move_child(art, glyph.get_index())
+	art.texture = item.inventory_icon if item != null else null
+	art.modulate = (item as GrenadeDefinition).art_tint if item is GrenadeDefinition else Color.WHITE
+	art.visible = art.texture != null
+	glyph.visible = not art.visible

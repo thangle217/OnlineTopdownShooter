@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="GunDefinition" format=3 uid="uid://d4nb1k0q74iof"]
+
+[ext_resource type="Script" uid="uid://bouhgkaftrq4r" path="res://game/weapons/shared/gun_definition.gd" id="1_definition"]
+[ext_resource type="Texture2D" uid="uid://eb7fea8vi4yv" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Rifle/Icon29_29.png" id="2_icon"]
+[ext_resource type="Texture2D" uid="uid://gt47ie5sh8td" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Rifle/tier_1/rifle_t1_ice_blue_held.png" id="3_held"]
+[ext_resource type="Texture2D" uid="uid://5x6ntsben14u" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Rifle/tier_1/rifle_t1_ice_blue_projectile.png" id="4_projectile"]
+
+[resource]
+script = ExtResource("1_definition")
+display_name = "Rifle Ice Blue"
+damage = 5
+shot_interval = 0.05
+automatic = true
+magazine_size = 24
+starting_reserve = 72
+reload_duration = 1.45
+projectile_speed = 3300.0
+projectile_range = 1900.0
+spread_per_shot = 3.0
+max_spread = 8.5
+spread_recovery = 33.0
+inventory_icon = ExtResource("2_icon")
+use_rifle_hold_pose = true
+held_texture = ExtResource("3_held")
+held_texture_scale = 0.275
+held_top_left = Vector2(-8, 4)
+muzzle_offset = Vector2(-3, 24)
+projectile_texture = ExtResource("4_projectile")
+projectile_scale = 5.0
+trail_color = Color(0.56, 0.86, 1, 0.78)
+trail_length = 252.0
+trail_width = 12.0
+trail_linger_duration = 0.2
+muzzle_flash_color = Color(0.72, 0.96, 1, 0.92)
+muzzle_flash_scale = 0.8
+impact_pixel_count = 4

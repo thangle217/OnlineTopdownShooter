@@ -2,11 +2,12 @@
 
 [ext_resource type="Script" path="res://game/player/player.gd" id="1_player"]
 [ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/First team character/Khung mẫu cầm súng cho nhân vật 1/Hero_Pistol_KhungCamSung4.png" id="2_body"]
-[ext_resource type="PackedScene" path="res://game/combat/pistols/standard_pistol.tscn" id="3_standard"]
-[ext_resource type="PackedScene" path="res://game/combat/pistols/energy_pistol.tscn" id="4_energy"]
+[ext_resource type="PackedScene" path="res://game/weapons/pistols/pistol_standard.tscn" id="3_standard"]
+[ext_resource type="PackedScene" path="res://game/weapons/pistols/pistol_energy.tscn" id="4_energy"]
 [ext_resource type="Script" path="res://game/player/player_foot_shadow.gd" id="5_foot_shadow"]
 
-[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/First team character/Khung mẫu cầm súng cho nhân vật 1/Hero_Rifle_KhungCamSung5.png" id="6_rifle_pose"]
+[ext_resource type="Resource" path="res://game/player/poses/hero.tres" id="6_poses"]
+[ext_resource type="PackedScene" path="res://game/arena/water_ripple.tscn" id="7_water_ripple"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_player"]
 radius = 14.0
@@ -17,7 +18,8 @@ collision_layer = 2
 collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_player")
-rifle_hold_pose = ExtResource("6_rifle_pose")
+poses = ExtResource("6_poses")
+water_ripple_scene = ExtResource("7_water_ripple")
 
 [node name="Collider" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_player")
@@ -38,3 +40,5 @@ texture = ExtResource("2_body")
 
 [node name="EnergyPistol" parent="Visual/GunSlots" instance=ExtResource("4_energy")]
 visible = false
+
+[node name="FrontHand" type="Sprite2D" parent="Visual"]

@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="CharacterPoses" format=3 uid="uid://bntcmgy6jpm1c"]
+
+[ext_resource type="Texture2D" uid="uid://xdwnu7pip86g" path="res://assets/Chosen assets from raw assets and gen assets/Character poses/hero_flame.png" id="flame"]
+[ext_resource type="Texture2D" uid="uid://cejsu0nm62bqp" path="res://assets/Chosen assets from raw assets and gen assets/Character poses/hero_knife.png" id="knife"]
+[ext_resource type="Texture2D" uid="uid://co7taa06wwpgr" path="res://assets/Chosen assets from raw assets and gen assets/Character poses/hero_knife_hand.png" id="knife_hand"]
+[ext_resource type="Texture2D" uid="uid://dmwbn1lx8rjsg" path="res://assets/Chosen assets from raw assets and gen assets/Character poses/hero_launcher.png" id="launcher"]
+[ext_resource type="Texture2D" uid="uid://caqf6kn3p75j4" path="res://assets/Chosen assets from raw assets and gen assets/Character poses/hero_pistol.png" id="pistol"]
+[ext_resource type="Script" uid="uid://j3q31noldokn" path="res://game/player/poses/hold_pose.gd" id="pose"]
+[ext_resource type="Script" uid="uid://3ypgyhafc0um" path="res://game/player/poses/character_poses.gd" id="profile"]
+[ext_resource type="Texture2D" uid="uid://3thd1cdbd2ny" path="res://assets/Chosen assets from raw assets and gen assets/Character poses/hero_rifle.png" id="rifle"]
+[ext_resource type="Texture2D" uid="uid://b0pgpurm5o4f5" path="res://assets/Chosen assets from raw assets and gen assets/Character poses/hero_rifle_hand.png" id="rifle_hand"]
+[ext_resource type="Texture2D" uid="uid://f4thjm8gxgte" path="res://assets/Chosen assets from raw assets and gen assets/Character poses/hero_shotgun.png" id="shotgun"]
+[ext_resource type="Texture2D" uid="uid://d3ncpkg3wlrfw" path="res://assets/Chosen assets from raw assets and gen assets/Character poses/hero_shotgun_hand.png" id="shotgun_hand"]
+[ext_resource type="Texture2D" uid="uid://ber2ng76bhucb" path="res://assets/Chosen assets from raw assets and gen assets/Character poses/hero_smg.png" id="smg"]
+[ext_resource type="Texture2D" uid="uid://dmj3kk5cqveg0" path="res://assets/Chosen assets from raw assets and gen assets/Character poses/hero_smg_hand.png" id="smg_hand"]
+[ext_resource type="Texture2D" uid="uid://cb10mud0x5m5n" path="res://assets/Chosen assets from raw assets and gen assets/Character poses/hero_sniper.png" id="sniper"]
+[ext_resource type="Texture2D" uid="uid://dwd245qjrc2l7" path="res://assets/Chosen assets from raw assets and gen assets/Character poses/hero_sniper_hand.png" id="sniper_hand"]
+
+[sub_resource type="Resource" id="P_pistol"]
+script = ExtResource("pose")
+body = ExtResource("pistol")
+grip = Vector2(-1, 9)
+support_hand = Vector2(5, 7)
+
+[sub_resource type="Resource" id="P_rifle"]
+script = ExtResource("pose")
+body = ExtResource("rifle")
+grip = Vector2(-3, 8)
+support_hand = Vector2(2, 7)
+front_hand = ExtResource("rifle_hand")
+
+[sub_resource type="Resource" id="P_sniper"]
+script = ExtResource("pose")
+body = ExtResource("sniper")
+support_hand = Vector2(0, 10)
+front_hand = ExtResource("sniper_hand")
+
+[sub_resource type="Resource" id="P_smg"]
+script = ExtResource("pose")
+body = ExtResource("smg")
+grip = Vector2(-3, 6)
+support_hand = Vector2(1, 6)
+front_hand = ExtResource("smg_hand")
+
+[sub_resource type="Resource" id="P_shotgun"]
+script = ExtResource("pose")
+body = ExtResource("shotgun")
+support_hand = Vector2(1, 9)
+front_hand = ExtResource("shotgun_hand")
+
+[sub_resource type="Resource" id="P_launcher"]
+script = ExtResource("pose")
+body = ExtResource("launcher")
+grip = Vector2(-6, 6)
+support_hand = Vector2(4, 8)
+
+[sub_resource type="Resource" id="P_flame"]
+script = ExtResource("pose")
+body = ExtResource("flame")
+grip = Vector2(-4, 6)
+
+[sub_resource type="Resource" id="P_knife"]
+script = ExtResource("pose")
+body = ExtResource("knife")
+grip = Vector2(-4, 8)
+support_hand = Vector2(-2, 9)
+front_hand = ExtResource("knife_hand")
+
+[resource]
+script = ExtResource("profile")
+gun_poses = Array[ExtResource("pose")]([SubResource("P_pistol"), SubResource("P_rifle"), SubResource("P_sniper"), SubResource("P_smg"), SubResource("P_shotgun"), SubResource("P_launcher"), SubResource("P_flame")])
+empty = SubResource("P_pistol")
+knife = SubResource("P_knife")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="GrenadeDefinition" format=3 uid="uid://f0vo756mfog"]
+
+[ext_resource type="Script" uid="uid://bw3pbu5vf2gd8" path="res://game/weapons/shared/grenade_definition.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dsme2frhb56ap" path="res://assets/Chosen assets from raw assets and gen assets/Demo equipment/frag.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+held_texture = ExtResource("2")
+thrown_texture = ExtResource("2")
+display_name = "FRAG · Lựu đạn mảnh"
+inventory_icon = ExtResource("2")

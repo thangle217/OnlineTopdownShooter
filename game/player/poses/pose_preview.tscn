@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/player/poses/pose_preview.gd" id="1"]
+[ext_resource type="Resource" path="res://game/player/poses/hero.tres" id="2"]
+[ext_resource type="Resource" path="res://game/weapons/rifles/rifle_t1_ice_blue.tres" id="3"]
+
+[node name="PosePreview" type="Node2D"]
+position = Vector2(480, 320)
+scale = Vector2(12, 12)
+texture_filter = 1
+script = ExtResource("1")
+character = ExtResource("2")
+weapon = ExtResource("3")
+
+[node name="Body" type="Sprite2D" parent="."]
+z_index = -3
+
+[node name="Weapon" type="Sprite2D" parent="."]
+z_index = -2
+centered = false
+
+[node name="FrontHand" type="Sprite2D" parent="."]
+z_index = -1

@@ -1,7 +1,7 @@
 @tool
 extends Control
 
-@export_enum("Pistol", "Melee", "Cards", "Grenade", "Flag", "Clock", "Tank", "Crate") var icon := 0:
+@export_enum("Pistol", "Melee", "Cards", "Grenade", "Flag", "Clock", "Tank", "Crate", "Arrow") var icon := 0:
 	set(value):
 		icon = value
 		queue_redraw()
@@ -9,6 +9,13 @@ extends Control
 	set(value):
 		ink = value
 		queue_redraw()
+
+
+var direction := Vector2.RIGHT:
+	set(value):
+		if not direction.is_equal_approx(value):
+			direction = value
+			queue_redraw()
 
 
 func _draw() -> void:
@@ -48,6 +55,13 @@ func _draw() -> void:
 			draw_line(Vector2(4, 10), Vector2(26, 10), ink, 1.7, true)
 			draw_line(Vector2(11, 8), Vector2(11, 13), ink, 1.7, true)
 			draw_line(Vector2(19, 8), Vector2(19, 13), ink, 1.7, true)
+
+		8:
+			var middle := Vector2(15, 12)
+			var along := direction.normalized()
+			var normal := along.orthogonal()
+			draw_line(middle - along * 7, middle + along * 7, ink, 2.0, true)
+			draw_polyline(PackedVector2Array([middle + normal * 4, middle + along * 7, middle - normal * 4]), ink, 2.0, true)
 
 
 func _fill(points: PackedVector2Array) -> void:

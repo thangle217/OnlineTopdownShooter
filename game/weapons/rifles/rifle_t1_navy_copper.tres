@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="GunDefinition" format=3]
+
+[ext_resource type="Script" uid="uid://bouhgkaftrq4r" path="res://game/weapons/shared/gun_definition.gd" id="1_definition"]
+[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Rifle/Icon15_18.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Rifle/tier_1/rifle_t1_navy_copper_held.png" id="3_held"]
+[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Rifle/tier_1/rifle_t1_navy_copper_projectile.png" id="4_projectile"]
+
+[resource]
+script = ExtResource("1_definition")
+display_name = "Rifle Navy Copper"
+tier = 1
+damage = 21
+shot_interval = 0.18
+automatic = true
+magazine_size = 20
+starting_reserve = 60
+reload_duration = 1.55
+projectile_speed = 3050.0
+projectile_range = 1850.0
+spread_per_shot = 4.0
+max_spread = 10.0
+spread_recovery = 14.0
+inventory_icon = ExtResource("2_icon")
+held_texture = ExtResource("3_held")
+gun_type = 1
+held_texture_scale = 0.275
+grip_in_texture = Vector2(20, 14.5)
+muzzle_in_texture = Vector2(20, 79)
+projectile_texture = ExtResource("4_projectile")
+projectile_scale = 3.0
+trail_color = Color(1, 0.71, 0.31, 0.76)
+trail_length = 100.0
+trail_width = 8.0
+muzzle_flash_color = Color(1, 0.82, 0.52, 0.92)
+muzzle_flash_scale = 0.8
+impact_pixel_count = 4

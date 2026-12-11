@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/weapons/projectiles/projectile.gd" id="1_projectile"]
+[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Pistol/standard/projectile.png" id="2_example"]
+
+[node name="Projectile" type="Sprite2D"]
+texture_filter = 1
+z_index = 2
+texture = ExtResource("2_example")
+script = ExtResource("1_projectile")
+
+[node name="Trail" type="Line2D" parent="."]
+top_level = true
+z_index = 1
+width = 5.5
+begin_cap_mode = 2
+end_cap_mode = 2

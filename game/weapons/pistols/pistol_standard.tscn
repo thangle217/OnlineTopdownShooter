@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dqe15ynb3p0k"]
+
+[ext_resource type="PackedScene" path="res://game/weapons/shared/gun.tscn" id="1_gun"]
+[ext_resource type="Texture2D" uid="uid://cebpbkmifrk41" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Pistol/standard/held.png" id="2_8pwvh"]
+
+[node name="StandardPistol" unique_id=377666325 instance=ExtResource("1_gun")]
+
+[node name="HeldArt" parent="." index="0"]
+position = Vector2(-3, 8)
+texture = ExtResource("2_8pwvh")
+
+[node name="Muzzle" parent="." index="1"]
+position = Vector2(-1, 19)

@@ -74,6 +74,27 @@ fire={
 ]
 }
 
+equip_melee={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":51)
+]
+}
+equip_cards={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":52)
+]
+}
+equip_grenades={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":53)
+]
+}
+drop_flag={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":71)
+]
+}
+
 [layer_names]
 
 2d_physics/layer_1="World"

@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/player/demo_pawn.gd" id="1"]
+[ext_resource type="Script" path="res://game/player/player_foot_shadow.gd" id="2"]
+[ext_resource type="PackedScene" path="res://game/arena/water_ripple.tscn" id="3"]
+[ext_resource type="Resource" path="res://game/player/poses/hero.tres" id="4"]
+[ext_resource type="Script" path="res://game/player/poses/melee_arm.gd" id="5"]
+
+[sub_resource type="CircleShape2D" id="Collider"]
+radius = 14.0
+
+[sub_resource type="Animation" id="Reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Visual/Hand:position")
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(0, 0)]}
+
+[sub_resource type="Animation" id="Stab"]
+resource_name = "stab"
+length = 0.27
+tracks/0/type = "value"
+tracks/0/path = NodePath("Visual/Hand:position")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.055, 0.12, 0.16, 0.27), "transitions": PackedFloat32Array(1, 0.6, 1, 1.3, 1), "update": 0, "values": [Vector2(0, 0), Vector2(-1, -4), Vector2(0, 13), Vector2(0, 13), Vector2(0, 0)]}
+
+[sub_resource type="AnimationLibrary" id="MeleeAnims"]
+_data = {&"RESET": SubResource("Reset"), &"stab": SubResource("Stab")}
+
+[node name="Pawn" type="CharacterBody2D"]
+texture_filter = 1
+collision_layer = 0
+collision_mask = 7
+motion_mode = 1
+script = ExtResource("1")
+poses = ExtResource("4")
+water_ripple_scene = ExtResource("3")
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+shape = SubResource("Collider")
+
+[node name="FootShadow" type="Node2D" parent="."]
+z_index = -1
+script = ExtResource("2")
+
+[node name="Visual" type="Node2D" parent="."]
+z_index = 2
+scale = Vector2(1.5, 1.5)
+
+[node name="Body" type="Sprite2D" parent="Visual"]
+
+[node name="GunSlots" type="Node2D" parent="Visual"]
+
+[node name="MeleeArm" type="Node2D" parent="Visual"]
+visible = false
+script = ExtResource("5")
+
+[node name="Hand" type="Node2D" parent="Visual"]
+
+[node name="Item" type="Sprite2D" parent="Visual/Hand"]
+position = Vector2(-4, 13)
+
+[node name="Skin" type="Sprite2D" parent="Visual/Hand"]
+
+[node name="FrontHand" type="Sprite2D" parent="Visual"]
+
+[node name="MeleeAnimation" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("MeleeAnims")}

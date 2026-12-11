@@ -1,9 +1,0 @@
-[gd_scene format=3]
-
-[ext_resource type="SpriteFrames" path="res://game/combat/pistols/standard_impact.tres" id="1_example"]
-
-[node name="SurfaceImpact" type="AnimatedSprite2D"]
-texture_filter = 1
-z_index = 3
-sprite_frames = ExtResource("1_example")
-animation = &"impact"

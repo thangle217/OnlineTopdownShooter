@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="GunDefinition" format=3 uid="uid://wo313qnaryom"]
+
+[ext_resource type="Script" uid="uid://bouhgkaftrq4r" path="res://game/weapons/shared/gun_definition.gd" id="1_definition"]
+[ext_resource type="Texture2D" uid="uid://b20bh0876glvr" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Pistol/energy/held.png" id="2_held"]
+[ext_resource type="Texture2D" uid="uid://bklq65pmgrj0m" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Pistol/energy/projectile.png" id="3_projectile"]
+[ext_resource type="SpriteFrames" uid="uid://cnwslck8lu1fa" path="res://game/weapons/pistols/pistol_energy_impact.tres" id="4_impact"]
+[ext_resource type="Texture2D" uid="uid://1kgjg76vbgxk" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Pistol/Icon15_34.png" id="5_icon"]
+
+[resource]
+script = ExtResource("1_definition")
+display_name = "Pistol năng lượng"
+damage = 34
+shot_interval = 0.35
+magazine_size = 6
+starting_reserve = 24
+reload_duration = 1.25
+projectile_speed = 3183.0
+projectile_range = 660.0
+spread_per_shot = 6.0
+max_spread = 13.0
+spread_recovery = 11.0
+inventory_icon = ExtResource("5_icon")
+use_rifle_hold_pose = false
+held_texture = ExtResource("2_held")
+held_top_left = Vector2(-4, 8)
+muzzle_offset = Vector2(-1, 21)
+projectile_texture = ExtResource("3_projectile")
+projectile_scale = 8.0
+impact_frames = ExtResource("4_impact")
+impact_scale = 5.0
+trail_color = Color(0.36, 0.92, 1, 0.78)
+trail_length = 280.0
+trail_width = 20.5
+trail_linger_duration = 0.08
+muzzle_flash_color = Color(0.45, 0.95, 1, 0.94)
+muzzle_flash_scale = 1.15
+muzzle_flash_duration = 0.05
+impact_pixel_count = 9
+impact_pixel_scale = 1.2

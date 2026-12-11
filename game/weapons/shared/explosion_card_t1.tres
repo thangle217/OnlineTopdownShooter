@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="SpellCardDefinition" format=3 uid="uid://cu60sidsndikt"]
+
+[ext_resource type="Script" uid="uid://xr74equxsxfy" path="res://game/weapons/shared/spell_card_definition.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://kpi1v4m0ltwr" path="res://assets/Chosen assets from raw assets and gen assets/Chosen effects for guns, spell cards, grenade, etc/Explode/1.png" id="f1"]
+[ext_resource type="Texture2D" uid="uid://nhi5j3m78n8t" path="res://assets/Chosen assets from raw assets and gen assets/Chosen effects for guns, spell cards, grenade, etc/Explode/2.png" id="f2"]
+[ext_resource type="Texture2D" uid="uid://ddupvpyya84sq" path="res://assets/Chosen assets from raw assets and gen assets/Chosen effects for guns, spell cards, grenade, etc/Explode/3.png" id="f3"]
+[ext_resource type="Texture2D" uid="uid://bru24v8pqy1vh" path="res://assets/Chosen assets from raw assets and gen assets/Chosen effects for guns, spell cards, grenade, etc/Explode/4.png" id="f4"]
+[ext_resource type="Texture2D" uid="uid://csjxea6onwpqi" path="res://assets/Chosen assets from raw assets and gen assets/Demo equipment/card_amber.png" id="icon"]
+
+[sub_resource type="SpriteFrames" id="Explosion"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("f1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("f2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("f3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("f4")
+}],
+"loop": 0,
+"name": &"explode",
+"speed": 14.0
+}]
+
+[resource]
+script = ExtResource("1")
+effect_frames = SubResource("Explosion")
+display_name = "NỔ · Ấn bộc phá"
+inventory_icon = ExtResource("icon")

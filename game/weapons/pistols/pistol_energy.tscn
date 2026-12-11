@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dbgeefih4daki"]
+
+[ext_resource type="PackedScene" path="res://game/weapons/shared/gun.tscn" id="1_gun"]
+[ext_resource type="Resource" uid="uid://wo313qnaryom" path="res://game/weapons/pistols/pistol_energy.tres" id="2_stats"]
+[ext_resource type="Texture2D" uid="uid://b20bh0876glvr" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Pistol/energy/held.png" id="3_vk3o8"]
+
+[node name="EnergyPistol" unique_id=360016633 instance=ExtResource("1_gun")]
+definition = ExtResource("2_stats")
+surface_pixel_scene = null
+
+[node name="HeldArt" parent="." index="0"]
+position = Vector2(-4, 8)
+texture = ExtResource("3_vk3o8")
+
+[node name="Muzzle" parent="." index="1"]
+position = Vector2(-1, 21)

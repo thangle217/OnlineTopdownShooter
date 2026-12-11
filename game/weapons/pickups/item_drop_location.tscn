@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/weapons/pickups/item_drop_location.gd" id="1_location"]
+
+[node name="ItemDropLocation" type="Marker2D"]
+texture_filter = 1
+script = ExtResource("1_location")

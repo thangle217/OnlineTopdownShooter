@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/weapons/pickups/gun_drop_location.gd" id="1_location"]
+[ext_resource type="Resource" path="res://game/weapons/snipers/sniper_01_sand_gold.tres" id="gun_1"]
+[ext_resource type="Resource" path="res://game/weapons/snipers/sniper_02_tan_compact.tres" id="gun_2"]
+[ext_resource type="Resource" path="res://game/weapons/snipers/sniper_03_steel_blue.tres" id="gun_3"]
+[ext_resource type="Resource" path="res://game/weapons/snipers/sniper_04_field_gray.tres" id="gun_4"]
+[ext_resource type="Resource" path="res://game/weapons/snipers/sniper_05_heavy_graphite.tres" id="gun_5"]
+[ext_resource type="Resource" path="res://game/weapons/snipers/sniper_06_forest_green.tres" id="gun_6"]
+[ext_resource type="Resource" path="res://game/weapons/snipers/sniper_07_olive_thumbhole.tres" id="gun_7"]
+[ext_resource type="Resource" path="res://game/weapons/snipers/sniper_08_dark_steel.tres" id="gun_8"]
+
+[node name="BaseSniperLoot" type="Node2D"]
+
+[node name="Sniper01" type="Marker2D" parent="."]
+position = Vector2(1700, 665)
+script = ExtResource("1_location")
+definition = ExtResource("gun_1")
+show_impact = false
+
+[node name="Sniper02" type="Marker2D" parent="."]
+position = Vector2(1500, 665)
+script = ExtResource("1_location")
+definition = ExtResource("gun_2")
+show_impact = false
+
+[node name="Sniper03" type="Marker2D" parent="."]
+position = Vector2(1300, 665)
+script = ExtResource("1_location")
+definition = ExtResource("gun_3")
+show_impact = false
+
+[node name="Sniper04" type="Marker2D" parent="."]
+position = Vector2(1100, 665)
+script = ExtResource("1_location")
+definition = ExtResource("gun_4")
+show_impact = false
+
+[node name="Sniper05" type="Marker2D" parent="."]
+position = Vector2(1700, 430)
+script = ExtResource("1_location")
+definition = ExtResource("gun_5")
+show_impact = false
+
+[node name="Sniper06" type="Marker2D" parent="."]
+position = Vector2(1500, 430)
+script = ExtResource("1_location")
+definition = ExtResource("gun_6")
+show_impact = false
+
+[node name="Sniper07" type="Marker2D" parent="."]
+position = Vector2(1300, 430)
+script = ExtResource("1_location")
+definition = ExtResource("gun_7")
+show_impact = false
+
+[node name="Sniper08" type="Marker2D" parent="."]
+position = Vector2(1100, 430)
+script = ExtResource("1_location")
+definition = ExtResource("gun_8")
+show_impact = false

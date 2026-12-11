@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://game/playtest/training_dummy.tscn" id="6_dummy"]
 [ext_resource type="PackedScene" path="res://game/playtest/playtest_hud.tscn" id="7_hud"]
 
-[ext_resource type="PackedScene" path="res://game/playtest/sniper_loot/base_sniper_loot.tscn" id="8_loot"]
+[ext_resource type="PackedScene" path="res://game/playtest/sniper_pickups.tscn" id="8_loot"]
 
 [node name="OutpostPlaytest" type="Node2D"]
 
