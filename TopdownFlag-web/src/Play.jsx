@@ -102,6 +102,12 @@ export default function Play({ user, checking }) {
   const active = useRef(null);
 
   useEffect(() => {
+    function focusGame() {
+      if (active.current?.phase !== 'playing') return;
+      // Focusing only the iframe leaves Tab on the surrounding web page in Chrome.
+      const canvas = frame.current?.contentDocument?.getElementById('canvas');
+      canvas?.focus({ preventScroll: true });
+    }
     function receive(event) {
       if (event.origin !== window.location.origin || !frame.current || event.source !== frame.current.contentWindow) return;
       const current = active.current;
@@ -124,7 +130,7 @@ export default function Play({ user, checking }) {
         current.phase = 'playing';
         setState('playing');
         stage.current.scrollIntoView({ block: 'center', behavior: 'instant' });
-        frame.current.focus({ preventScroll: true });
+        focusGame();
         return;
       }
       if (current.phase !== 'playing') return;
@@ -140,10 +146,12 @@ export default function Play({ user, checking }) {
       }
     }
     window.addEventListener('message', receive);
+    document.addEventListener('fullscreenchange', focusGame);
     return () => {
       clearTimeout(active.current?.timer);
       active.current = null;
       window.removeEventListener('message', receive);
+      document.removeEventListener('fullscreenchange', focusGame);
     };
   }, []);
 
@@ -208,7 +216,7 @@ export default function Play({ user, checking }) {
           </div>}
         </div>
         <div className="player-bar">
-          <span>{fullscreenError ? 'Trình duyệt chưa mở được toàn màn hình.' : state === 'playing' ? 'Bấm vào khung game để điều khiển' : 'Outpost · Đấu với bot'}</span>
+          <span>{fullscreenError ? 'Trình duyệt chưa mở được toàn màn hình.' : state === 'playing' ? 'WASD di chuyển · Tab xem bảng điểm' : 'Outpost · Đấu với bot'}</span>
           <div className="player-actions">
             <button className="outline" onClick={fullscreen}>⛶ Toàn màn hình</button>
           </div>

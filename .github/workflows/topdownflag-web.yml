@@ -83,6 +83,8 @@ jobs:
             --silent --show-error http://127.0.0.1:3001/api/health
           curl --fail --silent --show-error http://127.0.0.1:3001/api/game | grep -F '"available":true'
           curl --fail --silent --show-error http://127.0.0.1:3001/register > /dev/null
+          curl --fail --silent --show-error http://127.0.0.1:3001/game/index.html | grep -F 'outpost-bridge.js'
+          curl --fail --silent --show-error http://127.0.0.1:3001/game/outpost-bridge.js | grep -F 'OutpostPage'
           curl --fail --silent --show-error --head http://127.0.0.1:3001/game/index.wasm | grep -i 'content-type: application/wasm'
       - name: Archive the tested image
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -109,15 +111,36 @@ jobs:
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
         with:
           name: topdownflag-image
-      - name: Publish the tested image
+      - name: Load and tag the tested image
+        run: |
+          set -eu
+          image="ghcr.io/${GITHUB_REPOSITORY,,}-web"
+          docker load -i topdownflag-image.tar.gz
+          docker tag topdownflag-web:ci "$image:$GITHUB_SHA"
+          docker tag topdownflag-web:ci "$image:latest"
+          echo "OUTPOST_IMAGE=$image" >> "$GITHUB_ENV"
+      - name: Sign in to GitHub Container Registry
         env:
           REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -eu
-          image="ghcr.io/${GITHUB_REPOSITORY,,}-web"
           printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
-          docker load -i topdownflag-image.tar.gz
-          docker tag topdownflag-web:ci "$image:$GITHUB_SHA"
-          docker tag topdownflag-web:ci "$image:latest"
-          docker push "$image:$GITHUB_SHA"
-          docker push "$image:latest"
+      - name: Publish the commit image and update latest
+        run: |
+          set -euo pipefail
+          for tag in "$GITHUB_SHA" latest; do
+            for try in 1 2 3; do
+              if docker push "$OUTPOST_IMAGE:$tag" 2>&1 | tee "$RUNNER_TEMP/push.log"; then
+                break
+              fi
+              if grep -Eiq 'denied|unauthorized|forbidden|insufficient.scope|403 Forbidden' "$RUNNER_TEMP/push.log"; then
+                echo "::error::GHCR refused write access for $OUTPOST_IMAGE:$tag. Check package access for this repository."
+                exit 1
+              fi
+              if [ "$try" = 3 ]; then
+                echo "::error::GHCR upload for $OUTPOST_IMAGE:$tag failed after three attempts. See the publish job log."
+                exit 1
+              fi
+              sleep "$((try * 5))"
+            done
+          done
