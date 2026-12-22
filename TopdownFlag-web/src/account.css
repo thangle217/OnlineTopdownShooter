@@ -1,0 +1,105 @@
+.account-page {
+  min-height: calc(100svh - 8.55rem);
+  padding-block: clamp(2rem, 5.5vw, 5rem) 4rem;
+}
+.account-page h1 {
+  font: 800 clamp(3.6rem, 7.5vw, 6.6rem)/1.02 var(--display);
+  text-transform: uppercase;
+  margin-block: 0 .4rem;
+}
+.account-page h2 { font: 800 2.45rem/1.1 var(--display); text-transform: uppercase; }
+.account-card {
+  max-width: 480px;
+  margin-inline: auto;
+}
+.account-form { display: grid; gap: 1.2rem; margin-block: 1.55rem; }
+.account-form label { display: grid; gap: .5rem; font-weight: 700; }
+.account-form input {
+  font: inherit;
+  font-weight: 400;
+  color: var(--paper);
+  padding: .7rem .85rem;
+  min-height: 48px;
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid #756b59;
+  border-radius: 0;
+}
+.account-form input:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 2px; }
+.account-form input[aria-invalid="true"] { border-color: var(--accent-bright); }
+.field-tip, .account-switch { color: var(--muted); font-size: .9rem; font-weight: 400; }
+.account-switch { margin-bottom: .9rem; }
+.account-switch a { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
+.form-error { color: #ff9b82; font-weight: 400; font-size: .9rem; line-height: 1.45; }
+.account-page :disabled { opacity: .65; cursor: wait; }
+.page-note { color: var(--muted); line-height: 1.6; }
+.page-note + .button, .form-error + .button, [role="alert"] + .outline { margin-top: 1rem; }
+.page-heading, .page-actions { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.page-heading { justify-content: space-between; margin-bottom: 1.6rem; }
+.page-actions .outline { display: inline-flex; align-items: center; min-height: 44px; }
+.profile-totals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 2rem;
+  border-block: 1px solid var(--line);
+}
+.profile-totals div { padding: .85rem 1rem; border-right: 1px solid var(--line); }
+.profile-totals div:last-child { border-right: 0; }
+.profile-totals dt { font-size: .85rem; color: var(--muted); }
+.profile-totals dd { margin: .15rem 0 0; font: 800 2.85rem/1 var(--display); }
+.history h2 { margin-bottom: .85rem; }
+.history-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.history-list li { border-bottom: 1px solid var(--line); }
+.history-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: .9rem .55rem;
+  gap: 1rem;
+  transition: background-color .2s ease-out;
+}
+.history-list a:hover { background: var(--panel); }
+.history-list time { display: block; margin-top: .35rem; color: var(--muted); font-size: .79rem; }
+.history-result { display: inline-flex; align-items: center; gap: clamp(.45rem, 2vw, 1.4rem); white-space: nowrap; }
+.sample-tag {
+  display: inline-block;
+  margin-left: .55rem;
+  border: 1px solid #746754;
+  padding: .18rem .38rem;
+  color: #edcb9d;
+  font-size: .69rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.outcome { font-weight: 700; }
+.outcome--win { color: #a9d6e9; }
+.outcome--draw { color: #e9d198; }
+.outcome--loss { color: #ff9a82; }
+.history-pagination { justify-content: flex-start; gap: .65rem; flex-wrap: wrap; }
+.history-pagination a { display: inline-flex; align-items: center; min-height: 44px; }
+.inline-status { display: flex; align-items: center; flex-wrap: wrap; margin-block: .8rem; gap: .8rem; }
+.inline-status .outline { margin: 0; }
+.result-card { max-width: 650px; margin: 1rem auto 0; }
+.match-meta { display: flex; align-items: center; gap: .3rem; }
+.match-score {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: .9rem;
+  align-items: center;
+  text-align: center;
+  border-block: 1px solid var(--line);
+  background: var(--panel);
+  margin-block: 1.2rem;
+  padding: .9rem .5rem;
+}
+.match-score div { display: grid; gap: .2rem; min-width: 0; overflow-wrap: anywhere; }
+.match-score div:first-child { color: #a9d6e9; }
+.match-score div:last-child { color: #ff9a82; }
+.match-score strong { font: 800 clamp(2rem, 8vw, 4.5rem)/1 var(--display); }
+.result-card .page-actions { margin-top: 1rem; }
+.sidebar p + a { display: inline-block; margin-top: .7rem; }
+@media (max-width: 520px) {
+  .profile-totals div { padding-inline: .45rem; }
+  .history-list a { gap: .45rem; }
+  .history-list .sample-tag { margin-left: .32rem; }
+}

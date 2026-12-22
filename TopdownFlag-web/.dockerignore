@@ -1,0 +1,12 @@
+*
+!package.json
+!package-lock.json
+!server.mjs
+!server/
+!server/**
+!dist/
+!dist/**
+!public/
+public/*
+!public/game/
+!public/game/**

@@ -1,0 +1,123 @@
+name: TopdownFlag Web CI/CD
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: topdownflag-web-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, test and package
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GODOT_VERSION: 4.7.2
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: TopdownFlag-web/package-lock.json
+      - name: Check web code
+        working-directory: TopdownFlag-web
+        run: |
+          npm ci
+          npm run check
+      - name: Cache Godot tools
+        id: godot
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: |
+            ~/godot-editor
+            ~/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.stable
+          key: godot-web-${{ runner.os }}-${{ runner.arch }}-${{ env.GODOT_VERSION }}
+      - name: Install Godot and its single-threaded Web template
+        if: steps.godot.outputs.cache-hit != 'true'
+        env:
+          DOWNLOAD_DIR: ${{ runner.temp }}/godot
+        run: |
+          set -eu
+          mkdir -p "$DOWNLOAD_DIR"
+          cd "$DOWNLOAD_DIR"
+          version="${GODOT_VERSION}-stable"
+          base="https://github.com/godotengine/godot-builds/releases/download/$version"
+          editor="Godot_v${version}_linux.x86_64.zip"
+          templates="Godot_v${version}_export_templates.tpz"
+          for file in "$editor" "$templates" SHA512-SUMS.txt; do
+            curl --fail --silent --show-error --location --retry 3 "$base/$file" --output "$file"
+          done
+          grep -F -e " $editor" -e " $templates" SHA512-SUMS.txt | sha512sum --check
+          unzip -q "$editor" -d "$HOME/godot-editor"
+          destination="$HOME/.local/share/godot/export_templates/$GODOT_VERSION.stable"
+          mkdir -p "$destination"
+          unzip -p "$templates" templates/web_nothreads_release.zip > "$destination/web_nothreads_release.zip"
+      - name: Export the Godot Web Demo
+        run: |
+          set -eu
+          godot="$HOME/godot-editor/Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          export_dir="$GITHUB_WORKSPACE/TopdownFlag-web/public/game"
+          mkdir -p "$export_dir"
+          "$godot" --headless --path "$GITHUB_WORKSPACE" --editor --import
+          "$godot" --headless --path "$GITHUB_WORKSPACE" --export-release "Web Demo" "$export_dir/index.html"
+          npm --prefix TopdownFlag-web run prepare:game
+          test -s "$export_dir/index.wasm"
+          test -s "$export_dir/index.pck"
+      - name: Build and smoke-test the delivery image
+        run: |
+          set -eu
+          docker build --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            -t topdownflag-web:ci TopdownFlag-web
+          docker run -d --name topdownflag-smoke -p 127.0.0.1:3001:3001 topdownflag-web:ci
+          trap 'docker logs topdownflag-smoke; docker rm -fv topdownflag-smoke' EXIT
+          curl --fail --retry 10 --retry-all-errors --retry-delay 1 --max-time 3 \
+            --silent --show-error http://127.0.0.1:3001/api/health
+          curl --fail --silent --show-error http://127.0.0.1:3001/api/game | grep -F '"available":true'
+          curl --fail --silent --show-error http://127.0.0.1:3001/register > /dev/null
+          curl --fail --silent --show-error --head http://127.0.0.1:3001/game/index.wasm | grep -i 'content-type: application/wasm'
+      - name: Archive the tested image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker save topdownflag-web:ci | gzip -1 > topdownflag-image.tar.gz
+      - name: Transfer image to delivery job
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: topdownflag-image
+          path: topdownflag-image.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 2
+
+  publish:
+    name: Publish to GitHub Container Registry
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: topdownflag-image
+      - name: Publish the tested image
+        env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          image="ghcr.io/${GITHUB_REPOSITORY,,}-web"
+          printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker load -i topdownflag-image.tar.gz
+          docker tag topdownflag-web:ci "$image:$GITHUB_SHA"
+          docker tag topdownflag-web:ci "$image:latest"
+          docker push "$image:$GITHUB_SHA"
+          docker push "$image:latest"
