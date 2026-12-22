@@ -37,7 +37,7 @@ func run() -> void:
 	toggle()
 	var menu = game.get_node("HUD").dev_menu
 	var pawn := game.player
-	check(menu.visible and paused and menu._buttons.size()==24, "I opens only a local paused debug menu")
+	check(menu.visible and paused and menu._buttons.size() == game.loot_table.items.size(), "I opens only a local paused debug menu")
 	menu._start()
 	menu._invincible(true)
 	menu._freeze(true)

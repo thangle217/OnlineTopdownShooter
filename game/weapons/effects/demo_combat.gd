@@ -6,18 +6,20 @@ var boss: CharacterBody2D
 var smokes: Array[SmokeCloud] = []
 
 
-func damage_targets() -> Array:
-	var targets: Array = []
+func damage_targets() -> Array[PhysicsBody2D]:
+	var targets: Array[PhysicsBody2D] = []
 	targets.append_array(pawns)
 	if is_instance_valid(boss) and not boss.is_queued_for_deletion():
 		targets.append(boss)
+	for child in get_children():
+		if child is PlaytestDummy:
+			targets.append(child)
 	return targets
 
 
-# The gorilla is wider than a pawn. Let the attack touch its collider
-# even when the creature's centre is beyond the tip of the blade.
-func _extra_radius(target: CharacterBody2D) -> float:
-	if target != boss:
+# Large targets can be hit at the rim even when their centre is out of reach.
+func _extra_radius(target: PhysicsBody2D) -> float:
+	if target != boss and not target is PlaytestDummy:
 		return 0.0
 	var collider: CollisionShape2D = target.get_node("Collider")
 	return (collider.shape as CircleShape2D).radius * collider.global_scale.x
@@ -116,24 +118,59 @@ func detonate(point: Vector2, definition: GrenadeDefinition, attack: Dictionary)
 		add_child(shard)
 
 
-func show_blast(point: Vector2, radius: float, lifetime: float, warning := false) -> DemoBlast:
+func show_blast(point: Vector2, spell: SpellCardDefinition, lifetime: float, warning := false) -> DemoBlast:
 	var burst := DemoBlast.new()
 	burst.position = to_local(point)
-	burst.radius = radius
+	burst.extents = spell.half_extents()
+	burst.rectangular = spell.is_rectangle()
+	burst.ice = spell.effect == SpellCardDefinition.Effect.ICE_WALL
 	burst.lifespan = lifetime
 	burst.warning = warning
 	add_child(burst)
 	return burst
 
 
+func ice_plan(spell: SpellCardDefinition, point: Vector2, angle := 0.0) -> Dictionary:
+	return preload("res://game/weapons/effects/ice_placement.gd").plan(self, spell, point, angle)
+
+
+func cast_ice_wall(pawn: DemoPawn, spell: SpellCardDefinition, point: Vector2, angle := 0.0) -> bool:
+	# Actors can enter the warning area during the cast. Revalidate before spending a card.
+	var plan := ice_plan(spell, point, angle)
+	if plan.is_empty():
+		return false
+	var attack := HitDamage.origin(pawn, &"spell", false, spell)
+	for move in plan.moves:
+		var actor: CharacterBody2D = move.body
+		var start := actor.global_position
+		var direction := start.direction_to(move.destination)
+		# Move the collider at once. The sprite catches up during the formation animation.
+		actor.global_position = move.destination
+		var art: Node2D = actor.get_node("Visual" if actor is DemoPawn else "Rig")
+		var offset := actor.to_local(start)
+		art.create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT).tween_property(
+				art, "position", Vector2.ZERO, 0.13).from(offset)
+		if HitDamage.apply(actor, attack, spell.damage, start, direction) and actor.health > 0.0:
+			actor.frost.apply(spell.slow_fraction, spell.slow_seconds)
+	for target in damage_targets():
+		if target is PlaytestDummy and spell.covers((target.global_position - point).rotated(-angle), _extra_radius(target)):
+			HitDamage.apply(target, attack, spell.damage, point)
+	var wall := preload("res://game/weapons/effects/ice_wall.gd").new()
+	wall.position = to_local(point)
+	wall.rotation = angle
+	wall.setup(spell)
+	add_child(wall)
+	return true
+
+
 func cast_explosion(pawn: DemoPawn, definition: SpellCardDefinition, point: Vector2) -> void:
 	var damage := HitDamage.origin(pawn, &"spell", false, definition)
-	for target: CharacterBody2D in damage_targets():
-		if target.global_position.distance_to(point) <= definition.effective_radius() + _extra_radius(target):
+	for target in damage_targets():
+		if definition.covers(target.global_position - point, _extra_radius(target)):
 			if wall_hit(point, target.global_position).is_empty():
 				HitDamage.apply(target, damage, definition.damage, point, point.direction_to(target.global_position))
 	if definition.effect_frames == null:
-		show_blast(point, definition.effective_radius(), 0.24)
+		show_blast(point, definition, 0.24)
 		return
 	var art := AnimatedSprite2D.new()
 	art.sprite_frames = definition.effect_frames
@@ -149,7 +186,7 @@ func cast_explosion(pawn: DemoPawn, definition: SpellCardDefinition, point: Vect
 func stab(pawn: DemoPawn, definition: MeleeDefinition, direction: Vector2) -> bool:
 	var landed := false
 	var damage := HitDamage.origin(pawn, &"melee", false, definition)
-	for target: CharacterBody2D in damage_targets():
+	for target in damage_targets():
 		var offset := target.global_position - pawn.global_position
 		var along := offset.dot(direction)
 		var outside_reach := maxf(0.0, along - definition.reach)

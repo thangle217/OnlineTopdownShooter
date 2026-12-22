@@ -14,6 +14,8 @@ var tier := 1
 var pulse := 0.0
 var level_flash := 0.0
 var name_label: Label
+var name_opacity := 1.0
+var score_opacity := 1.0
 var reduce_motion := false
 var score_flash := [0.0, 0.0]
 var flag_flash := [0.0, 0.0]
@@ -110,7 +112,7 @@ func _draw() -> void:
 		var label_width := name_label.get_theme_font(&"font").get_string_size(name_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, name_label.get_theme_font_size(&"font_size")).x
 		var dx := minf(label_width / 2 + 16, 177)
 		var y := name_label.get_global_rect().position.y - 1
-		draw_colored_polygon(PackedVector2Array([Vector2(x-dx+5,y), Vector2(x+dx+6,y), Vector2(x+dx,y+16), Vector2(x+dx-7,y+22), Vector2(x-dx,y+22)]), DARK)
+		draw_colored_polygon(PackedVector2Array([Vector2(x-dx+5,y), Vector2(x+dx+6,y), Vector2(x+dx,y+16), Vector2(x+dx-7,y+22), Vector2(x-dx,y+22)]), Color(DARK, DARK.a * name_opacity))
 	if subject.primed:
 		var p := subject.get_global_transform_with_canvas().origin - Vector2(0, 104)
 		if p.y < 142:
@@ -129,50 +131,46 @@ static func hp_tint(fraction: float) -> Color:
 	return Color("#ffb05d") if fraction >= 0.20 else Color("#ff535f")
 
 
+# Keep the arena visible through all three rows. Only glyphs have a dark edge.
+func _caption(text: String, baseline: int, points: int, ink: Color, width: int) -> void:
+	var at := Vector2(-width * 0.5, baseline)
+	draw_string_outline(BOLD, at, text, HORIZONTAL_ALIGNMENT_CENTER, width, points, 3, Color("#041022ef"))
+	draw_string(BOLD, at, text, HORIZONTAL_ALIGNMENT_CENTER, width, points, ink)
+
+
 func _draw_match_strip(x: float) -> void:
 	draw_set_transform(Vector2(x, 0))
-	draw_rect(Rect2(-139, 6, 278, 37), Color("#081421df"))
 	for team in 2:
 		var side := -1.0 if team == 0 else 1.0
 		var ink: Color = COLORS[team]
 		var flash: float = score_flash[team]
-		var span := Rect2(-139 if team == 0 else 0, 6, 139, 36)
-		draw_rect(span, Color(ink, 0.34 * flash))
-		draw_line(Vector2(0,42), Vector2(side*139,42), Color(ink,0.7), 2)
+		draw_line(Vector2(0, 43), Vector2(side * 132, 43), Color(ink, (0.66 + 0.34 * flash) * score_opacity), 2)
 		for i in 8:
-			var near := side * (117 + i*6.0)
-			draw_line(Vector2(near,24), Vector2(near + side*5,24), Color(ink, 1.0 - 0.12*i), 3)
+			var near := side * (143 + i * 5.0)
+			draw_line(Vector2(near, 24), Vector2(near + side * 5, 24), Color(ink, (1.0 - 0.12 * i) * score_opacity), 3)
 		if flash > 0 and not reduce_motion:
 			var head := (1.0 - flash) * 236
 			for j in 12:
 				var at := head - j * 6.0
-				if at > 1 and at < 139:
-					draw_line(Vector2(at*side,40), Vector2((at+4)*side,9), Color(ink.lightened(0.4), (1.0 - j/12.0)*0.62), 6)
-		var outer := 132 * side
-		var panel := PackedVector2Array([Vector2(0,46),Vector2(outer,46),Vector2(outer-side*9,73),Vector2(0,73)])
-		draw_colored_polygon(panel, Color("#091628ef"))
-		draw_colored_polygon(panel, Color(ink, 0.09 + 0.4*flag_flash[team]))
-		draw_line(Vector2(0,46),Vector2(outer,46),ink,1.5)
-	draw_rect(Rect2(-84,74,168,25),Color("#061321de"))
-	draw_line(Vector2(0,80),Vector2(0,94),Color("#7892a6aa"),1.3)
+				if at > 1 and at < 132:
+					draw_line(Vector2(at * side, 42), Vector2((at + 4) * side, 9), Color(ink.lightened(0.4), (1.0 - j / 12.0) * 0.62 * score_opacity), 6)
+		if flag_flash[team] > 0.0:
+			draw_line(Vector2(4 * side, 73), Vector2(123 * side, 73), Color(ink, flag_flash[team] * score_opacity), 2)
+	draw_line(Vector2(0, 80), Vector2(0, 94), Color("#021121ba"), 4)
+	draw_line(Vector2(0, 80), Vector2(0, 94), Color("#b6d6e8c0"), 1.5)
 	var alert := seconds >= 0 and seconds <= 10
-	var tint: Color = COLORS[1] if alert else Color("#f3f8ff")
 	var blink := 0.0 if reduce_motion else pulse
-	draw_rect(Rect2(-84,74,84,25), Color(tint, blink*0.20))
-	draw_set_transform(Vector2(x-42,86),0,Vector2.ONE*(1.0 + 0.15*blink))
-	draw_string(BOLD,Vector2(-40,5),MatchHud.format_seconds(seconds),HORIZONTAL_ALIGNMENT_CENTER,80,14,tint)
-	var rank: Color = ItemDrop.COLORS[tier-1]
-	draw_set_transform(Vector2(x+42,86))
-	draw_rect(Rect2(-42,-12,84,25),Color(rank,level_flash*0.28))
-	var jump := 0.0 if reduce_motion else sin(level_flash*PI)*2.0
-	draw_string(BOLD,Vector2(-41,5-jump),"LOOT  %d" % tier,HORIZONTAL_ALIGNMENT_CENTER,82,13,rank)
-	draw_set_transform(Vector2(x,0))
+	draw_set_transform(Vector2(x - 42, 86), 0, Vector2.ONE * (1.0 + 0.15 * blink))
+	_caption(MatchHud.format_seconds(seconds), 5, 14, COLORS[1] if alert else Color("#f3f8ff"), 80)
+	var rank: Color = ItemDrop.COLORS[tier - 1]
+	var jump := 0.0 if reduce_motion else sin(level_flash * PI) * 2.0
+	draw_set_transform(Vector2(x + 42, 86 - jump))
+	_caption("LOOT  %d" % tier, 5, 13, rank.lightened(level_flash * 0.60), 82)
+	draw_set_transform(Vector2(x, 0))
 	if boss_hp >= 0.0:
-		draw_rect(Rect2(-123,104,246,31),DARK)
-		draw_string(BOLD,Vector2(-118,120),"GORILLA     %d / %d" % [ceili(boss_hp), int(boss_max)],HORIZONTAL_ALIGNMENT_CENTER,236,12,GOLD)
-		draw_rect(Rect2(-114,125,228,4),Color("#495364"))
-		draw_rect(Rect2(-114,125,228 * boss_hp / maxf(boss_max, 1),4),GOLD)
+		_caption("GORILLA     %d / %d" % [ceili(boss_hp), int(boss_max)], 116, 12, GOLD, 236)
+		draw_rect(Rect2(-115, 120, 230, 6), Color("#071421a0"))
+		draw_rect(Rect2(-114, 121, 228 * boss_hp / maxf(boss_max, 1), 4), GOLD)
 	elif boss_seconds > 0:
-		draw_rect(Rect2(-69,101,138,20),DARK)
-		draw_string(BOLD,Vector2(-69,115),"GORILLA   " + MatchHud.format_seconds(boss_seconds),HORIZONTAL_ALIGNMENT_CENTER,138,11,GOLD)
+		_caption("GORILLA   " + MatchHud.format_seconds(boss_seconds), 114, 11, GOLD, 138)
 	draw_set_transform(Vector2.ZERO)

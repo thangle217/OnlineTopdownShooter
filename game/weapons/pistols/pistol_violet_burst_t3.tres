@@ -9,11 +9,11 @@
 [resource]
 script = ExtResource("1_definition")
 tier = 3
-damage = 19
+damage = 20
 shot_interval = 0.38
 burst_count = 3
-magazine_size = 9
-starting_reserve = 36
+magazine_size = 20
+starting_reserve = 120
 reload_duration = 1.35
 spread_per_shot = 2.0
 max_spread = 8.0
@@ -29,6 +29,7 @@ impact_on_actors = true
 trail_color = Color(0.77, 0.48, 1, 0.8)
 muzzle_flash_color = Color(0.8, 0.57, 1, 0.94)
 impact_pixel_count = 4
+after_shot_speed_scale = 0.7
 display_name = "Pistol Tím Burst"
 inventory_icon = ExtResource("2_icon")
 drop_rank = 3

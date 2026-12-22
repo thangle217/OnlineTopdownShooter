@@ -31,6 +31,23 @@ func snapshot(label: String) -> void:
 		root.get_texture().get_image().save_png(args[0].path_join(label + ".png"))
 
 
+# Compare a few unpainted pixels of the HUD to the same frame without the HUD.
+# A persistent backplate in any of the three rows would change the sand colour.
+func check_transparency(hud: MatchHud) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	await RenderingServer.frame_post_draw
+	var visible := root.get_texture().get_image()
+	hud.hide()
+	await RenderingServer.frame_post_draw
+	var background := root.get_texture().get_image()
+	hud.show()
+	var ratio := Vector2(visible.get_size()) / hud.size
+	for offset in [Vector2(-114, 12), Vector2(82, 49), Vector2(76, 78)]:
+		var at := Vector2i((Vector2(hud.size.x * 0.5, 0) + offset) * ratio)
+		check(visible.get_pixelv(at) == background.get_pixelv(at), "map shows through row at %d" % offset.y)
+
+
 func _run() -> void:
 	var game := MAIN.instantiate() as DemoMatch
 	root.add_child(game)
@@ -70,7 +87,32 @@ func _run() -> void:
 		var row: Control = strip.get_node("FlagDirections/" + team + "/Rows")
 		var y := row.get_node("Flag").get_global_rect().get_center().y as float
 		check(absf(y - blue_pos.y) <= 0.5 and absf(row.get_node(team+"Arrow").get_global_rect().get_center().y-y) <= 0.5,"icon baseline " + team)
+	check(strip.get_theme_stylebox("panel") is StyleBoxEmpty, "clear flag row in the scene")
+	var kinds := []
+	for slot in hud._slots:
+		kinds.append(slot.get_node("Rows/Icon").icon)
+	check(kinds == [0, MatchHud.Glyph.RIFLE, 1, 2, 3], "five distinct empty silhouettes")
 	await snapshot("base")
+	var camera: Camera2D = pawn.get_node("PreviewCamera")
+	var original_pos := pawn.global_position
+	var original_area := pawn.base_team
+	var starter := pawn.get_gun_in_slot(0)
+	pawn.global_position = game.arena.get_node("Objectives/BossSpawn").global_position
+	pawn.base_team = -1
+	camera.reset_smoothing()
+	starter.holster()
+	pawn.guns[0] = null
+	pawn._refresh_equipment()
+	await settle(24)
+	check(hud.get_node("%Slot1Count").text == "" and hud.get_node("%EquippedName").text == "", "empty loadout hides ammo and name")
+	await snapshot("sand-empty")
+	await check_transparency(hud)
+	pawn.guns[0] = starter
+	pawn._refresh_equipment()
+	pawn.global_position = original_pos
+	pawn.base_team = original_area
+	camera.reset_smoothing()
+	await settle()
 	var gun := pawn.get_gun_in_slot(0)
 	gun.magazine_ammo -= 1
 	gun.start_reload()
@@ -85,6 +127,12 @@ func _run() -> void:
 	await settle(2)
 	await snapshot("reload")
 	away.give_to(pawn)
+	pawn.flag_cooldown = 1.0
+	await settle(2)
+	check(hud.get_node("%PickupLabel").text.begins_with("Thả cờ sau") and not hud.get_node("%PromptKey").visible, "blocked flag drop does not show an active G key")
+	pawn.flag_cooldown = 0.0
+	await settle(2)
+	check(hud.get_node("%PromptKey").visible and hud.get_node("%PromptKey").text == "G", "drop key appears when ready")
 	bot.global_position = pawn.global_position + Vector2(5500, 1100)
 	home.give_to(bot)
 	await settle()
@@ -125,7 +173,13 @@ func _run() -> void:
 	pawn.equip(1)
 	await settle()
 	check(hud.get_node("%EquippedName").text == "Beam Xoắn" and hud.get_node("%EquippedName").get_theme_color("font_color") == ItemDrop.COLORS[4], "rank 5 gun name")
+	for slot in hud._slots:
+		check(not slot.get_node("Rows/Icon").visible, "item art hides the placeholder for " + slot.name)
 	await snapshot("inventory")
+	hud.set_pickup_prompt("Thường", 1, true)
+	check(hud.get_node("%PickupLabel").text == "Đổi Thường  ·  Ô 1", "warn before replacing")
+	hud.set_pickup_prompt("Thường", 2)
+	check(hud.get_node("%PickupLabel").text == "Nhặt Thường  ·  Ô 2", "empty slot pickup")
 	var card_count: Label = hud.get_node("%Slot4Count")
 	var grenade_count: Label = hud.get_node("%Slot5Count")
 	check(grenade_count.text == "×1", "one selected frag excludes the smoke stack")
@@ -163,6 +217,14 @@ func _run() -> void:
 		await settle()
 		check(wheel.is_open and wheel.visible and wheel.box.slots.size() == (5 if slot == 3 else 4), "wheel %d" % (slot + 1))
 		await snapshot("wheel%d" % (slot + 1))
+		var original := wheel.box.count_at(0)
+		wheel._grabbed = 0
+		wheel._shift = true
+		check(wheel._preview_count(0, true) == original - 1, "shift drag preview")
+		wheel._shift = false
+		check(wheel._preview_count(0, true) == 0 and wheel.box.count_at(0) == original, "drag preview never consumes items")
+		check(wheel._preview_count(0, false) == original, "returning inside restores slot")
+		wheel._grabbed = -1
 		wheel.close()
 		wheel.open(pawn.equipped_box(), slot)
 		await settle()

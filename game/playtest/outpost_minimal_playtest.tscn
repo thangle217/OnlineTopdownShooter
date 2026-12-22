@@ -1,17 +1,18 @@
 [gd_scene format=3 uid="uid://tkbtdivb1057"]
 
-[ext_resource type="PackedScene" path="res://game/boss/gorilla.tscn" id="boss"]
 [ext_resource type="PackedScene" uid="uid://btmym2xpcxr3r" path="res://game/arena/outpost_v4_minimal.tscn" id="arena"]
+[ext_resource type="PackedScene" path="res://game/boss/gorilla.tscn" id="boss"]
 [ext_resource type="Script" uid="uid://bo4qwuvl06mpt" path="res://game/playtest/playtest_camera.gd" id="camera"]
 [ext_resource type="Script" uid="uid://cw7gf6hgonbl4" path="res://game/weapons/effects/demo_combat.gd" id="combat"]
+[ext_resource type="PackedScene" path="res://game/weapons/pickups/item_drop_location.tscn" id="drop"]
+[ext_resource type="PackedScene" path="res://game/playtest/training_dummy.tscn" id="dummy"]
 [ext_resource type="Script" uid="uid://bouhgkaftrq4r" path="res://game/weapons/shared/gun_definition.gd" id="gun_type"]
 [ext_resource type="PackedScene" path="res://game/ui/demo_hud.tscn" id="hud"]
-[ext_resource type="PackedScene" path="res://game/playtest/random_loot.tscn" id="random"]
-[ext_resource type="PackedScene" path="res://game/playtest/demo_loot.tscn" id="loot"]
+[ext_resource type="PackedScene" uid="uid://bpwk85ofb7noc" path="res://game/playtest/demo_loot.tscn" id="loot"]
 [ext_resource type="Script" uid="uid://wmtyjuuqry01" path="res://game/playtest/demo_match.gd" id="match"]
 [ext_resource type="PackedScene" path="res://game/player/demo_pawn.tscn" id="pawn"]
-[ext_resource type="Resource" uid="uid://d4nb1k0q74iof" path="res://game/weapons/rifles/rifle_t1_ice_blue.tres" id="phase1"]
-[ext_resource type="Resource" uid="uid://cf1yk88bxlvpx" path="res://game/weapons/snipers/sniper_01_sand_gold.tres" id="phase2"]
+[ext_resource type="Resource" uid="uid://bfx6kgvx0twj" path="res://game/weapons/rifles/rifle_t1_navy_copper.tres" id="phase1"]
+[ext_resource type="Resource" uid="uid://dy2mc47wvgp4c" path="res://game/weapons/snipers/sniper_08_dark_steel.tres" id="phase2"]
 [ext_resource type="Resource" uid="uid://exq8yukhhbky" path="res://game/weapons/snipers/sniper_06_forest_green.tres" id="phase3"]
 [ext_resource type="Resource" uid="uid://bwnby3mcnthpj" path="res://game/weapons/snipers/sniper_05_heavy_graphite.tres" id="phase4"]
 [ext_resource type="Resource" uid="uid://hu0kmlbs05tx" path="res://game/player/poses/terrorist.tres" id="red_pose"]
@@ -19,10 +20,10 @@
 
 [node name="OutpostMinimalPlaytest" type="Node2D" unique_id=363755507]
 script = ExtResource("match")
-boss_scene = ExtResource("boss")
 countdown_seconds = 3.0
 respawn_seconds = 5.0
 respawn_guns = Array[ExtResource("gun_type")]([ExtResource("starter"), ExtResource("phase1"), ExtResource("phase2"), ExtResource("phase3"), ExtResource("phase4")])
+boss_scene = ExtResource("boss")
 
 [node name="Backdrop" type="CanvasLayer" parent="." unique_id=337301180]
 layer = -1
@@ -41,8 +42,7 @@ color = Color(0.05, 0.073, 0.08, 1)
 [node name="Player" parent="." unique_id=1601886766 instance=ExtResource("pawn")]
 position = Vector2(1665, 558)
 scale = Vector2(4, 4)
-max_health = 500.0
-move_speed = 550.0
+move_speed = 600.0
 
 [node name="PreviewCamera" type="Camera2D" parent="Player" unique_id=2100976745]
 scale = Vector2(1.0872835, 1.0811455)
@@ -52,7 +52,7 @@ limit_top = 0
 limit_right = 17377
 limit_bottom = 7335
 script = ExtResource("camera")
-zoom_multiplier = 0.4
+zoom_multiplier = 0.3
 
 [node name="RedBot" parent="." unique_id=1656620267 instance=ExtResource("pawn")]
 position = Vector2(15705, 558)
@@ -84,13 +84,191 @@ scale = Vector2(4, 4)
 team_id = 1
 poses = ExtResource("red_pose")
 
+[node name="BlueBot" parent="." unique_id=2125638518 instance=ExtResource("pawn")]
+position = Vector2(720, 2808)
+scale = Vector2(4, 4)
+
+[node name="BlueBot2" parent="." unique_id=2134549849 instance=ExtResource("pawn")]
+position = Vector2(720, 4104)
+scale = Vector2(4, 4)
+
 [node name="Combat" type="Node2D" parent="." unique_id=797306908]
 script = ExtResource("combat")
+
+[node name="BlueDummy" parent="Combat" unique_id=1129229495 instance=ExtResource("dummy")]
+position = Vector2(780, 1160)
+scale = Vector2(4, 4)
+
+[node name="RedDummy" parent="Combat" unique_id=1057085153 instance=ExtResource("dummy")]
+position = Vector2(16590, 1160)
+scale = Vector2(4, 4)
 
 [node name="PlayerDrops" type="Node2D" parent="." unique_id=1727510744]
 
 [node name="LootSpawns" parent="." unique_id=1620287587 instance=ExtResource("loot")]
 
-[node name="RandomLoot" parent="." instance=ExtResource("random")]
+[node name="RandomLoot" type="Node2D" parent="." unique_id=1048038290]
+
+[node name="Area1Blue" type="Node2D" parent="RandomLoot" unique_id=1058599154]
+
+[node name="North1" parent="RandomLoot/Area1Blue" unique_id=956494875 instance=ExtResource("drop")]
+position = Vector2(2660, 300)
+loot_area = 1
+
+[node name="North2" parent="RandomLoot/Area1Blue" unique_id=1107864584 instance=ExtResource("drop")]
+position = Vector2(3890, 1190)
+loot_area = 1
+
+[node name="North3" parent="RandomLoot/Area1Blue" unique_id=1575228549 instance=ExtResource("drop")]
+position = Vector2(5400, 420)
+loot_area = 1
+
+[node name="North4" parent="RandomLoot/Area1Blue" unique_id=540994311 instance=ExtResource("drop")]
+position = Vector2(5900, 1650)
+loot_area = 1
+
+[node name="Mid1" parent="RandomLoot/Area1Blue" unique_id=1798589150 instance=ExtResource("drop")]
+position = Vector2(2920, 3030)
+loot_area = 1
+
+[node name="Mid2" parent="RandomLoot/Area1Blue" unique_id=340502707 instance=ExtResource("drop")]
+position = Vector2(4210, 3650)
+loot_area = 1
+
+[node name="Mid5" parent="RandomLoot/Area1Blue" unique_id=504494671 instance=ExtResource("drop")]
+position = Vector2(2337, 1380)
+loot_area = 1
+
+[node name="Mid6" parent="RandomLoot/Area1Blue" unique_id=77337666 instance=ExtResource("drop")]
+position = Vector2(2288, 4522)
+loot_area = 1
+
+[node name="Mid7" parent="RandomLoot/Area1Blue" unique_id=532543750 instance=ExtResource("drop")]
+position = Vector2(4264, 2174)
+loot_area = 1
+
+[node name="Mid3" parent="RandomLoot/Area1Blue" unique_id=388499667 instance=ExtResource("drop")]
+position = Vector2(5220, 3130)
+loot_area = 1
+
+[node name="Mid4" parent="RandomLoot/Area1Blue" unique_id=1145336534 instance=ExtResource("drop")]
+position = Vector2(5830, 4100)
+loot_area = 1
+
+[node name="South1" parent="RandomLoot/Area1Blue" unique_id=789624527 instance=ExtResource("drop")]
+position = Vector2(2660, 7025)
+loot_area = 1
+
+[node name="South2" parent="RandomLoot/Area1Blue" unique_id=1872879140 instance=ExtResource("drop")]
+position = Vector2(3890, 6140)
+loot_area = 1
+
+[node name="South3" parent="RandomLoot/Area1Blue" unique_id=497726771 instance=ExtResource("drop")]
+position = Vector2(5400, 6910)
+loot_area = 1
+
+[node name="South4" parent="RandomLoot/Area1Blue" unique_id=1876081688 instance=ExtResource("drop")]
+position = Vector2(5900, 5680)
+loot_area = 1
+
+[node name="Area2" type="Node2D" parent="RandomLoot" unique_id=221989653]
+
+[node name="North1" parent="RandomLoot/Area2" unique_id=1561630373 instance=ExtResource("drop")]
+position = Vector2(6840, 1220)
+loot_area = 2
+
+[node name="North2" parent="RandomLoot/Area2" unique_id=1568871507 instance=ExtResource("drop")]
+position = Vector2(8350, 1370)
+loot_area = 2
+
+[node name="North3" parent="RandomLoot/Area2" unique_id=894044040 instance=ExtResource("drop")]
+position = Vector2(9020, 1370)
+loot_area = 2
+
+[node name="North4" parent="RandomLoot/Area2" unique_id=609987843 instance=ExtResource("drop")]
+position = Vector2(10530, 1220)
+loot_area = 2
+
+[node name="Mid1" parent="RandomLoot/Area2" unique_id=608916698 instance=ExtResource("drop")]
+position = Vector2(7070, 3620)
+loot_area = 2
+
+[node name="Mid2" parent="RandomLoot/Area2" unique_id=1568385821 instance=ExtResource("drop")]
+position = Vector2(8170, 3120)
+loot_area = 2
+
+[node name="Mid3" parent="RandomLoot/Area2" unique_id=1905198717 instance=ExtResource("drop")]
+position = Vector2(9200, 3120)
+loot_area = 2
+
+[node name="Mid4" parent="RandomLoot/Area2" unique_id=1453787403 instance=ExtResource("drop")]
+position = Vector2(10300, 3620)
+loot_area = 2
+
+[node name="South1" parent="RandomLoot/Area2" unique_id=324778096 instance=ExtResource("drop")]
+position = Vector2(6840, 6100)
+loot_area = 2
+
+[node name="South2" parent="RandomLoot/Area2" unique_id=1049666055 instance=ExtResource("drop")]
+position = Vector2(8350, 6110)
+loot_area = 2
+
+[node name="South3" parent="RandomLoot/Area2" unique_id=807756849 instance=ExtResource("drop")]
+position = Vector2(9020, 6110)
+loot_area = 2
+
+[node name="South4" parent="RandomLoot/Area2" unique_id=1785088199 instance=ExtResource("drop")]
+position = Vector2(10530, 6100)
+loot_area = 2
+
+[node name="Area1Red" type="Node2D" parent="RandomLoot" unique_id=632603482]
+
+[node name="North1" parent="RandomLoot/Area1Red" unique_id=1267001818 instance=ExtResource("drop")]
+position = Vector2(14710, 300)
+loot_area = 3
+
+[node name="North2" parent="RandomLoot/Area1Red" unique_id=1508615013 instance=ExtResource("drop")]
+position = Vector2(13480, 1190)
+loot_area = 3
+
+[node name="North3" parent="RandomLoot/Area1Red" unique_id=1136015063 instance=ExtResource("drop")]
+position = Vector2(11970, 420)
+loot_area = 3
+
+[node name="North4" parent="RandomLoot/Area1Red" unique_id=298618906 instance=ExtResource("drop")]
+position = Vector2(11470, 1650)
+loot_area = 3
+
+[node name="Mid1" parent="RandomLoot/Area1Red" unique_id=1222174660 instance=ExtResource("drop")]
+position = Vector2(14450, 3030)
+loot_area = 3
+
+[node name="Mid2" parent="RandomLoot/Area1Red" unique_id=78523128 instance=ExtResource("drop")]
+position = Vector2(13160, 3650)
+loot_area = 3
+
+[node name="Mid3" parent="RandomLoot/Area1Red" unique_id=383060331 instance=ExtResource("drop")]
+position = Vector2(12150, 3130)
+loot_area = 3
+
+[node name="Mid4" parent="RandomLoot/Area1Red" unique_id=1772478491 instance=ExtResource("drop")]
+position = Vector2(11540, 4100)
+loot_area = 3
+
+[node name="South1" parent="RandomLoot/Area1Red" unique_id=681764817 instance=ExtResource("drop")]
+position = Vector2(14710, 7025)
+loot_area = 3
+
+[node name="South2" parent="RandomLoot/Area1Red" unique_id=475789320 instance=ExtResource("drop")]
+position = Vector2(13480, 6140)
+loot_area = 3
+
+[node name="South3" parent="RandomLoot/Area1Red" unique_id=634022032 instance=ExtResource("drop")]
+position = Vector2(11970, 6910)
+loot_area = 3
+
+[node name="South4" parent="RandomLoot/Area1Red" unique_id=1549586920 instance=ExtResource("drop")]
+position = Vector2(11470, 5680)
+loot_area = 3
 
 [node name="HUD" parent="." unique_id=777150784 instance=ExtResource("hud")]

@@ -1,9 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://game/boss/gorilla.gd" id="boss"]
-[ext_resource type="Script" path="res://game/weapons/shared/gun_definition.gd" id="gun_def"]
-[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Pistol/rapid/projectile.png" id="pellet"]
-[ext_resource type="SpriteFrames" path="res://game/weapons/pistols/pistol_rapid_impact.tres" id="impact"]
+[ext_resource type="Resource" path="res://game/boss/gorilla.tres" id="settings"]
 [ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Bosses/gorilla_topdown/gorilla-army-topdown-v1-body.png" id="body"]
 [ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Bosses/gorilla_topdown/gorilla-army-topdown-v1-gun.png" id="gun"]
 [ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Bosses/gorilla_topdown/gorilla-army-topdown-v1-left-arm.png" id="left-arm"]
@@ -13,21 +11,6 @@
 [sub_resource type="CircleShape2D" id="shape"]
 radius = 106.0
 
-[sub_resource type="Resource" id="round"]
-script = ExtResource("gun_def")
-display_name = "Gorilla · Minigun"
-damage = 8
-projectile_texture = ExtResource("pellet")
-projectile_speed = 1850.0
-projectile_range = 3450.0
-projectile_scale = 5.0
-impact_frames = ExtResource("impact")
-impact_scale = 3.0
-impact_pixel_count = 3
-trail_color = Color(1, 0.58, 0.18, 0.8)
-trail_width = 10.0
-trail_length = 125.0
-
 [node name="Gorilla" type="CharacterBody2D"]
 collision_layer = 2
 collision_mask = 5
@@ -35,7 +18,7 @@ motion_mode = 1
 texture_filter = 1
 z_index = 2
 script = ExtResource("boss")
-bullet = SubResource("round")
+settings = ExtResource("settings")
 
 [node name="Collider" type="CollisionShape2D" parent="."]
 shape = SubResource("shape")
@@ -50,19 +33,46 @@ texture = ExtResource("body")
 [node name="Arms" type="Node2D" parent="Rig"]
 
 [node name="Gun" type="Sprite2D" parent="Rig/Arms"]
-position = Vector2(0, 6)
+position = Vector2(0, 18)
 texture = ExtResource("gun")
+centered = false
+offset = Vector2(-16, 0)
+region_enabled = true
+region_rect = Rect2(64, 92, 32, 31)
+
+[node name="Barrel" type="Sprite2D" parent="Rig/Arms/Gun"]
+show_behind_parent = true
+position = Vector2(0, 31)
+texture = ExtResource("gun")
+centered = false
+offset = Vector2(-16, 0)
+region_enabled = true
+region_rect = Rect2(64, 123, 32, 31)
+
+[node name="Muzzle" type="Marker2D" parent="Rig/Arms/Gun/Barrel"]
+position = Vector2(0, 31)
+
+[node name="Flash" type="Polygon2D" parent="Rig/Arms/Gun/Barrel/Muzzle"]
+modulate = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-3, 0, -9, 7, -4, 6, -6, 16, -2, 12, 0, 28, 3, 12, 7, 15, 4, 6, 9, 7, 3, 0)
+
+[node name="Core" type="Polygon2D" parent="Rig/Arms/Gun/Barrel/Muzzle/Flash"]
+color = Color(1, 0.97, 0.78, 1)
+polygon = PackedVector2Array(-3, 0, -4, 8, -1, 6, 0, 18, 2, 6, 4, 8, 3, 0)
 
 [node name="LeftArm" type="Sprite2D" parent="Rig/Arms"]
-position = Vector2(0, 6)
+position = Vector2(-10, 26)
+rotation = -0.994838
 texture = ExtResource("left-arm")
+offset = Vector2(-15, -31)
+flip_h = true
 
 [node name="RightArm" type="Sprite2D" parent="Rig/Arms"]
-position = Vector2(0, 6)
+position = Vector2(10, 27)
+rotation = 0.994838
 texture = ExtResource("right-arm")
-
-[node name="Muzzle" type="Marker2D" parent="Rig/Arms"]
-position = Vector2(0, 79)
+offset = Vector2(15, -29)
+flip_h = true
 
 [node name="Helmet" type="Sprite2D" parent="Rig"]
 position = Vector2(0, 6)

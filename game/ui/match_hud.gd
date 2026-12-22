@@ -13,8 +13,14 @@ enum Screen { GAME, SCOREBOARD, PAUSE, LEAVE_CONFIRM, LOBBY, RESPAWN, RESULTS }
 const Style := preload("res://game/ui/hud_style.gd")
 const Glyph := preload("res://game/ui/hud_icon.gd")
 const TEAM_COLORS := [Color("#54dcff"), Color("#ff817d")]
-const TABLE_HEADERS := ["NGƯỜI CHƠI", "K", "D", "CỜ"]
+const TABLE_HEADERS := ["NGƯỜI CHƠI", "K", "D", "CỜ", "CHUỖI", "TRẠNG THÁI"]
+const Keys := preload("res://game/ui/bindings.gd")
+var strip := preload("res://game/ui/charge_strip.gd").new()
+var board_score := preload("res://game/ui/score_line.gd").new()
+var board_clock := Label.new()
+var respawn := preload("res://game/ui/respawn_panel.gd").new()
 const HEADING := preload("res://assets/Chosen assets from raw assets and gen assets/UI/BeVietnamPro/BeVietnamPro-Bold.ttf")
+var full_map := preload("res://game/ui/hud_minimap.gd").new()
 var instruments := preload("res://game/ui/field_hud.gd").new()
 var reports := preload("res://game/ui/match_events.gd").new()
 
@@ -33,23 +39,31 @@ var _flag_keys := ["", ""]
 
 
 func _ready() -> void:
-	var strip: PanelContainer = $InGame/FlagStrip
-	strip.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new())
+	for state: Label in [%BlueState, %RedState]:
+		state.add_theme_font_override(&"font", HEADING)
 	_build_loadout()
 	for widget in [instruments, reports]:
 		widget.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		%InGame.add_child(widget)
 		widget.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	%InGame.move_child(instruments, 0)
+	full_map.name = "FullMap"
+	full_map.overview = true
+	full_map.clip_contents = true
+	full_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	full_map.hide()
+	%InGame.add_child(full_map)
+	%InGame.move_child(full_map, 0)
+	%InGame.resized.connect(layout_map)
 	instruments.name_label = %EquippedName
 	%EquippedName.add_theme_font_override(&"font", HEADING)
 	var prompt_style := StyleBoxFlat.new()
 	prompt_style.set_corner_radius_all(6)
 	prompt_style.set_content_margin_all(4)
 	prompt_style.content_margin_right = 9
-	prompt_style.bg_color = Color("#09162578")
+	prompt_style.bg_color = Color("#09162536")
 	prompt_style.set_border_width_all(1)
-	prompt_style.border_color = Color("#b2dcff34")
+	prompt_style.border_color = Color("#b2dcff26")
 	%PickupPrompt.add_theme_stylebox_override("panel", prompt_style)
 	%PickupLabel.add_theme_font_size_override("font_size", 12)
 	%PickupLabel.add_theme_constant_override("outline_size", 3)
@@ -71,26 +85,47 @@ func _ready() -> void:
 	north.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	minimap.add_child(north)
 	var objective := StyleBoxFlat.new()
-	objective.bg_color = Color("#081723be")
+	objective.bg_color = Color("#0817238f")
 	objective.set_content_margin_all(9)
 	objective.border_width_left = 3
 	objective.border_color = Color("#ffdb81")
 	%FlagStatus.add_theme_stylebox_override("panel", objective)
+	for line: Label in [%FlagStatusText, %FlagAlert]:
+		line.add_theme_constant_override("outline_size", 2)
+		line.add_theme_color_override("font_outline_color", Color("#041021cb"))
 	var map_border := StyleBoxFlat.new()
 	map_border.set_content_margin_all(5)
 	map_border.set_corner_radius_all(9)
-	map_border.bg_color = Color("#0918218c")
+	map_border.bg_color = Color("#0918211c")
 	map_border.border_color = Color("#b4dbea60")
 	map_border.set_border_width_all(1)
 	$InGame/MinimapPanel.add_theme_stylebox_override("panel", map_border)
-	var motion := CheckButton.new()
-	motion.text = "Giảm chuyển động"
-	motion.toggled.connect(func(on: bool):
-		reports.reduce_motion = on
-		instruments.reduce_motion = on
-	)
-	%Fullscreen.get_parent().add_child(motion)
-	%Resume.pressed.connect(show_screen.bind(Screen.GAME))
+	strip.name = "Reward"
+	%InGame.add_child(strip)
+	strip.set_anchors_preset(PRESET_CENTER_BOTTOM)
+	strip.position = Vector2(size.x/2,size.y-125)
+	var rows := $Overlays/Scoreboard/Rows
+	board_score.mouse_filter = MOUSE_FILTER_IGNORE
+	board_score.custom_minimum_size = Vector2(305,32)
+	var header := HBoxContainer.new()
+	header.alignment = BoxContainer.ALIGNMENT_CENTER
+	header.add_theme_constant_override("separation",18)
+	header.add_child(board_score)
+	board_clock.add_theme_font_override("font",HEADING)
+	board_clock.add_theme_font_size_override("font_size",17)
+	header.add_child(board_clock)
+	rows.add_child(header)
+	rows.move_child(header,0)
+	for grid: GridContainer in [%BlueGrid,%RedGrid]:
+		grid.columns = TABLE_HEADERS.size()
+		grid.add_theme_constant_override("v_separation",10)
+		grid.add_theme_constant_override("h_separation",5)
+	%SummaryDetail.add_theme_font_size_override("font_size",14)
+	%SummaryDetail.add_theme_constant_override("line_spacing",8)
+	respawn.setup(%Respawn)
+	for button in %Overlays.find_children("*","Button",true,false):
+		button.focus_mode = Control.FOCUS_NONE
+	%Resume.pressed.connect(func():show_screen(Screen.RESPAWN if is_instance_valid(instruments.subject) and not instruments.subject.alive and instruments.subject.deaths > 0 else Screen.GAME))
 	%Leave.pressed.connect(show_screen.bind(Screen.LEAVE_CONFIRM))
 	%Stay.pressed.connect(show_screen.bind(Screen.PAUSE))
 	%ConfirmLeave.pressed.connect(show_screen.bind(Screen.LOBBY))
@@ -104,15 +139,17 @@ func _ready() -> void:
 	%TabScoreboard.pressed.connect(_select_tab.bind(0))
 	%TabMatch.pressed.connect(_select_tab.bind(1))
 	%TabObjectives.pressed.connect(_select_tab.bind(2))
-	%Volume.value_changed.connect(_set_audio_volume)
-	%Fullscreen.toggled.connect(_set_fullscreen)
-	var volume_percent := AudioServer.get_bus_volume_linear(0) * 100.0
-	%Volume.set_value_no_signal(volume_percent)
-	%VolumeText.text = "%d%%" % roundi(volume_percent)
-	_sync_fullscreen()
 	set_scoreboard([], [])
 	set_match(-1, -1, -1.0)
 	_select_tab(0)
+
+
+func layout_map() -> void:
+	var area: Vector2 = %InGame.size
+	var world := full_map.arena_size
+	full_map.visible_world_width = world.x
+	full_map.size = world * minf(area.x * 0.94 / world.x, area.y * 0.88 / world.y)
+	full_map.position = (area - full_map.size) * 0.5
 
 
 func show_screen(next: Screen) -> void:
@@ -126,9 +163,10 @@ func show_screen(next: Screen) -> void:
 	%Respawn.visible = next == Screen.RESPAWN
 	%Results.visible = next == Screen.RESULTS
 	%Connection.visible = next == Screen.RESPAWN and _disconnected
-	if next == Screen.PAUSE:
-		_sync_fullscreen()
-	if next != Screen.GAME:
+	$Overlays/Scrim.color.a = .23 if next == Screen.RESPAWN else .66
+	if next == Screen.SCOREBOARD:
+		_select_tab(0)
+	if next != Screen.GAME and not reports.reduce_motion:
 		var view: Control = [%InGame, %Scoreboard, %Pause, %LeaveConfirm, %Lobby, %Respawn, %Results][next]
 		Style.emphasize(view)
 	overlay_changed.emit(next)
@@ -136,9 +174,15 @@ func show_screen(next: Screen) -> void:
 
 func set_round_info(left: float, tier: int, pawn: DemoPawn) -> void:
 	instruments.update_values(left, tier, pawn)
+	strip.visible = pawn.alive and screen==Screen.GAME
+	strip.position = Vector2(roundf(size.x*.5),$InGame/Loadout.position.y-13)
+	strip.observe(pawn)
+
 
 
 func report_event(event: Dictionary) -> void:
+	if event.kind == &"reward" and event.local and event.id > reports.last_id:
+		strip.spend()
 	reports.report(event)
 	if event.kind == &"score":
 		instruments.score_flash[event.team] = 1.0
@@ -152,6 +196,8 @@ func set_target(health: int, maximum: int) -> void:
 func set_match(blue_score: int, red_score: int, seconds_left: float) -> void:
 	$InGame/MatchBanner.set_points(blue_score, red_score)
 	_clock = format_seconds(seconds_left)
+	board_clock.text = _clock
+	board_score.set_points(blue_score,red_score)
 	_score_summary = "XANH   %d  –  %d   ĐỎ" % [blue_score, red_score] if blue_score >= 0 else "XANH   —  –  —   ĐỎ"
 	_refresh_summary()
 
@@ -164,21 +210,15 @@ func set_health(value: int, maximum: int, effects: String = "") -> void:
 	%Effects.visible = not effects.is_empty()
 
 
-func set_pickup_prompt(weapon_name: String, slot: int) -> void:
-	set_interact_prompt("F  ·  %s  ·  Ô %d" % [weapon_name, slot] if not weapon_name.is_empty() else "")
+func set_pickup_prompt(weapon_name: String, slot: int, replacing := false) -> void:
+	var verb := "Đổi" if replacing else "Nhặt"
+	set_interact_prompt("F  ·  %s %s  ·  Ô %d" % [verb, weapon_name, slot] if not weapon_name.is_empty() else "")
 
 
 func _build_loadout() -> void:
 	for index in _slots.size():
 		var rows := _slots[index].get_node("Rows") as VBoxContainer
-		var glyph: Control
-		if index < 2:
-			glyph = Glyph.new()
-			glyph.name = "Icon"
-			rows.add_child(glyph)
-			rows.move_child(glyph, 1)
-		else:
-			glyph = rows.get_node("Icon")
+		if index >= 2:
 			var art := TextureRect.new()
 			art.name = "ItemArt"
 			art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -187,9 +227,6 @@ func _build_loadout() -> void:
 			art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			rows.add_child(art)
 			rows.move_child(art, 1)
-		glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		glyph.set(&"ink", Style.EMPTY)
-		glyph.custom_minimum_size = Vector2(32, 32)
 		rows.get_node("Slot%dCount" % (index + 1)).add_theme_font_size_override(&"font_size", 11)
 		var marker := ColorRect.new()
 		marker.name = "Selected"
@@ -266,8 +303,8 @@ func set_reload(remaining: float, duration: float, player_center := Vector2.INF)
 	if active:
 		if player_center.is_finite():
 			var center := player_center - Vector2(0, 96)
-			var strip: Control = $InGame/FlagStrip
-			var strip_bounds := strip.get_rect().grow(29.0)
+			var flag_strip: Control = $InGame/FlagStrip
+			var strip_bounds := flag_strip.get_rect().grow(29.0)
 			strip_bounds = strip_bounds.merge(Rect2(size.x * 0.5 - 166, 0, 332, 135))
 			var minimum_y := 30.0
 			if center.x >= strip_bounds.position.x and center.x <= strip_bounds.end.x:
@@ -316,6 +353,8 @@ func show_flag(flag: DemoFlag, pawn: DemoPawn, capture_point: Vector2) -> void:
 		else:
 			state_text = "Thu hồi" if carrier_team == flag.team else "Bị cướp"
 	minimap.set_flag_position(flag.team, flag.global_position, carrier_team, flag.carrier == pawn)
+	if full_map.visible:
+		full_map.set_flag_position(flag.team, flag.global_position, carrier_team, flag.carrier == pawn)
 	set_flag_direction(flag.team, destination - pawn.global_position)
 	var key := "%d/%s" % [flag.state, state_text]
 	if _flag_keys[flag.team] != key:
@@ -356,6 +395,7 @@ func set_flag_direction(team: int, offset: Vector2) -> void:
 
 func set_capture(progress: float) -> void:
 	%Capture.visible = progress >= 0.0
+	reports.medal.position.x = 215. if %Capture.visible else 0.
 	%CaptureText.text = "ĐANG NỘP CỜ    %.1f s" % ((1.0 - progress) * 5.0)
 	%CaptureBar.value = clampf(progress, 0.0, 1.0) * 100.0
 
@@ -403,10 +443,13 @@ func _add_table_row(grid: GridContainer, values: Array, header: bool) -> void:
 		cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cell.text = str(values[column]) if column < values.size() else "—"
 		cell.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if column == 0 else HORIZONTAL_ALIGNMENT_CENTER
-		cell.custom_minimum_size.x = 90.0 if column == 0 else 38.0
-		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		cell.custom_minimum_size.x = [98,28,28,33,51,103][column]
+		if column == 0:
+			cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cell.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		cell.add_theme_font_size_override(&"font_size", 12 if header else 15)
+		cell.add_theme_font_size_override(&"font_size", 11 if header else 14)
+		if not header and column == 5:
+			cell.add_theme_color_override(&"font_color",Color("#f8ca87") if cell.text!="Đang chơi" else Color("#92b0c2"))
 		if not header and values[0] == "Bạn":
 			cell.add_theme_color_override(&"font_color", Color("#91eaff"))
 		if header:
@@ -426,20 +469,10 @@ func _select_tab(index: int) -> void:
 
 func _refresh_summary() -> void:
 	%SummaryTitle.text = _score_summary if _tab_index == 1 else "MỤC TIÊU"
-	%SummaryDetail.text = _clock if _tab_index == 1 else _objective_summary
-
-
-func _set_audio_volume(value: float) -> void:
-	AudioServer.set_bus_volume_linear(0, value / 100.0)
-	%VolumeText.text = "%d%%" % roundi(value)
-
-
-func _sync_fullscreen() -> void:
-	%Fullscreen.set_pressed_no_signal(get_window().mode == Window.MODE_FULLSCREEN)
-
-
-func _set_fullscreen(active: bool) -> void:
-	get_window().mode = Window.MODE_FULLSCREEN if active else Window.MODE_WINDOWED
+	if _tab_index == 1:
+		%SummaryDetail.text = "DIỄN BIẾN GẦN ĐÂY\n\n" + ("\n".join(reports.history) if reports.history.size() else "Chưa có sự kiện.")
+	else:
+		%SummaryDetail.text = _objective_summary + "\n\nĐội đầu tiên ghi 5 điểm sẽ thắng. Hết giờ, đội nhiều điểm hơn thắng.\nLấy cờ địch, đứng yên ở vòng tròn đội mình và giữ %s trong 5 giây.\nMang cờ nhà bị rơi về chạm bia để bảo vệ.\n\n%s   Bản đồ      ·      %s   Thả cờ      ·      %s   Nhận thưởng khi đủ 5 nấc" % [Keys.label("interact"),Keys.label("toggle_full_map"),Keys.label("drop_flag"),Keys.label("claim_reward")]
 
 
 static func format_seconds(seconds: float) -> String:
@@ -458,7 +491,8 @@ func set_interact_prompt(message: String) -> void:
 	var parts := message.split("  ·  ", true, 1)
 	var keyed := parts.size() > 1 and parts[0] in ["F", "G", "GIỮ F"]
 	%PromptKey.visible = keyed
-	%PromptKey.text = parts[0] if keyed else ""
+	var binding := Keys.label("drop_flag" if parts[0] == "G" else "interact")
+	%PromptKey.text = ("GIỮ " if parts[0] == "GIỮ F" else "") + binding if keyed else ""
 	%PromptKey.custom_minimum_size.x = 48 if parts[0] == "GIỮ F" else 20
 	%PickupLabel.text = parts[1] if keyed else message
 	_center_prompt.call_deferred()

@@ -156,7 +156,7 @@ func test_throw() -> void:
 	check(count == 12, "twelve shards")
 	await physics_frame
 	await physics_frame
-	check(is_equal_approx(player.health, player.max_health - 24), "in-hand damage capped at two shards")
+	check(is_equal_approx(player.health, player.max_health - 2 * FRAG.shard_damage), "in-hand damage capped at two shards")
 	var friend := game.bots[1]
 	var hit := HitDamage.origin(player, &"frag", true, FRAG)
 	check(not friend.take_damage(hit, 12, friend.global_position), "friendly fire disabled")

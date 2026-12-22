@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SpellCardDefinition" format=3]
+
+[ext_resource type="Script" uid="uid://xr74equxsxfy" path="res://game/weapons/shared/spell_card_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Spell Cards/ice_wall_ranks.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+rank_strip = ExtResource("icon")
+display_name = "Tường băng"
+drop_rank = 2
+effect = 2
+footprint = 1
+rectangle_size = Vector2(600, 108)
+damage = 50
+cast_range = 850.0
+cast_time = 0.4
+cooldown = 1.0
+wall_duration = 5.0
+slow_fraction = 0.2
+slow_seconds = 2.0

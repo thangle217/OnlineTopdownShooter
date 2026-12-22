@@ -52,6 +52,11 @@ enum ProjectilePattern { STRAIGHT, DOUBLE_HELIX }
 	set(value):
 		held_texture = value
 		emit_changed()
+## Tint the held sprite independently of the pickup icon and the player.
+@export var held_tint := Color.WHITE:
+	set(value):
+		held_tint = value
+		emit_changed()
 ## Scales only the held sprite, in local units per source pixel.
 @export_range(0.05, 4.0, 0.01, "or_greater") var held_texture_scale := 1.0:
 	set(value):
@@ -66,11 +71,16 @@ enum ProjectilePattern { STRAIGHT, DOUBLE_HELIX }
 	set(value):
 		muzzle_in_texture = value
 		emit_changed()
+## Optional second barrel in the same texture. Zero keeps the usual single muzzle.
+@export var alternate_muzzle_in_texture := Vector2.ZERO
 @export var grip_offset := Vector2.ZERO:
 	set(value):
 		grip_offset = value
 		emit_changed()
 @export var projectile_texture: Texture2D
+## Flight frames form one horizontal strip. The collider still follows the shot axis.
+@export_range(1, 32, 1) var projectile_frame_count := 1
+@export_range(1.0, 60.0, 1.0) var projectile_fps := 16.0
 @export_range(0.25, 10.0, 0.05, "or_greater") var projectile_scale := 8.0
 @export var impact_frames: SpriteFrames
 @export_range(0.25, 10.0, 0.05, "or_greater") var impact_scale := 6.0
@@ -79,12 +89,17 @@ enum ProjectilePattern { STRAIGHT, DOUBLE_HELIX }
 @export_group("Tracer Trail")
 @export var trail_enabled := true
 @export var trail_color := Color(1.0, 0.93, 0.68, 0.72)
+## Transparent disables the two outer ribbons. Applied to straight shots only.
+@export var trail_accent := Color.TRANSPARENT
+@export_range(0.0, 3.0, 0.1) var trail_turns := 0.0
 @export_range(0.0, 1000.0, 2.0, "or_greater", "suffix:px") var trail_length := 280.0
 @export_range(1.0, 24.0, 0.5, "or_greater", "suffix:px") var trail_width := 14.0
 @export_range(0.0, 0.3, 0.01, "suffix:s") var trail_linger_duration := 0.15
 
 @export_group("Muzzle Flash")
 @export var muzzle_flash_enabled := true
+## Optional square frames in a horizontal strip, facing right.
+@export var muzzle_flash_strip: Texture2D
 @export var muzzle_flash_color := Color(1.0, 0.90, 0.55, 0.92)
 @export_range(0.25, 4.0, 0.05, "or_greater") var muzzle_flash_scale := 1.0
 @export_range(0.01, 0.2, 0.005, "suffix:s") var muzzle_flash_duration := 0.045

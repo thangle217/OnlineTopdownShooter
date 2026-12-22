@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="GunDefinition" format=3 uid="uid://c54sdcy3p6hho"]
+
+[ext_resource type="Script" uid="uid://bouhgkaftrq4r" path="res://game/weapons/shared/gun_definition.gd" id="1_definition"]
+[ext_resource type="Texture2D" uid="uid://dt2ivkhdpvoea" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Rifle/Icon29_09.png" id="2_icon"]
+[ext_resource type="Texture2D" uid="uid://dc8tsilcjr13j" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Rifle/tier_2/rifle_t2_jade_pulse_held.png" id="3_held"]
+[ext_resource type="Texture2D" uid="uid://cg2mujaxqj5it" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Rifle/tier_2/rifle_t2_jade_pulse_projectile.png" id="4_projectile"]
+
+[resource]
+script = ExtResource("1_definition")
+gun_type = 1
+tier = 2
+damage = 20
+shot_interval = 0.08
+automatic = true
+magazine_size = 24
+starting_reserve = 144
+reload_duration = 1.82
+projectile_speed = 3300.0
+projectile_range = 1900.0
+held_fire_move_speed_percent = 75
+spread_per_shot = 3.0
+max_spread = 8.5
+spread_recovery = 33.0
+held_texture = ExtResource("3_held")
+held_texture_scale = 0.275
+grip_in_texture = Vector2(13.5, 28)
+muzzle_in_texture = Vector2(20, 80)
+projectile_texture = ExtResource("4_projectile")
+projectile_scale = 6.0
+impact_scale = 1.5
+trail_color = Color(0.035, 0.93, 0.7, 0.78)
+trail_length = 380.0
+trail_width = 12.0
+trail_linger_duration = 0.2
+muzzle_flash_color = Color(0.4, 1, 0.83, 0.92)
+muzzle_flash_scale = 0.8
+impact_pixel_count = 4
+display_name = "Rifle Jade Pulse"
+inventory_icon = ExtResource("2_icon")
+drop_rank = 2

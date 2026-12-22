@@ -1,13 +1,14 @@
 [gd_resource type="Resource" script_class="GrenadeDefinition" format=3 uid="uid://cef0b1bmmpfhe"]
 
 [ext_resource type="Script" uid="uid://bw3pbu5vf2gd8" path="res://game/weapons/shared/grenade_definition.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://b451th8065lc3" path="res://assets/Chosen assets from raw assets and gen assets/Demo equipment/smoke.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://c1iq808aleogt" path="res://assets/Chosen assets from raw assets and gen assets/Demo equipment/smoke_minimal.png" id="2"]
 
 [resource]
 script = ExtResource("1")
-throw_trail_color = Color(0.63, 0.9, 1, 0.7)
 kind = 1
 held_texture = ExtResource("2")
+held_scale = 0.42
 thrown_texture = ExtResource("2")
+throw_trail_color = Color(0.63, 0.9, 1, 0.7)
 display_name = "SMOKE · Lựu đạn khói"
 inventory_icon = ExtResource("2")

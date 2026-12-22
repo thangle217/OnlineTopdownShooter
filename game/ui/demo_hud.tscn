@@ -5,6 +5,8 @@
 [ext_resource type="Script" path="res://game/ui/item_wheel.gd" id="3"]
 [ext_resource type="Script" path="res://game/ui/smoke_screen.gd" id="4"]
 
+[ext_resource type="Script" path="res://game/ui/spell_preview.gd" id="5"]
+
 [node name="HUD" type="CanvasLayer"]
 process_mode = 3
 layer = 10
@@ -20,6 +22,17 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("4")
+
+[node name="SpellPreview" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5")
 
 [node name="MatchHUD" parent="." instance=ExtResource("2")]
 
@@ -49,5 +62,5 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture_filter = 1
+texture_filter = 2
 script = ExtResource("3")

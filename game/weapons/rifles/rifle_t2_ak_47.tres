@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="GunDefinition" format=3 uid="uid://rvncrs5ruyo4"]
+
+[ext_resource type="Texture2D" uid="uid://cdtp6k42d4fnc" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Classics/ak_47_held.png" id="art"]
+[ext_resource type="Texture2D" uid="uid://b7kqxr7loy4oh" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Ballistic FX/rifle_t2_ak_47_impact.png" id="fx"]
+[ext_resource type="Script" uid="uid://bouhgkaftrq4r" path="res://game/weapons/shared/gun_definition.gd" id="gun"]
+[ext_resource type="Texture2D" uid="uid://b544ou1yjecp3" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Classics/ak_47_icon.png" id="icon"]
+[ext_resource type="Texture2D" uid="uid://b8etafcudq8b7" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Ballistic FX/rifle_t2_ak_47_shot.png" id="shot"]
+
+[sub_resource type="AtlasTexture" id="hit0"]
+atlas = ExtResource("fx")
+region = Rect2(0, 0, 24, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hit1"]
+atlas = ExtResource("fx")
+region = Rect2(24, 0, 24, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hit2"]
+atlas = ExtResource("fx")
+region = Rect2(48, 0, 24, 24)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="impact"]
+animations = [{
+"frames": [{
+"duration": 0.7,
+"texture": SubResource("hit0")
+}, {
+"duration": 1.0,
+"texture": SubResource("hit1")
+}, {
+"duration": 1.3,
+"texture": SubResource("hit2")
+}],
+"loop": 0,
+"name": &"impact",
+"speed": 23.0
+}]
+
+[resource]
+script = ExtResource("gun")
+gun_type = 1
+tier = 2
+shot_interval = 0.13
+automatic = true
+magazine_size = 28
+starting_reserve = 140
+reload_duration = 1.9
+projectile_speed = 3090.0
+projectile_range = 1950.0
+held_fire_move_speed_percent = 73
+spread_per_shot = 4.1
+max_spread = 10.0
+spread_recovery = 21.0
+held_texture = ExtResource("art")
+held_texture_scale = 0.5
+grip_in_texture = Vector2(2, 18)
+muzzle_in_texture = Vector2(5.5, 48)
+projectile_texture = ExtResource("shot")
+projectile_scale = 6.0
+impact_frames = SubResource("impact")
+impact_scale = 5.0
+impact_on_actors = true
+trail_color = Color(1, 0.53, 0.13, 0.77)
+trail_length = 354.0
+trail_width = 15.0
+muzzle_flash_color = Color(1, 0.53, 0.13, 0.94)
+muzzle_flash_scale = 0.88
+muzzle_flash_duration = 0.035
+impact_pixel_count = 5
+display_name = "Rifle AK-47"
+inventory_icon = ExtResource("icon")
+drop_rank = 2

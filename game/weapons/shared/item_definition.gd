@@ -11,5 +11,10 @@ extends Resource
 @export_range(1, 5) var drop_rank := 1:
 	set(value):
 		drop_rank = value
+		_refresh_rank_icon()
 		emit_changed()
 @export_range(1, 20) var max_stack := 3
+
+
+func _refresh_rank_icon() -> void:
+	pass

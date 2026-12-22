@@ -43,9 +43,26 @@ func run() -> void:
 
 func test_loot() -> void:
 	var table := game.loot_table
-	check(table.items.size() == 24 and table.missing_cells().size() == 12, "24 items / 12 missing strict cells")
+	var approved := {}
+	for marker in game.loot.find_children("*", "Marker2D", true, false):
+		if marker is ItemDropLocation and marker.item_definition != null:
+			approved[marker.item_definition] = true
+	check(approved.size() == table.items.size(), "one catalog entry per distinct demo item")
+	for item in approved:
+		check(table.items.has(item), "catalog includes " + item.resource_path)
+	for gun in game.respawn_guns:
+		check(approved.has(gun), "respawn weapon is in demo loot")
+	check(table.missing_cells().size() == 11, "11 missing strict cells")
 	var points := game.get_node("RandomLoot").find_children("*", "Marker2D", true, false)
-	check(points.size() == 36 and get_nodes_in_group(ItemDrop.GROUP).size() == 36, "36 isolated random points")
+	check(not points.is_empty() and get_nodes_in_group(ItemDrop.GROUP).size() == points.size(), "one active drop per editable marker")
+	var areas := {}
+	var drops := {}
+	for marker: ItemDropLocation in points:
+		check(marker.owner == game, "local to Outpost: " + marker.name)
+		areas[marker.loot_area] = true
+		drops[marker.current_drop] = true
+	check(areas.size() == 3 and not areas.has(ItemDropLocation.Area.FIXED), "all three random areas")
+	check(drops.size() == points.size(), "independent drops")
 	for location: ItemDropLocation in points:
 		var at := location.global_position
 		check(location.current_drop != null and location.current_drop.definition.inventory_icon != null, "playtest item")
@@ -119,7 +136,7 @@ func test_boss() -> void:
 	game._update_center_phase()
 	game._tick_boss(0.1)
 	var boss := game.boss as Boss
-	check(boss != null and boss.health == 1500 and game.hunters.size() == 2, "one boss and 2 hunters")
+	check(boss != null and boss.health == 1500 and game.hunters.size() == 4 and game.hunters.filter(func(b): return b.team_id == 0).size() == 2, "two hunters per team")
 	if boss == null: return
 	boss.set_physics_process(false)
 	pawn.global_position = boss.home + Vector2(0, 560)
@@ -136,9 +153,11 @@ func test_boss() -> void:
 	check(boss.state == Boss.State.SWEEP, "mixed phase at 60%")
 	game.combat.cast_explosion(pawn, CARD, boss.global_position)
 	check(boss.health == 900-CARD.damage, "spell affects boss")
-	pawn.global_position = boss.home + Vector2(0, 360)
+	var collider := boss.get_node("Collider") as CollisionShape2D
+	var reach := KNIFE.reach + (collider.shape as CircleShape2D).radius * collider.global_scale.x
+	pawn.global_position = boss.global_position + Vector2.DOWN * (reach + 1.0)
 	check(not game.combat.stab(pawn, KNIFE, Vector2.UP), "melee beyond boss collider misses")
-	pawn.global_position = boss.home + Vector2(0, 200)
+	pawn.global_position = boss.global_position + Vector2.DOWN * (reach - 1.0)
 	check(game.combat.stab(pawn, KNIFE, Vector2.UP), "melee affects boss")
 	boss.position += Vector2(0,boss.leash+10)
 	var before := boss.health

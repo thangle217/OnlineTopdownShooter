@@ -1,0 +1,83 @@
+[gd_resource type="Resource" script_class="GunDefinition" format=3 uid="uid://by2j53sbjhe0y"]
+
+[ext_resource type="Texture2D" uid="uid://02iqpx4um3cc" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Astral Arsenal/solar_flash.png" id="flash"]
+[ext_resource type="Texture2D" uid="uid://0vd6sc12fj01" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Astral Arsenal/solar_flight.png" id="flight"]
+[ext_resource type="Script" uid="uid://bouhgkaftrq4r" path="res://game/weapons/shared/gun_definition.gd" id="gun"]
+[ext_resource type="Texture2D" uid="uid://b3vu6dktuf4hq" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Astral Arsenal/solar_held.png" id="held"]
+[ext_resource type="Texture2D" uid="uid://d3ald1alkim5u" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Astral Arsenal/solar_icon.png" id="icon"]
+[ext_resource type="Texture2D" uid="uid://huha2byxggau" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Astral Arsenal/solar_impact.png" id="impact"]
+
+[sub_resource type="AtlasTexture" id="hit0"]
+atlas = ExtResource("impact")
+region = Rect2(0, 0, 40, 40)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hit1"]
+atlas = ExtResource("impact")
+region = Rect2(40, 0, 40, 40)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hit2"]
+atlas = ExtResource("impact")
+region = Rect2(80, 0, 40, 40)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hit3"]
+atlas = ExtResource("impact")
+region = Rect2(120, 0, 40, 40)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="burst"]
+animations = [{
+"frames": [{
+"duration": 0.55,
+"texture": SubResource("hit0")
+}, {
+"duration": 0.9,
+"texture": SubResource("hit1")
+}, {
+"duration": 1.1,
+"texture": SubResource("hit2")
+}, {
+"duration": 1.55,
+"texture": SubResource("hit3")
+}],
+"loop": 0,
+"name": &"impact",
+"speed": 17.0
+}]
+
+[resource]
+script = ExtResource("gun")
+gun_type = 2
+tier = 5
+damage = 150
+shot_interval = 1.45
+magazine_size = 5
+starting_reserve = 20
+reload_duration = 2.8
+projectile_speed = 5000.0
+projectile_range = 5000.0
+spread_per_shot = 1.5
+max_spread = 3.0
+held_texture = ExtResource("held")
+held_texture_scale = 0.25
+grip_in_texture = Vector2(9.5, 12)
+muzzle_in_texture = Vector2(16.5, 96)
+projectile_texture = ExtResource("flight")
+projectile_frame_count = 2
+projectile_fps = 13.0
+impact_frames = SubResource("burst")
+impact_on_actors = true
+trail_color = Color(1, 0.84, 0.25, 0.98)
+trail_accent = Color(1, 0.22, 0.047, 0.97)
+muzzle_flash_strip = ExtResource("flash")
+muzzle_flash_scale = 1.6
+muzzle_flash_duration = 0.115
+impact_pixel_distance = 138.0
+impact_pixel_count = 12
+after_shot_speed_scale = 0.58
+after_shot_seconds = 0.58
+display_name = "Nhật Phượng"
+inventory_icon = ExtResource("icon")
+drop_rank = 5

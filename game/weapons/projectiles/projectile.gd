@@ -6,6 +6,7 @@ const MAX_TRAIL_SEGMENTS := 24
 
 @onready var trail: Line2D = $Trail
 
+var _flight_time := 0.0
 var _origin := Vector2.ZERO
 var _direction := Vector2.RIGHT
 var _travelled := 0.0
@@ -41,6 +42,9 @@ func launch(
 	global_position = origin
 	global_rotation = direction.angle()
 	texture = definition.projectile_texture
+	hframes = definition.projectile_frame_count
+	frame = 0
+	_flight_time = 0.0
 	scale = Vector2.ONE * definition.projectile_scale
 	self_modulate = Color.WHITE
 	_origin = origin
@@ -59,6 +63,10 @@ func launch(
 	_linger_duration = 0.0
 	_linger_remaining = 0.0
 	configure_trail(trail, origin, definition)
+	if trail != null and trail.visible and definition.trail_accent.a > 0.0 and is_zero_approx(_helix_amplitude):
+		var ribbons := preload("res://game/weapons/effects/ribbon_trail.gd").new()
+		trail.add_child(ribbons)
+		ribbons.setup(trail, definition)
 	set_process(false)
 	set_physics_process(true)
 
@@ -84,6 +92,9 @@ func _process(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if hframes > 1:
+		_flight_time += delta
+		frame = floori(_flight_time * _definition.projectile_fps) % hframes
 	var step := minf(_remaining_range, _definition.projectile_speed * delta)
 	# Short chords follow the wave closely even at high projectile speeds.
 	var segments := 1 if is_zero_approx(_helix_amplitude) else maxi(1, ceili(step * SEGMENTS_PER_WAVE / _helix_wavelength))

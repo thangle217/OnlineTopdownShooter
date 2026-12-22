@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SpellCardDefinition" format=3]
+
+[ext_resource type="Script" uid="uid://xr74equxsxfy" path="res://game/weapons/shared/spell_card_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Spell Cards/restore_ranks.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+rank_strip = ExtResource("icon")
+display_name = "Hồi phục"
+drop_rank = 1
+effect = 1
+healing = 50
+cast_time = 0.25

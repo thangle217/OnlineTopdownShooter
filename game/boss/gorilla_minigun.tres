@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="GunDefinition" format=3]
+
+[ext_resource type="Script" path="res://game/weapons/shared/gun_definition.gd" id="gun_def"]
+[ext_resource type="Texture2D" path="res://assets/Chosen assets from raw assets and gen assets/Guns ( display icons and onhand-sprites )/Pistol/rapid/projectile.png" id="pellet"]
+[ext_resource type="SpriteFrames" path="res://game/weapons/pistols/pistol_rapid_impact.tres" id="impact"]
+
+[resource]
+script = ExtResource("gun_def")
+display_name = "Gorilla · Minigun"
+damage = 8
+shot_interval = 0.105
+automatic = true
+projectile_texture = ExtResource("pellet")
+projectile_speed = 1850.0
+projectile_range = 3450.0
+projectile_scale = 5.0
+impact_frames = ExtResource("impact")
+impact_scale = 3.0
+impact_pixel_count = 3
+trail_enabled = true
+trail_color = Color(1, 0.58, 0.12, 0.96)
+trail_width = 14.0
+trail_length = 280.0
+trail_linger_duration = 0.12
+muzzle_flash_color = Color(1, 0.63, 0.15, 1)
+muzzle_flash_duration = 0.052

@@ -31,6 +31,7 @@ func _refresh() -> void:
 	front.texture = pose.front_hand
 	preload("res://game/player/poses/head_layer.gd").update(body, front, weapon)
 	gun.texture = weapon.held_texture
+	gun.self_modulate = weapon.held_tint
 	gun.position = weapon.held_origin(pose.grip)
 	gun.scale = Vector2.ONE * weapon.held_texture_scale
 	queue_redraw()

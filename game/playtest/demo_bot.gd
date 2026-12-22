@@ -33,21 +33,23 @@ func update(delta: float, match_state: DemoMatch, pawn: DemoPawn, enemy: DemoPaw
 				pawn.equip(slot)
 				gun = stored
 				break
-	if enemy.team_id == pawn.team_id or not enemy.alive:
-		var closest := INF
-		for candidate in match_state.combat.pawns:
-			var d := point.distance_squared_to(candidate.global_position)
-			if candidate.team_id != pawn.team_id and candidate.alive and d < closest:
-				enemy = candidate
-				closest = d
-	var distance := point.distance_to(enemy.global_position)
 	var charge: ChargeShotDefinition = gun.definition.charge_shot if gun != null else null
 	var projectile_speed := 1.0 if gun == null else gun.definition.projectile_speed
 	var gun_range := 0.0 if gun == null else gun.definition.projectile_range * 0.85
 	if charge != null:
 		projectile_speed = charge.orb_speed
 		gun_range = charge.orb_speed * charge.orb_lifetime
-	var seeing_enemy := enemy.team_id != pawn.team_id and gun != null and distance < minf(gun_range, 1600.0) and match_state.combat.can_see(pawn, enemy)
+	# Acquire a visible opponent, irrespective of which pawn has local input.
+	var distance := minf(gun_range, 1600.0)
+	var seeing_enemy := false
+	for candidate in match_state.combat.pawns:
+		if not candidate.alive or candidate.team_id == pawn.team_id:
+			continue
+		var d := point.distance_to(candidate.global_position)
+		if d < distance and match_state.combat.can_see(pawn, candidate):
+			enemy = candidate
+			seeing_enemy = true
+			distance = d
 	_reaction = _reaction + delta if seeing_enemy else 0.0
 	if gun != null:
 		reload = gun.reserve_ammo > 0 and (gun.magazine_ammo <= 0 or (not seeing_enemy and gun.magazine_ammo * 2 < gun.definition.magazine_size))

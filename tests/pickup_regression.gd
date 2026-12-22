@@ -156,9 +156,9 @@ func _run() -> void:
 	place(CARD)
 	await interact()
 	check(pawn.cards.selected_item() == CARD and pawn.grenades.selected_item() == SMOKE, "empty wheels choose the first item again")
-	check(game.bots.size() == 5 and game.combat.pawns.size() == 6, "the demo registers five independent red bots")
-	check(is_equal_approx(pawn.health, 500.0) and is_equal_approx(pawn.max_health, 500.0), "the human player starts with 500 HP")
-	check(game.bots.all(func(bot: DemoPawn) -> bool: return is_equal_approx(bot.max_health, 100.0)), "red bots keep their own 100 HP configuration")
+	check(game.bots.size() == 7 and game.combat.pawns.size() == 8 and game.bots.filter(func(b): return b.team_id == 0).size() == 2, "five red bots and two blue allies")
+	check(is_equal_approx(pawn.health, 200.0) and is_equal_approx(pawn.max_health, 200.0), "the human player starts with 200 HP")
+	check(game.bots.all(func(bot: DemoPawn) -> bool: return is_equal_approx(bot.max_health, 200.0)), "red bots also start with 200 HP")
 	game.set_physics_process(false)
 	var carrier := game.bots[2]
 	game.flags[0].give_to(carrier)
@@ -177,13 +177,13 @@ func _run() -> void:
 	game._physics_process(1.0)
 	check(game.scores[1] == 1 and carrier.captures == 1, "any red bot can complete capture and score")
 	game._tick_life(teammate, 10.0)
-	check(teammate.alive and is_equal_approx(teammate.health, 100.0), "an individual red bot respawns with its own health")
+	check(teammate.alive and is_equal_approx(teammate.health, 200.0), "an individual red bot respawns with its own health")
 	for bot in game.bots:
 		game.drop_carried_flag(bot, true)
 	pawn.spawn_protection = 0.0
 	var enemy_attack := HitDamage.origin(carrier, &"test")
 	HitDamage.apply(pawn, enemy_attack, 1000.0, pawn.global_position)
 	game._tick_life(pawn, 10.0)
-	check(pawn.alive and is_equal_approx(pawn.health, 500.0), "the player retains 500 HP after respawn")
+	check(pawn.alive and is_equal_approx(pawn.health, 200.0), "the player retains 200 HP after respawn")
 	print("Pickup regression failures: ", failures)
 	quit(0 if failures == 0 else 1)

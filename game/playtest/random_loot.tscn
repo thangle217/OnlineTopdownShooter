@@ -1,155 +1,167 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://buecqm5q3qc0w"]
 
 [ext_resource type="PackedScene" path="res://game/weapons/pickups/item_drop_location.tscn" id="drop"]
 
-[node name="RandomLoot" type="Node2D"]
+[node name="RandomLoot" type="Node2D" unique_id=815301430]
 
-[node name="Area1Blue" type="Node2D" parent="."]
+[node name="Area1Blue" type="Node2D" parent="." unique_id=1058599154]
 
-[node name="North1" parent="Area1Blue" instance=ExtResource("drop")]
+[node name="North1" parent="Area1Blue" unique_id=956494875 instance=ExtResource("drop")]
 position = Vector2(2660, 300)
 loot_area = 1
 
-[node name="North2" parent="Area1Blue" instance=ExtResource("drop")]
+[node name="North2" parent="Area1Blue" unique_id=1107864584 instance=ExtResource("drop")]
 position = Vector2(3890, 1190)
 loot_area = 1
 
-[node name="North3" parent="Area1Blue" instance=ExtResource("drop")]
+[node name="North3" parent="Area1Blue" unique_id=1575228549 instance=ExtResource("drop")]
 position = Vector2(5400, 420)
 loot_area = 1
 
-[node name="North4" parent="Area1Blue" instance=ExtResource("drop")]
+[node name="North4" parent="Area1Blue" unique_id=540994311 instance=ExtResource("drop")]
 position = Vector2(5900, 1650)
 loot_area = 1
 
-[node name="Mid1" parent="Area1Blue" instance=ExtResource("drop")]
+[node name="Mid1" parent="Area1Blue" unique_id=1798589150 instance=ExtResource("drop")]
 position = Vector2(2920, 3030)
 loot_area = 1
 
-[node name="Mid2" parent="Area1Blue" instance=ExtResource("drop")]
+[node name="Mid2" parent="Area1Blue" unique_id=340502707 instance=ExtResource("drop")]
 position = Vector2(4210, 3650)
 loot_area = 1
 
-[node name="Mid3" parent="Area1Blue" instance=ExtResource("drop")]
+[node name="Mid5" parent="Area1Blue" unique_id=504494671 instance=ExtResource("drop")]
+position = Vector2(2237, 1380)
+loot_area = 1
+
+[node name="Mid6" parent="Area1Blue" unique_id=77337666 instance=ExtResource("drop")]
+position = Vector2(2288, 4522)
+loot_area = 1
+
+[node name="Mid7" parent="Area1Blue" unique_id=532543750 instance=ExtResource("drop")]
+position = Vector2(4264, 2174)
+loot_area = 1
+
+[node name="Mid3" parent="Area1Blue" unique_id=388499667 instance=ExtResource("drop")]
 position = Vector2(5220, 3130)
 loot_area = 1
 
-[node name="Mid4" parent="Area1Blue" instance=ExtResource("drop")]
+[node name="Mid4" parent="Area1Blue" unique_id=1145336534 instance=ExtResource("drop")]
 position = Vector2(5830, 4100)
 loot_area = 1
 
-[node name="South1" parent="Area1Blue" instance=ExtResource("drop")]
+[node name="South1" parent="Area1Blue" unique_id=789624527 instance=ExtResource("drop")]
 position = Vector2(2660, 7025)
 loot_area = 1
 
-[node name="South2" parent="Area1Blue" instance=ExtResource("drop")]
+[node name="South2" parent="Area1Blue" unique_id=1872879140 instance=ExtResource("drop")]
 position = Vector2(3890, 6140)
 loot_area = 1
 
-[node name="South3" parent="Area1Blue" instance=ExtResource("drop")]
+[node name="South3" parent="Area1Blue" unique_id=497726771 instance=ExtResource("drop")]
 position = Vector2(5400, 6910)
 loot_area = 1
 
-[node name="South4" parent="Area1Blue" instance=ExtResource("drop")]
+[node name="South4" parent="Area1Blue" unique_id=1876081688 instance=ExtResource("drop")]
 position = Vector2(5900, 5680)
 loot_area = 1
 
-[node name="Area2" type="Node2D" parent="."]
+[node name="Area2" type="Node2D" parent="." unique_id=221989653]
 
-[node name="North1" parent="Area2" instance=ExtResource("drop")]
+[node name="North1" parent="Area2" unique_id=1561630373 instance=ExtResource("drop")]
 position = Vector2(6840, 1220)
 loot_area = 2
 
-[node name="North2" parent="Area2" instance=ExtResource("drop")]
+[node name="North2" parent="Area2" unique_id=1568871507 instance=ExtResource("drop")]
 position = Vector2(8350, 1370)
 loot_area = 2
 
-[node name="North3" parent="Area2" instance=ExtResource("drop")]
+[node name="North3" parent="Area2" unique_id=894044040 instance=ExtResource("drop")]
 position = Vector2(9020, 1370)
 loot_area = 2
 
-[node name="North4" parent="Area2" instance=ExtResource("drop")]
+[node name="North4" parent="Area2" unique_id=609987843 instance=ExtResource("drop")]
 position = Vector2(10530, 1220)
 loot_area = 2
 
-[node name="Mid1" parent="Area2" instance=ExtResource("drop")]
+[node name="Mid1" parent="Area2" unique_id=608916698 instance=ExtResource("drop")]
 position = Vector2(7070, 3620)
 loot_area = 2
 
-[node name="Mid2" parent="Area2" instance=ExtResource("drop")]
+[node name="Mid2" parent="Area2" unique_id=1568385821 instance=ExtResource("drop")]
 position = Vector2(8170, 3120)
 loot_area = 2
 
-[node name="Mid3" parent="Area2" instance=ExtResource("drop")]
+[node name="Mid3" parent="Area2" unique_id=1905198717 instance=ExtResource("drop")]
 position = Vector2(9200, 3120)
 loot_area = 2
 
-[node name="Mid4" parent="Area2" instance=ExtResource("drop")]
+[node name="Mid4" parent="Area2" unique_id=1453787403 instance=ExtResource("drop")]
 position = Vector2(10300, 3620)
 loot_area = 2
 
-[node name="South1" parent="Area2" instance=ExtResource("drop")]
+[node name="South1" parent="Area2" unique_id=324778096 instance=ExtResource("drop")]
 position = Vector2(6840, 6100)
 loot_area = 2
 
-[node name="South2" parent="Area2" instance=ExtResource("drop")]
+[node name="South2" parent="Area2" unique_id=1049666055 instance=ExtResource("drop")]
 position = Vector2(8350, 6110)
 loot_area = 2
 
-[node name="South3" parent="Area2" instance=ExtResource("drop")]
+[node name="South3" parent="Area2" unique_id=807756849 instance=ExtResource("drop")]
 position = Vector2(9020, 6110)
 loot_area = 2
 
-[node name="South4" parent="Area2" instance=ExtResource("drop")]
+[node name="South4" parent="Area2" unique_id=1785088199 instance=ExtResource("drop")]
 position = Vector2(10530, 6100)
 loot_area = 2
 
-[node name="Area1Red" type="Node2D" parent="."]
+[node name="Area1Red" type="Node2D" parent="." unique_id=632603482]
 
-[node name="North1" parent="Area1Red" instance=ExtResource("drop")]
+[node name="North1" parent="Area1Red" unique_id=1267001818 instance=ExtResource("drop")]
 position = Vector2(14710, 300)
 loot_area = 3
 
-[node name="North2" parent="Area1Red" instance=ExtResource("drop")]
+[node name="North2" parent="Area1Red" unique_id=1508615013 instance=ExtResource("drop")]
 position = Vector2(13480, 1190)
 loot_area = 3
 
-[node name="North3" parent="Area1Red" instance=ExtResource("drop")]
+[node name="North3" parent="Area1Red" unique_id=1136015063 instance=ExtResource("drop")]
 position = Vector2(11970, 420)
 loot_area = 3
 
-[node name="North4" parent="Area1Red" instance=ExtResource("drop")]
+[node name="North4" parent="Area1Red" unique_id=298618906 instance=ExtResource("drop")]
 position = Vector2(11470, 1650)
 loot_area = 3
 
-[node name="Mid1" parent="Area1Red" instance=ExtResource("drop")]
+[node name="Mid1" parent="Area1Red" unique_id=1222174660 instance=ExtResource("drop")]
 position = Vector2(14450, 3030)
 loot_area = 3
 
-[node name="Mid2" parent="Area1Red" instance=ExtResource("drop")]
+[node name="Mid2" parent="Area1Red" unique_id=78523128 instance=ExtResource("drop")]
 position = Vector2(13160, 3650)
 loot_area = 3
 
-[node name="Mid3" parent="Area1Red" instance=ExtResource("drop")]
+[node name="Mid3" parent="Area1Red" unique_id=383060331 instance=ExtResource("drop")]
 position = Vector2(12150, 3130)
 loot_area = 3
 
-[node name="Mid4" parent="Area1Red" instance=ExtResource("drop")]
+[node name="Mid4" parent="Area1Red" unique_id=1772478491 instance=ExtResource("drop")]
 position = Vector2(11540, 4100)
 loot_area = 3
 
-[node name="South1" parent="Area1Red" instance=ExtResource("drop")]
+[node name="South1" parent="Area1Red" unique_id=681764817 instance=ExtResource("drop")]
 position = Vector2(14710, 7025)
 loot_area = 3
 
-[node name="South2" parent="Area1Red" instance=ExtResource("drop")]
+[node name="South2" parent="Area1Red" unique_id=475789320 instance=ExtResource("drop")]
 position = Vector2(13480, 6140)
 loot_area = 3
 
-[node name="South3" parent="Area1Red" instance=ExtResource("drop")]
+[node name="South3" parent="Area1Red" unique_id=634022032 instance=ExtResource("drop")]
 position = Vector2(11970, 6910)
 loot_area = 3
 
-[node name="South4" parent="Area1Red" instance=ExtResource("drop")]
+[node name="South4" parent="Area1Red" unique_id=1549586920 instance=ExtResource("drop")]
 position = Vector2(11470, 5680)
 loot_area = 3

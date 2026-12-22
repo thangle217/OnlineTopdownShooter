@@ -23,7 +23,7 @@ static func tint(item: ItemDefinition) -> Color:
 
 static func fill(item: ItemDefinition, active: bool) -> Color:
 	var amount := 0.33 if active else 0.17
-	return Color(INK.lerp(tint(item), amount if item else amount * 0.38), 0.96 if active else 0.88)
+	return Color(INK.lerp(tint(item), amount if item else amount * 0.38), 0.83 if active else 0.71)
 
 
 static func slot_style(item: ItemDefinition, active: bool) -> StyleBoxFlat:

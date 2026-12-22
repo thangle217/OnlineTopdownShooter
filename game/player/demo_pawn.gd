@@ -10,10 +10,11 @@ const DEFAULT_POSES := [
 ]
 
 @export_enum("Blue", "Red") var team_id := 0
-@export var max_health := 100.0
+@export var max_health := 200.0
 
 var dev_invincible := false
 var health := 0.0
+var frost := preload("res://game/weapons/effects/frost_slow.gd").new()
 var alive := false
 var spawn_protection := 0.0
 var respawn_remaining := 0.0
@@ -26,6 +27,7 @@ var captures := 0
 var life_serial := 0
 var callsign := ""
 var kill_streak := 0
+var reward_charge := 0
 var revealed_for := 0.0
 var primed: GrenadeDefinition
 var prime_time := 0.0
@@ -44,6 +46,8 @@ var _stab_direction: Vector2
 var _spell_delay := -1.0
 var _spell: SpellCardDefinition
 var _spell_target: Vector2
+var ice_angle := 0.0
+var _cast_angle := 0.0
 var _telegraph: DemoBlast
 
 @onready var held_item: Sprite2D = $Visual/Hand/Item
@@ -110,6 +114,7 @@ func equip(slot: int) -> void:
 func move_and_aim(direction: Vector2, aim: Vector2, delta: float) -> void:
 	var previous := global_position
 	var slow := 0.85 if base_team >= 0 and base_team != team_id and spawn_protection <= 0.0 else 1.0
+	slow = minf(slow, frost.factor)
 	var speed := get_effective_move_speed() * slow * (1.15 if carrying_own_flag else 1.0)
 	velocity = direction.limit_length() * speed
 	move_and_slide()
@@ -123,6 +128,7 @@ func reveal_use() -> void:
 
 
 func tick(delta: float, combat: DemoCombat) -> void:
+	frost.tick(delta)
 	_shot_remaining = maxf(0.0, _shot_remaining - delta)
 	_bob_time += delta
 	revealed_for = maxf(0.0, revealed_for - delta)
@@ -152,8 +158,17 @@ func tick(delta: float, combat: DemoCombat) -> void:
 	if _spell_delay >= 0.0:
 		_spell_delay -= delta
 		if _spell_delay <= 0.0:
+			match _spell.effect:
+				SpellCardDefinition.Effect.SELF_HEAL:
+					health = minf(max_health, health + _spell.healing)
+					add_child(preload("res://game/weapons/effects/heal_rays.gd").new())
+				SpellCardDefinition.Effect.ICE_WALL:
+					if not combat.cast_ice_wall(self, _spell, _spell_target, _cast_angle):
+						cancel_cast()
+						return
+				SpellCardDefinition.Effect.EXPLOSION:
+					combat.cast_explosion(self, _spell, _spell_target)
 			reveal_use()
-			combat.cast_explosion(self, _spell, _spell_target)
 			_spell_cooldown = _spell.cooldown
 			cards.remove(cards.selected, 1)
 			cancel_cast()
@@ -228,19 +243,32 @@ func _finish_throw(aim: Vector2, combat: DemoCombat, in_hand: bool) -> void:
 	combat.throw_grenade(self, definition, aim, power, remaining)
 
 
+func rotate_ice(steps: int) -> bool:
+	if not alive or not _controls_enabled or equipped_slot != 3 or _spell != null:
+		return false
+	var card := cards.selected_item() as SpellCardDefinition
+	if card == null or card.effect != SpellCardDefinition.Effect.ICE_WALL:
+		return false
+	ice_angle = fposmod(ice_angle + deg_to_rad(steps * card.rotation_step_degrees), PI)
+	if is_equal_approx(ice_angle, PI):
+		ice_angle = 0.0
+	return true
+
+
 func _begin_cast(aim: Vector2, combat: DemoCombat) -> void:
 	if _spell_delay >= 0.0 or _spell_cooldown > 0.0:
 		return
 	var spell := cards.selected_item() as SpellCardDefinition
-	if spell == null or aim.distance_to(global_position) > spell.cast_range:
-		return
-	if not combat.wall_hit(global_position, aim).is_empty():
+	if spell == null or spell.aim_status(self, aim, combat) != SpellCardDefinition.Aim.READY:
 		return
 	_end_protection()
 	_spell_target = aim
+	_cast_angle = ice_angle if spell.effect == SpellCardDefinition.Effect.ICE_WALL else 0.0
 	_spell = spell
 	_spell_delay = spell.cast_time
-	_telegraph = combat.show_blast(aim, spell.effective_radius(), spell.cast_time, true)
+	if not spell.targets_self():
+		_telegraph = combat.show_blast(aim, spell, spell.cast_time, true)
+		_telegraph.rotation = _cast_angle
 
 
 func cancel_cast() -> void:
@@ -273,6 +301,8 @@ func take_damage(attack_data: Dictionary, amount: float, _where: Vector2) -> boo
 
 func spawn_at(point: Vector2, starting_gun: GunDefinition, protection: float) -> void:
 	life_serial += 1
+	reward_charge = 0
+	kill_streak = 0
 	_shot_remaining = 0.0
 	revealed_for = 0.0
 	_fire_blocked_until_release = false
@@ -280,6 +310,7 @@ func spawn_at(point: Vector2, starting_gun: GunDefinition, protection: float) ->
 	global_position = point
 	velocity = Vector2.ZERO
 	health = max_health
+	frost.clear()
 	alive = true
 	flag_cooldown = 0.0
 	respawn_remaining = 0.0
@@ -436,6 +467,8 @@ func _end_protection() -> void:
 func _refresh_equipment() -> void:
 	equipped_gun = get_gun_in_slot(equipped_slot)
 	var pose: HoldPose = poses.empty
+	if equipped_slot == 3 and cards.selected_item() != null and poses.knife != null:
+		pose = poses.knife
 	if equipped_gun != null:
 		pose = poses.for_gun(equipped_gun.definition.gun_type)
 		equipped_gun.set_grip(pose.grip)
@@ -455,6 +488,13 @@ func _refresh_equipment() -> void:
 		floating_weapon.hit_stop = melee.hit_stop
 		floating_weapon.trail_life = melee.trail_life
 		floating_weapon.sample_attack(maxf(_strike_time, 0.0), _strike_hit, _bob_time)
+	elif equipped_slot == 3:
+		var card := cards.selected_item() as SpellCardDefinition
+		if card != null and card.inventory_icon != null:
+			held_item.position = pose.grip + Vector2(0, 3.5)
+			held_item.texture = card.inventory_icon
+			held_item.scale = Vector2.ONE * (9.5 / card.inventory_icon.get_height())
+			held_item.rotation = 0.16
 	elif equipped_slot == 4:
 		var grenade := grenades.selected_item() as GrenadeDefinition
 		if grenade != null:

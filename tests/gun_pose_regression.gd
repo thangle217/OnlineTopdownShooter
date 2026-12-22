@@ -4,6 +4,7 @@ const PAWN := preload("res://game/player/demo_pawn.tscn")
 const GUN_FOLDERS := {
 	"pistols": GunDefinition.GunType.PISTOL,
 	"rifles": GunDefinition.GunType.RIFLE,
+	"smgs": GunDefinition.GunType.SMG,
 	"snipers": GunDefinition.GunType.SNIPER,
 }
 

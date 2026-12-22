@@ -5,6 +5,7 @@ extends Node2D
 var _flash_color := Color(1.0, 0.90, 0.55, 0.92)
 var _duration := 0.045
 var _remaining := 0.0
+var _strip: Texture2D
 
 
 func _ready() -> void:
@@ -20,7 +21,8 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 
-func trigger(flash_color: Color, flash_scale: float, duration: float) -> void:
+func trigger(flash_color: Color, flash_scale: float, duration: float, strip: Texture2D = null) -> void:
+	_strip = strip
 	_flash_color = flash_color
 	_duration = maxf(duration, 0.01)
 	_remaining = _duration
@@ -41,6 +43,14 @@ func _draw() -> void:
 	if _remaining <= 0.0:
 		return
 	var ratio := clampf(_remaining / _duration, 0.0, 1.0)
+	if _strip != null:
+		var size := _strip.get_height()
+		var count := maxi(1, floori(float(_strip.get_width()) / size))
+		var index := mini(count - 1, floori((1.0 - ratio) * count))
+		draw_set_transform(Vector2.ZERO, PI * 0.5)
+		draw_texture_rect_region(_strip, Rect2(-4, -10, 20, 20),
+				Rect2(size * index, 0, size, size), Color(Color.WHITE, minf(1.0, ratio * 3.0)))
+		return
 	var main_alpha := _flash_color.a * ratio
 	var body_color := Color(_flash_color.r, _flash_color.g, _flash_color.b, main_alpha)
 	var rim_color := Color(0.08, 0.10, 0.14, 0.65 * ratio)

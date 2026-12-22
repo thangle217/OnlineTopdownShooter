@@ -7,13 +7,13 @@
 
 [sub_resource type="Resource" id="BeamStyle"]
 script = ExtResource("beam")
-charge_duration = 3.0
-damage_per_second = 15.0
+extension_speed = 5000.0
+damage_per_second = 170.0
 ribbon_enabled = true
-width = 52.0
+width = 64.0
 core_color = Color(0.96, 1, 1, 1)
-body_color = Color(0.47, 0.94, 1, 1)
-edge_color = Color(0.07, 0.77, 0.95, 1)
+body_color = Color(0.96241087, 0.5553127, 0.17569125, 1)
+edge_color = Color(0.9882353, 1, 0.1254902, 1)
 
 [resource]
 script = ExtResource("gun")

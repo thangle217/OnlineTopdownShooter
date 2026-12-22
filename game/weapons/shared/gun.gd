@@ -12,6 +12,7 @@ signal ammo_changed
 			definition.changed.disconnect(_refresh_art)
 		if is_node_ready() and not Engine.is_editor_hint():
 			cancel_trigger()
+		_use_second_barrel = false
 		definition = value
 		if is_node_ready():
 			_refresh_art()
@@ -41,6 +42,7 @@ var _charge_sparks: ChargeSparks
 var _sustained_beam: SustainedBeam
 var _beam_ammo_fraction := 0.0
 var _automatic_firing := false
+var _use_second_barrel := false
 
 
 func _ready() -> void:
@@ -80,6 +82,7 @@ func _refresh_art() -> void:
 		muzzle.position = Vector2.ZERO
 		return
 	held_art.texture = definition.held_texture
+	held_art.self_modulate = definition.held_tint
 	var grip := _grip if _grip.is_finite() else definition.preview_grip()
 	held_art.position = definition.held_origin(grip)
 	held_art.scale = Vector2.ONE * definition.held_texture_scale
@@ -257,8 +260,13 @@ func _fire_round(shooter: CharacterBody2D) -> void:
 	var aim_direction := global_transform.y.normalized()
 	var half_angle := minf(_spread, definition.max_spread)
 	var direction := aim_direction.rotated(deg_to_rad(randf_range(-half_angle, half_angle)))
+	var origin := muzzle.global_position
+	if not definition.alternate_muzzle_in_texture.is_zero_approx() and definition.beam == null:
+		if _use_second_barrel:
+			origin = held_art.to_global(definition.alternate_muzzle_in_texture)
+		_use_second_barrel = not _use_second_barrel
 	var query := Projectile.make_hit_query(
-		shooter.global_position, muzzle.global_position, shot_collision_mask, shooter.get_rid()
+		shooter.global_position, origin, shot_collision_mask, shooter.get_rid()
 	)
 	var near_hit := get_world_2d().direct_space_state.intersect_ray(query)
 
@@ -274,10 +282,12 @@ func _fire_round(shooter: CharacterBody2D) -> void:
 	ammo_changed.emit()
 
 	if muzzle_flash != null and definition.muzzle_flash_enabled:
+		muzzle_flash.position = muzzle.to_local(origin)
 		muzzle_flash.trigger(
 			definition.muzzle_flash_color,
 			definition.muzzle_flash_scale,
-			definition.muzzle_flash_duration
+			definition.muzzle_flash_duration,
+			definition.muzzle_flash_strip
 		)
 
 	if definition.beam != null:
@@ -293,7 +303,7 @@ func _fire_round(shooter: CharacterBody2D) -> void:
 		var projectile := projectile_scene.instantiate() as Projectile
 		world.add_child(projectile)
 		projectile.launch(
-			muzzle.global_position,
+			origin,
 			direction,
 			definition,
 			shooter.get_rid(),
@@ -337,6 +347,7 @@ func is_reloading() -> bool:
 
 
 func holster() -> void:
+	_use_second_barrel = false
 	cancel_trigger()
 	_cancel_burst()
 	if is_reloading():

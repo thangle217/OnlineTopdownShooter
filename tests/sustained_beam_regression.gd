@@ -33,6 +33,9 @@ func _test_beam(definition: GunDefinition) -> void:
 	var world := _world()
 	var shooter := _pawn(world, Vector2(200, 300), definition, 0)
 	var enemy := _pawn(world, Vector2(1090, 300), STANDARD, 1)
+	# Keep the first target alive for a full DPS sample even after weapon tuning.
+	enemy.max_health = maxf(enemy.max_health, style.damage_per_second * 2.0)
+	enemy.health = enemy.max_health
 	var rear := _pawn(world, Vector2(1430, 300), STANDARD, 1)
 	await physics_frame
 	var gun := shooter.equipped_gun
@@ -130,8 +133,8 @@ func _test_other_guns() -> void:
 	violet.attack(AIM, true, true, null)
 	rapid.attack(AIM, true, true, null)
 	standard.attack(AIM, true, true, null)
-	_check(is_equal_approx(violet.equipped_gun.movement_multiplier(), 0.8), "Charge speed applies to the existing nonautomatic orb pistol")
-	_check(is_equal_approx(rapid.equipped_gun.movement_multiplier(), 0.85), "Held fire speed applies to the existing automatic pistol")
+	_check(is_equal_approx(violet.equipped_gun.movement_multiplier(), VIOLET.charge_move_speed_percent / 100.0), "Charge speed applies to the existing nonautomatic orb pistol")
+	_check(is_equal_approx(rapid.equipped_gun.movement_multiplier(), RAPID.held_fire_move_speed_percent / 100.0), "Held fire speed applies to the existing automatic pistol")
 	_check(is_equal_approx(standard.equipped_gun.movement_multiplier(), 1.0), "A semiautomatic pistol retains movement speed while pressed")
 	rapid.attack(AIM, false, false, null)
 	_check(is_equal_approx(rapid.equipped_gun.movement_multiplier(), 1.0), "Releasing conventional automatic fire restores speed")

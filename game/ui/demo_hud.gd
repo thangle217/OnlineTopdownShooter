@@ -5,6 +5,26 @@ extends CanvasLayer
 @onready var wheel: ItemWheel = $ItemWheel
 @onready var countdown_label: Label = $Countdown
 
+@export_group("HUD opacity", "opacity_")
+@export_range(0, 1, 0.01) var opacity_minimap := 0.92
+@export_range(0, 1, 0.01) var opacity_objectives := 0.95
+@export_range(0, 1, 0.01) var opacity_full_map := 0.72
+@export_range(0, 1, 0.01) var opacity_score_flags := 1.0
+@export_range(0, 1, 0.01) var opacity_health_ammo_clock := 1.0
+@export_range(0, 1, 0.01) var opacity_notifications := 1.0
+@export_range(0, 1, 0.01) var opacity_loadout := 1.0
+@export_range(0, 1, 0.01) var opacity_wheel := 1.0
+@export_range(0, 1, 0.01) var opacity_interactions := 1.0
+@export_range(0, 1, 0.01) var opacity_spell_preview := 1.0
+@export_range(0, 1, 0.01) var opacity_reload := 1.0
+@export_range(0, 1, 0.01) var opacity_countdown := 1.0
+@export_range(0.25, 1, 0.01) var opacity_menus := 1.0
+
+const Keys := preload("res://game/ui/bindings.gd")
+var preferences := preload("res://game/ui/match_preferences.gd").new()
+var _last_overlay := MatchHud.Screen.GAME
+var allies: Dictionary[DemoPawn,Label] = {}
+var _show_radar := true
 var dev_menu: Control
 var _last_screen_state := -1
 var _inventory_dirty := true
@@ -12,11 +32,69 @@ var _scoreboard_tick := 0.0
 
 
 func _ready() -> void:
+	preferences.setup(self)
+	refresh_keys()
 	call_deferred(&"_bind_match")
+
+
+func refresh_keys() -> void:
+	hud.strip.queue_redraw()
+	hud.get_node("InGame/Shortcuts/Hint").text = "%s  Bảng điểm   ·   %s  Menu" % [Keys.label("show_scoreboard"),Keys.label("menu_back")]
+	for i in 5:
+		var label := hud._slots[i].get_node("Rows/Key") as Label
+		label.text = Keys.label(Keys.SLOTS[i])
+		label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		label.tooltip_text = label.text
+	hud.get_node("Overlays/Scoreboard/Rows/BoardHint").text = "%s / %s    Đóng" % [Keys.label("show_scoreboard"),Keys.label("menu_back")]
+	hud.get_node("%PickupPrompt").set_meta(&"last","")
+
+
+func apply_opacity() -> void:
+	$MatchHUD/InGame/MinimapPanel.modulate.a = opacity_minimap
+	$MatchHUD/InGame/Objectives.modulate.a = opacity_objectives
+	hud.full_map.modulate.a = opacity_full_map
+	$MatchHUD/InGame/MatchBanner.modulate.a = opacity_score_flags
+	$MatchHUD/InGame/FlagStrip.modulate.a = opacity_score_flags
+	hud.instruments.modulate.a = opacity_health_ammo_clock
+	hud.reports.modulate.a = opacity_notifications
+	$MatchHUD/InGame/Loadout.modulate.a = opacity_loadout
+	wheel.self_modulate.a = opacity_wheel
+	$MatchHUD/InGame/PickupPrompt.modulate.a = opacity_interactions
+	$MatchHUD/InGame/Capture.modulate.a = opacity_interactions
+	$SpellPreview.modulate.a = opacity_spell_preview
+	$MatchHUD/InGame/Reload/Ring.modulate.a = opacity_reload
+	$MatchHUD/InGame/Reload/ReloadTime.modulate.a = opacity_reload
+	$MatchHUD/Overlays.modulate.a = opacity_menus
+	countdown_label.modulate.a = opacity_countdown
+	hud.instruments.name_opacity = opacity_loadout
+	hud.instruments.score_opacity = opacity_score_flags
+	hud.strip.modulate.a = opacity_loadout
+
+
+func _show_map(open: bool) -> void:
+	hud.full_map.visible = open
+	$MatchHUD/InGame/MinimapPanel.visible = _show_radar and not open
+	$MatchHUD/InGame/Objectives.visible = _show_radar and not open
 
 
 func _bind_match() -> void:
 	hud.minimap.bind_arena(match_state.arena)
+	hud.full_map.bind_arena(match_state.arena)
+	hud.layout_map()
+	for bot in match_state.bots:
+		if bot.team_id != match_state.player.team_id:
+			continue
+		var label := Label.new()
+		label.text = bot.callsign
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		label.add_theme_font_override("font",MatchHud.HEADING)
+		label.add_theme_font_size_override("font_size",12)
+		label.add_theme_color_override("font_color",MatchHud.TEAM_COLORS[bot.team_id])
+		label.add_theme_color_override("font_outline_color",Color("#030c18"))
+		label.add_theme_constant_override("outline_size",4)
+		hud.get_node("InGame").add_child(label)
+		hud.get_node("InGame").move_child(label,0)
+		allies[bot] = label
 	if OS.is_debug_build() and (not multiplayer.has_multiplayer_peer() or multiplayer.multiplayer_peer is OfflineMultiplayerPeer):
 		dev_menu = load("res://game/dev/dev_menu.gd").new()
 		add_child(dev_menu)
@@ -36,10 +114,26 @@ func _bind_match() -> void:
 		get_tree().remove_meta(&"rematch")
 
 
+func _physics_process(_delta: float) -> void:
+	var pawn := match_state.player
+	if (match_state.state != DemoMatch.State.PLAYING or hud.screen != MatchHud.Screen.GAME
+			or not pawn.alive or not pawn._controls_enabled or pawn.equipped_slot != 3
+			or wheel.is_open or get_tree().paused or (pawn._spell != null and not pawn._spell.targets_self())):
+		$SpellPreview.hide()
+		return
+	$SpellPreview.update_aim(pawn, match_state.combat, match_state.get_global_mouse_position())
+
+
 func _process(delta: float) -> void:
 	if dev_menu != null and dev_menu.visible:
 		return
 	var pawn: DemoPawn = match_state.player
+	for ally in allies:
+		var label := allies[ally]
+		label.visible = ally.alive and ally.visual.visible
+		if label.visible:
+			var transform := ally.get_global_transform_with_canvas()
+			label.position = (transform.origin+Vector2(-label.size.x*.5,transform.y.length()*12+4)).round()
 	var waiting := match_state.state == DemoMatch.State.COUNTDOWN
 	countdown_label.visible = waiting and hud.screen == MatchHud.Screen.GAME
 	hud.get_node("InGame/Vitals").hide()
@@ -60,6 +154,7 @@ func _process(delta: float) -> void:
 			if hud.screen == MatchHud.Screen.GAME:
 				hud.show_screen(MatchHud.Screen.RESPAWN)
 			hud.set_respawn(pawn.respawn_remaining, false, "Đội xanh")
+			hud.respawn.update(pawn,match_state.respawn_seconds)
 		elif hud.screen == MatchHud.Screen.RESPAWN:
 			hud.show_screen(MatchHud.Screen.GAME)
 	if wheel.is_open and pawn.equipped_box() != wheel.box:
@@ -77,7 +172,12 @@ func _process(delta: float) -> void:
 		_scoreboard_tick = 0.35
 		var teams := [[], []]
 		for unit in match_state.combat.pawns:
-			teams[unit.team_id].append([unit.callsign, unit.kills, unit.deaths, unit.captures])
+			var state_text := "Đang chơi"
+			if not unit.alive:
+				state_text = "Hồi sinh %ds" % ceili(unit.respawn_remaining) if not waiting else "Chờ trận"
+			elif match_state.carried_flag(unit) != null:
+				state_text = "Đang giữ cờ"
+			teams[unit.team_id].append([unit.callsign, unit.kills, unit.deaths, unit.captures, unit.kill_streak,state_text])
 		hud.set_scoreboard(teams[0], teams[1])
 
 
@@ -86,6 +186,8 @@ func _update_status(pawn: DemoPawn) -> void:
 	var effect := ""
 	if pawn.spawn_protection > 0.0:
 		effect = "BẢO HỘ  %.1f s" % pawn.spawn_protection
+	elif pawn.frost.remaining > 0.0:
+		effect = "BĂNG −%d%%  %.1f s" % [roundi(100 * (1.0 - pawn.frost.factor)), pawn.frost.remaining]
 	elif pawn.base_team == pawn.team_id:
 		effect = "KHÁNG SÁT THƯƠNG 20%"
 	elif pawn.base_team >= 0:
@@ -101,6 +203,9 @@ func _update_status(pawn: DemoPawn) -> void:
 	hud.set_capture(capture / DemoMatch.CAPTURE_SECONDS if capture > 0.0 else -1.0)
 	hud.minimap.set_player_pose(pawn.global_position, pawn.visual.global_rotation + PI / 2.0, pawn.team_id)
 	hud.minimap.set_contacts(pawn, match_state.combat.pawns, match_state.boss)
+	if hud.full_map.visible:
+		hud.full_map.set_player_pose(pawn.global_position, pawn.visual.global_rotation + PI / 2.0, pawn.team_id)
+		hud.full_map.set_contacts(pawn, match_state.combat.pawns, match_state.boss)
 	var stolen := false
 	for flag in match_state.flags:
 		hud.show_flag(flag, pawn, match_state.capture_center(pawn.team_id))
@@ -123,13 +228,17 @@ func _update_prompt(pawn: DemoPawn) -> void:
 		var item := match_state.player_drop_target.definition
 		var slot := pawn.pickup_slot(item)
 		if slot >= 0:
-			hud.set_pickup_prompt(MatchHud.Style.item_name(item), slot + 1)
+			var replacing := (item is GunDefinition and pawn.get_gun_in_slot(slot) != null) or (item is MeleeDefinition and pawn.melee != null)
+			hud.set_pickup_prompt(MatchHud.Style.item_name(item), slot + 1, replacing)
 		elif item is GunDefinition:
 			hud.set_interact_prompt("%s  ·  CHỌN Ô 1 HOẶC 2 ĐỂ ĐỔI SÚNG" % MatchHud.Style.item_name(item))
 		else:
 			hud.set_interact_prompt("%s  ·  HỘP ĐÃ ĐẦY" % MatchHud.Style.item_name(item))
 	elif flag != null:
-		hud.set_interact_prompt("G  ·  THẢ CỜ")
+		if pawn.flag_cooldown > 0.0:
+			hud.set_interact_prompt("Thả cờ sau %.1f s" % (ceilf(pawn.flag_cooldown * 10.0) / 10.0))
+		else:
+			hud.set_interact_prompt("G  ·  THẢ CỜ")
 	else:
 		hud.set_pickup_prompt("", 0)
 
@@ -157,6 +266,9 @@ func _update_guns(pawn: DemoPawn) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if hud.screen==MatchHud.Screen.PAUSE and preferences.listen(event):
+		get_viewport().set_input_as_handled()
+		return
 	var key := event as InputEventKey
 	if dev_menu != null:
 		var pressed := key != null and key.pressed and not key.echo
@@ -165,6 +277,7 @@ func _input(event: InputEvent) -> void:
 				dev_menu.close()
 			elif hud.screen in [MatchHud.Screen.GAME, MatchHud.Screen.RESPAWN] and match_state._initialized:
 				_close_wheel()
+				_show_map(false)
 				dev_menu.open()
 			get_viewport().set_input_as_handled()
 			return
@@ -173,31 +286,43 @@ func _input(event: InputEvent) -> void:
 				dev_menu.close()
 				get_viewport().set_input_as_handled()
 			return
-	if key != null and key.pressed and not key.echo:
-		if wheel.is_open and (key.keycode == KEY_ESCAPE or key.physical_keycode in [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5]):
-			_close_wheel()
-			if key.keycode == KEY_ESCAPE:
+	if not event is InputEventKey and not event is InputEventMouseButton:
+		return
+	var pressed_now := event.is_pressed() and not event.is_echo()
+	var back := event.is_action_pressed("menu_back") or (key != null and key.keycode==KEY_ESCAPE and pressed_now)
+	if pressed_now:
+		if hud.screen in [MatchHud.Screen.GAME, MatchHud.Screen.RESPAWN]:
+			if event.is_action_pressed(&"toggle_minimap"):
+				_show_radar = not _show_radar
+				_show_map(hud.full_map.visible)
 				get_viewport().set_input_as_handled()
+				return
+			if event.is_action_pressed(&"toggle_full_map"):
+				_show_map(not hud.full_map.visible)
+				get_viewport().set_input_as_handled()
+				return
+		if wheel.is_open and (back or Keys.SLOTS.any(func(slot):return event.is_action_pressed(slot))):
+			_close_wheel()
+			if back:get_viewport().set_input_as_handled()
 			return
-		if key.keycode == KEY_ESCAPE:
+		if back:
 			match hud.screen:
-				MatchHud.Screen.GAME: hud.show_screen(MatchHud.Screen.PAUSE)
-				MatchHud.Screen.PAUSE, MatchHud.Screen.SCOREBOARD: hud.show_screen(MatchHud.Screen.GAME if match_state.player.alive or match_state.state == DemoMatch.State.COUNTDOWN else MatchHud.Screen.RESPAWN)
+				MatchHud.Screen.GAME, MatchHud.Screen.RESPAWN: hud.show_screen(MatchHud.Screen.PAUSE)
+				MatchHud.Screen.PAUSE, MatchHud.Screen.SCOREBOARD: hud.show_screen(_play_view())
 				MatchHud.Screen.LEAVE_CONFIRM: hud.show_screen(MatchHud.Screen.PAUSE)
 				_: return
 			get_viewport().set_input_as_handled()
-		elif key.keycode == KEY_TAB and hud.screen in [MatchHud.Screen.GAME, MatchHud.Screen.RESPAWN, MatchHud.Screen.SCOREBOARD]:
-			if hud.screen == MatchHud.Screen.SCOREBOARD:
-				hud.show_screen(MatchHud.Screen.GAME if match_state.player.alive or match_state.state == DemoMatch.State.COUNTDOWN else MatchHud.Screen.RESPAWN)
-			else:
-				hud.show_screen(MatchHud.Screen.SCOREBOARD)
+			return
+		if event.is_action_pressed("show_scoreboard") and hud.screen in [MatchHud.Screen.GAME, MatchHud.Screen.RESPAWN, MatchHud.Screen.SCOREBOARD]:
+			hud.show_screen(_play_view() if hud.screen==MatchHud.Screen.SCOREBOARD else MatchHud.Screen.SCOREBOARD)
 			get_viewport().set_input_as_handled()
-		return
-
-	var mouse := event as InputEventMouseButton
-	if mouse == null:
-		return
-	if mouse.button_index == MOUSE_BUTTON_RIGHT and mouse.pressed and hud.screen == MatchHud.Screen.GAME and match_state.player.alive:
+			return
+		if not wheel.is_open and hud.screen==MatchHud.Screen.GAME and match_state.state==DemoMatch.State.PLAYING:
+			if event.is_action_pressed("rotate_ice_left") or event.is_action_pressed("rotate_ice_right"):
+				if match_state.player.rotate_ice(1 if event.is_action_pressed("rotate_ice_left") else -1):
+					get_viewport().set_input_as_handled()
+				return
+	if event.is_action_pressed("open_wheel") and hud.screen == MatchHud.Screen.GAME and match_state.player.alive:
 		match_state.player.cancel_throw()
 		var items := match_state.player.equipped_box()
 		if wheel.is_open:
@@ -207,12 +332,18 @@ func _input(event: InputEvent) -> void:
 			match_state.wheel_open = true
 			match_state.player.cancel_cast()
 		get_viewport().set_input_as_handled()
-	elif mouse.button_index == MOUSE_BUTTON_LEFT and wheel.is_open:
-		wheel.handle_button(mouse)
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and wheel.is_open:
+		wheel.handle_button(event)
 		get_viewport().set_input_as_handled()
 
 
+func _play_view() -> MatchHud.Screen:
+	return MatchHud.Screen.GAME if match_state.player.alive or match_state.state==DemoMatch.State.COUNTDOWN else MatchHud.Screen.RESPAWN
+
+
 func _lost_focus() -> void:
+	if not preferences.capture.is_empty():
+		preferences._stop_capture()
 	match_state.player.cancel_throw()
 	match_state.player.cancel_cast()
 	if is_instance_valid(match_state.player.equipped_gun):
@@ -222,9 +353,16 @@ func _lost_focus() -> void:
 
 
 func _screen_changed(screen: int) -> void:
+	if _last_overlay == MatchHud.Screen.PAUSE and screen!=MatchHud.Screen.PAUSE:
+		preferences.cancel()
+	if screen==MatchHud.Screen.PAUSE:
+		preferences.begin()
+	_last_overlay = screen
+	if screen not in [MatchHud.Screen.GAME, MatchHud.Screen.RESPAWN]:
+		_show_map(false)
 	_scoreboard_tick = 0.0
 	_close_wheel()
-	match_state.player.set_controls_enabled(screen == MatchHud.Screen.GAME)
+	match_state.player.set_controls_enabled(screen == MatchHud.Screen.GAME and match_state.state != DemoMatch.State.RESULTS)
 	get_tree().paused = screen in [MatchHud.Screen.PAUSE, MatchHud.Screen.LEAVE_CONFIRM, MatchHud.Screen.LOBBY, MatchHud.Screen.RESULTS]
 
 

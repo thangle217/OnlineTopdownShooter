@@ -14,7 +14,10 @@ const GRID := Color(0.64, 0.84, 0.84, 0.13)
 		queue_redraw()
 @export var arena_size := Vector2(17370, 7335)
 
+var overview := false
 var _arena: Node2D
+var _bridges: Array[Rect2] = []
+var _island: Array[Rect2] = []
 var _cover: Array[PackedVector2Array] = []
 var _water: Array[PackedVector2Array] = []
 var _flags: Array[Vector2] = []
@@ -43,7 +46,7 @@ func set_contacts(viewer: DemoPawn, pawns: Array[DemoPawn], boss: Node2D) -> voi
 		if unit.team_id != viewer.team_id and unit.revealed_for <= 0.0:
 			continue
 		var p := _arena.to_local(unit.global_position)
-		var d := (p - _position).abs() * size.x / visible_world_width
+		var d := (p - _focus()).abs() * size.x / visible_world_width
 		if d.x <= size.x * 0.5 and d.y <= size.y * 0.5:
 			points.append(Vector3(p.x, p.y, unit.team_id))
 	var marker := _arena.to_local(boss.global_position) if is_instance_valid(boss) and not boss.is_queued_for_deletion() else Vector2.INF
@@ -54,7 +57,7 @@ func set_contacts(viewer: DemoPawn, pawns: Array[DemoPawn], boss: Node2D) -> voi
 
 
 func _draw_boss() -> void:
-	var offset := (_boss_point - _position) * size.x / visible_world_width
+	var offset := (_boss_point - _focus()) * size.x / visible_world_width
 	var outside := offset.abs().x > size.x * 0.5 or offset.abs().y > size.y * 0.5
 	var p := _edge_point(offset) if outside else (size * 0.5 + offset).clamp(Vector2(8, 8), size - Vector2(8, 8))
 	if outside:
@@ -71,8 +74,15 @@ func _draw_boss() -> void:
 
 func bind_arena(arena: Node2D) -> void:
 	_arena = arena
-	if arena.has_node("MinimalVisuals"):
-		arena_size = arena.get_node("MinimalVisuals").map_size
+	_bridges.clear()
+	_island.clear()
+	var art := arena.get_node_or_null("MinimalVisuals")
+	if art != null:
+		arena_size = art.map_size
+		if art.has_method("bridge_decks"):
+			_bridges = art.bridge_decks()
+		if art.has_method("boss_footprint"):
+			_island = art.boss_footprint()
 	_carrier_teams.fill(-1)
 	_carried_here.fill(false)
 	_pings.fill(0.0)
@@ -149,8 +159,12 @@ func _process(delta: float) -> void:
 			queue_redraw()
 
 
+func _focus() -> Vector2:
+	return arena_size * 0.5 if overview else _position
+
+
 func _relative(team: int) -> Vector2:
-	return (_flags[team] - _position) * size.x / visible_world_width
+	return (_flags[team] - _focus()) * size.x / visible_world_width
 
 
 func _offscreen(team: int) -> bool:
@@ -168,9 +182,10 @@ func _edge_point(offset: Vector2) -> Vector2:
 func _draw() -> void:
 	if size.x < 1.0:
 		return
-	draw_rect(Rect2(Vector2.ZERO, size), Color("#101d25"))
+	if not overview:
+		draw_rect(Rect2(Vector2.ZERO, size), Color("#101d25"))
 	var pixels_per_unit := size.x / visible_world_width
-	var origin := (size * 0.5) - (_position * pixels_per_unit)
+	var origin := (size * 0.5) - (_focus() * pixels_per_unit)
 	var region := Rect2(-origin / pixels_per_unit, size / pixels_per_unit)
 	if _arena != null:
 		draw_rect(Rect2(origin, arena_size * pixels_per_unit), GROUND)
@@ -179,21 +194,32 @@ func _draw() -> void:
 			var area := _team_areas[team]
 			if not area.is_empty():
 				draw_colored_polygon(area, TEAM_GROUND[team])
-		_draw_shapes(_water, WATER, region)
+		_draw_shapes(_water, Color("#086080") if overview else WATER, region)
+		for deck in _bridges:
+			draw_rect(deck, Color("#243246"))
+		for part in _island:
+			draw_rect(part, Color("#756447"))
+		if not _island.is_empty():
+			draw_circle(_island[0].get_center(), 560, Color("#e7bd7244"), false, 22)
 		draw_set_transform(Vector2.ZERO)
 	_draw_grid(origin, pixels_per_unit * 650.0)
 	draw_set_transform(origin, 0.0, Vector2.ONE * pixels_per_unit)
-	_draw_shapes(_cover, COVER, region)
+	_draw_shapes(_cover, Color("#8196a3") if overview else COVER, region)
 	draw_set_transform(Vector2.ZERO)
 	for team in _flags.size():
 		if _capture_zones[team].is_finite():
 			var capture := origin + _capture_zones[team] * pixels_per_unit
-			draw_arc(capture, 5.0, 0.0, TAU, 16, TEAM_COLORS[team], 1.2, true)
+			var radius := 14.0 if overview else 5.0
+			draw_circle(capture, radius, Color(TEAM_COLORS[team], 0.20))
+			draw_arc(capture, radius, 0.0, TAU, 32, TEAM_COLORS[team], 2.2 if overview else 1.2, true)
 	for contact in _contacts:
 		var dot := origin + Vector2(contact.x, contact.y) * pixels_per_unit
 		draw_circle(dot, 4.7, Color("#091424"), true, -1, true)
 		draw_circle(dot, 3.3, TEAM_COLORS[int(contact.z)], true, -1, true)
-	var center := size * 0.5
+	var center := origin + _position * pixels_per_unit
+	if overview:
+		draw_circle(center, 16, Color(TEAM_COLORS[_local_team], 0.3))
+		draw_circle(center, 13, Color.WHITE, false, 1.5, true)
 	draw_circle(center, 11.0, Color(0.08, 0.18, 0.24, 0.95), true, -1.0, true)
 	draw_arc(center, 10.0, 0.0, TAU, 24, TEAM_COLORS[_local_team], 1.0, true)
 	draw_set_transform(center, _heading)
@@ -208,7 +234,7 @@ func _draw() -> void:
 		var outside := _offscreen(team)
 		if outside and _carrier_teams[team] < 0:
 			continue
-		var location := _edge_point(offset) if outside else center + offset
+		var location := _edge_point(offset) if outside else size * 0.5 + offset
 		if outside and last_point.distance_to(location) < 19.0:
 			location -= offset.normalized() * 20.0
 		if outside:
@@ -216,6 +242,11 @@ func _draw() -> void:
 		_draw_marker(team, location, outside, offset.normalized())
 	if _boss_point.is_finite():
 		_draw_boss()
+	if overview:
+		draw_rect(Rect2(Vector2.ZERO, size).grow(-1), Color("#91b8c9"), false, 2.0)
+		for i in 2:
+			var start := Vector2(size.x * i, 0)
+			draw_line(start, start + Vector2.DOWN * size.y, TEAM_COLORS[i], 10)
 
 
 func _draw_marker(team: int, at: Vector2, outside: bool, bearing: Vector2) -> void:

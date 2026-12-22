@@ -1,0 +1,8 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/boss/gorilla_settings.gd" id="settings"]
+[ext_resource type="Resource" path="res://game/boss/gorilla_minigun.tres" id="gun"]
+
+[resource]
+script = ExtResource("settings")
+bullet = ExtResource("gun")

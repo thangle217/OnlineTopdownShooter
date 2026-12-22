@@ -1,34 +1,158 @@
 [gd_resource type="Resource" script_class="SpellCardDefinition" format=3 uid="uid://cu60sidsndikt"]
 
 [ext_resource type="Script" uid="uid://xr74equxsxfy" path="res://game/weapons/shared/spell_card_definition.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://kpi1v4m0ltwr" path="res://assets/Chosen assets from raw assets and gen assets/Chosen effects for guns, spell cards, grenade, etc/Explode/1.png" id="f1"]
-[ext_resource type="Texture2D" uid="uid://nhi5j3m78n8t" path="res://assets/Chosen assets from raw assets and gen assets/Chosen effects for guns, spell cards, grenade, etc/Explode/2.png" id="f2"]
-[ext_resource type="Texture2D" uid="uid://ddupvpyya84sq" path="res://assets/Chosen assets from raw assets and gen assets/Chosen effects for guns, spell cards, grenade, etc/Explode/3.png" id="f3"]
-[ext_resource type="Texture2D" uid="uid://bru24v8pqy1vh" path="res://assets/Chosen assets from raw assets and gen assets/Chosen effects for guns, spell cards, grenade, etc/Explode/4.png" id="f4"]
-[ext_resource type="Texture2D" uid="uid://csjxea6onwpqi" path="res://assets/Chosen assets from raw assets and gen assets/Demo equipment/card_amber.png" id="icon"]
+[ext_resource type="Texture2D" uid="uid://cjipo2oaxf7o0" path="res://assets/Chosen assets from raw assets and gen assets/Spell Cards/eruption_frames.png" id="atlas"]
+[ext_resource type="Texture2D" uid="uid://chwvldx4hyts3" path="res://assets/Chosen assets from raw assets and gen assets/Spell Cards/eruption_ranks.png" id="icon"]
+
+[sub_resource type="AtlasTexture" id="Frame_0"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 0, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_1"]
+atlas = ExtResource("atlas")
+region = Rect2(64, 0, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_2"]
+atlas = ExtResource("atlas")
+region = Rect2(128, 0, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_3"]
+atlas = ExtResource("atlas")
+region = Rect2(192, 0, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_4"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 64, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_5"]
+atlas = ExtResource("atlas")
+region = Rect2(64, 64, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_6"]
+atlas = ExtResource("atlas")
+region = Rect2(128, 64, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_7"]
+atlas = ExtResource("atlas")
+region = Rect2(192, 64, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_8"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 128, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_9"]
+atlas = ExtResource("atlas")
+region = Rect2(64, 128, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_10"]
+atlas = ExtResource("atlas")
+region = Rect2(128, 128, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_11"]
+atlas = ExtResource("atlas")
+region = Rect2(192, 128, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_12"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 192, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_13"]
+atlas = ExtResource("atlas")
+region = Rect2(64, 192, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_14"]
+atlas = ExtResource("atlas")
+region = Rect2(128, 192, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_15"]
+atlas = ExtResource("atlas")
+region = Rect2(192, 192, 64, 64)
+filter_clip = true
 
 [sub_resource type="SpriteFrames" id="Explosion"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": ExtResource("f1")
+"duration": 0.42,
+"texture": SubResource("Frame_0")
+}, {
+"duration": 0.55,
+"texture": SubResource("Frame_1")
+}, {
+"duration": 0.6,
+"texture": SubResource("Frame_2")
+}, {
+"duration": 0.62,
+"texture": SubResource("Frame_3")
+}, {
+"duration": 0.67,
+"texture": SubResource("Frame_4")
+}, {
+"duration": 0.76,
+"texture": SubResource("Frame_5")
+}, {
+"duration": 0.83,
+"texture": SubResource("Frame_6")
+}, {
+"duration": 0.9,
+"texture": SubResource("Frame_7")
 }, {
 "duration": 1.0,
-"texture": ExtResource("f2")
+"texture": SubResource("Frame_8")
 }, {
 "duration": 1.0,
-"texture": ExtResource("f3")
+"texture": SubResource("Frame_9")
 }, {
 "duration": 1.0,
-"texture": ExtResource("f4")
+"texture": SubResource("Frame_10")
+}, {
+"duration": 1.15,
+"texture": SubResource("Frame_11")
+}, {
+"duration": 1.28,
+"texture": SubResource("Frame_12")
+}, {
+"duration": 1.55,
+"texture": SubResource("Frame_13")
+}, {
+"duration": 1.78,
+"texture": SubResource("Frame_14")
+}, {
+"duration": 2.0,
+"texture": SubResource("Frame_15")
 }],
 "loop": 0,
 "name": &"explode",
-"speed": 14.0
+"speed": 18.0
 }]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mlv71"]
+atlas = ExtResource("icon")
+region = Rect2(0, 0, 40, 56)
+filter_clip = true
 
 [resource]
 script = ExtResource("1")
+rank_strip = ExtResource("icon")
+cast_range = 1300.0
+cast_time = 0.3
+damage = 40
+radius = 200.0
 effect_frames = SubResource("Explosion")
-display_name = "NỔ · Ấn bộc phá"
-inventory_icon = ExtResource("icon")
+effect_fps = 18.0
+display_name = "Bộc phá"
+inventory_icon = SubResource("AtlasTexture_mlv71")

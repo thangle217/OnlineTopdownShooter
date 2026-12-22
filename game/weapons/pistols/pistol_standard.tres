@@ -8,24 +8,21 @@
 
 [resource]
 script = ExtResource("1_definition")
-shot_interval = 0.22
+damage = 10
+shot_interval = 0.1
+magazine_size = 20
+starting_reserve = 80
+reload_duration = 1.5
 projectile_speed = 3068.0
-projectile_range = 2500.0
-projectile_pattern = null
-helix_amplitude = null
-helix_wavelength = null
-spread_per_shot = 9.0
-max_spread = 17.8
+spread_per_shot = 3.0
 held_texture = ExtResource("2_held")
 grip_in_texture = Vector2(1.5, 2.5)
 muzzle_in_texture = Vector2(2.5, 11)
 projectile_texture = ExtResource("3_projectile")
-projectile_scale = 8.0
 impact_frames = ExtResource("4_impact")
 impact_scale = 7.0
-impact_on_actors = null
 trail_color = Color(1, 0.94, 0.7, 0.72)
-trail_length = 270.0
+trail_length = 506.0
 trail_width = 13.0
 trail_linger_duration = 0.2
 impact_pixel_count = 5

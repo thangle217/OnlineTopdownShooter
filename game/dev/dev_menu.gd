@@ -303,7 +303,7 @@ func spawn_boss() -> void:
 		game.combat.boss = null
 	game._spawn_boss()
 	if not is_instance_valid(game.boss):
-		_note("Cần gán Boss Scene trên scene trận đấu.")
+		_note("Tường băng chắn điểm xuất hiện. Gorilla sẽ ra khi băng tan." if game.boss_scene else "Cần gán Boss Scene trên scene trận đấu.")
 		return
 	_note("Gorilla đã xuất hiện ở đảo trung tâm.")
 

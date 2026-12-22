@@ -409,13 +409,19 @@ func _draw_single_team_base(team_name: StringName, is_left: bool) -> void:
 
 
 func _draw_bridges() -> void:
-	# Cầu Bắc (Walls/Body87 & Body88) và Cầu Nam (Walls/Body89 & Body90).
-	_draw_single_bridge(&"Body87", &"Body88", Vector2(7398.0, 864.0), Vector2(2574.0, 945.0))
-	_draw_single_bridge(&"Body89", &"Body90", Vector2(7398.0, 5589.0), Vector2(2574.0, 918.0))
+	for rect in bridge_decks():
+		_draw_single_bridge(rect)
 
 
-func _draw_single_bridge(top_rail_name: StringName, bot_rail_name: StringName, fallback_pos: Vector2, fallback_size: Vector2) -> void:
-	var deck_rect := Rect2(fallback_pos, fallback_size)
+# Shared with both tactical maps. Follow the rail colliders when moved in the editor.
+func bridge_decks() -> Array[Rect2]:
+	return [
+		_bridge_rect(&"Body87", &"Body88", Rect2(7398.0, 864.0, 2574.0, 945.0)),
+		_bridge_rect(&"Body89", &"Body90", Rect2(7398.0, 5589.0, 2574.0, 918.0))
+	]
+
+
+func _bridge_rect(top_rail_name: StringName, bot_rail_name: StringName, deck_rect: Rect2) -> Rect2:
 	var walls_node := get_node_or_null("../Walls")
 	if walls_node != null:
 		var top_rail := walls_node.get_node_or_null(String(top_rail_name)) as StaticBody2D
@@ -428,6 +434,10 @@ func _draw_single_bridge(top_rail_name: StringName, bot_rail_name: StringName, f
 				var y0 := top_rail.position.y - 30.0
 				var y1 := bot_rail.position.y + 30.0
 				deck_rect = Rect2(x0, y0, w, y1 - y0)
+	return deck_rect
+
+
+func _draw_single_bridge(deck_rect: Rect2) -> void:
 
 	# Bóng cầu đổ xuống mặt nước.
 	draw_rect(Rect2(deck_rect.position + Vector2(0.0, 22.0), deck_rect.size), Color(0.02, 0.14, 0.18, 0.45), true)
@@ -454,7 +464,7 @@ func _draw_single_bridge(top_rail_name: StringName, bot_rail_name: StringName, f
 	draw_rect(Rect2(deck_rect.end.x - 18.0, deck_rect.position.y, 18.0, deck_rect.size.y), wall_trim_color, true)
 
 
-func _draw_boss_island() -> void:
+func boss_footprint() -> Array[Rect2]:
 	var center := Vector2(8685.0, 3663.0)
 	var boss_marker := get_node_or_null("../Objectives/BossSpawn") as Marker2D
 	if boss_marker != null:
@@ -464,6 +474,15 @@ func _draw_boss_island() -> void:
 	var apron_rect := Rect2(center.x - 2160.0, center.y - 590.0, 4320.0, 1180.0)
 	var outer_rect := Rect2(center.x - 1780.0, center.y - 1060.0, 3560.0, 2120.0)
 	var core_rect := Rect2(center.x - 1480.0, center.y - 1255.0, 2960.0, 2510.0)
+	return [apron_rect, outer_rect, core_rect]
+
+
+func _draw_boss_island() -> void:
+	var parts := boss_footprint()
+	var apron_rect := parts[0]
+	var outer_rect := parts[1]
+	var core_rect := parts[2]
+	var center := core_rect.get_center()
 
 	# Viền bóng bờ cát dưới nước.
 	for r: Rect2 in [apron_rect, outer_rect, core_rect]:

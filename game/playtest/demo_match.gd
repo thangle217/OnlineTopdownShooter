@@ -72,10 +72,12 @@ func _ready() -> void:
 	countdown = countdown_seconds
 	player.callsign = "Bạn"
 	combat.pawns.assign([player])
+	var counts := [0, 0]
 	for child in get_children():
 		if child is DemoPawn and child != player:
 			bots.append(child)
-			child.callsign = "Bot %s %d" % ["đỏ" if child.team_id == 1 else "xanh", bots.size()]
+			counts[child.team_id] += 1
+			child.callsign = "Bot %s %d" % ["đỏ" if child.team_id == 1 else "xanh", counts[child.team_id]]
 			bot_brains.append(DemoBot.new())
 			_bot_fire_in.append(0.0)
 			combat.pawns.append(child)
@@ -182,6 +184,8 @@ func _tick_player(delta: float) -> void:
 		for index in actions.size():
 			if Input.is_action_just_pressed(actions[index]):
 				player.equip(index)
+		if Input.is_action_just_pressed(&"claim_reward"):
+			claim_reward()
 		if Input.is_action_just_pressed(&"drop_flag"):
 			drop_carried_flag(player)
 	if _pending_drop.x >= 0:
@@ -335,6 +339,8 @@ func _tick_boss(delta: float) -> void:
 		if boss_remaining > 0.0:
 			return
 		_spawn_boss()
+		if not is_instance_valid(boss):
+			return
 	_assign_in -= delta
 	if _assign_in <= 0.0:
 		_assign_in = 1.0
@@ -357,6 +363,11 @@ func _spawn_boss() -> void:
 		return
 	var unit := boss_scene.instantiate() as CharacterBody2D
 	unit.position = to_local(arena.get_node("Objectives/BossSpawn").global_position)
+	for wall in combat.get_children():
+		if wall.is_in_group(&"ice_walls") and wall.overlaps_circle(to_global(unit.position), unit.get_node("Collider").shape.radius):
+			unit.free()
+			boss_remaining = wall.seconds_left() + 0.05
+			return
 	unit.combat = combat
 	add_child(unit)
 	combat.boss = unit
@@ -401,6 +412,7 @@ func on_pawn_killed(pawn: DemoPawn, source: int, attack := {}) -> void:
 	pawn.respawn_remaining = respawn_seconds
 	var killer := instance_from_id(source) as DemoPawn if is_instance_id_valid(source) else null
 	pawn.kill_streak = 0
+	pawn.reward_charge = 0
 	pawn.revealed_for = 0.0
 	var incoming: Vector2 = attack.get("incoming", Vector2.ZERO)
 	var slide := -incoming.normalized() * 55.0
@@ -417,12 +429,54 @@ func on_pawn_killed(pawn: DemoPawn, source: int, attack := {}) -> void:
 		killer.kills += 1
 		if killer.alive and attack.get("life", killer.life_serial) == killer.life_serial:
 			killer.kill_streak += 1
+			killer.reward_charge = mini(5, killer.reward_charge + 1)
 			streak = killer.kill_streak
 	_report(&"kill", killer, {
 		"local_victim": pawn == player, "stopped_carrier": stopped_carrier, "victim": pawn.callsign, "target_team": pawn.team_id, "self": killer == pawn,
 		"source_boss": attack.get("kind") == &"minigun",
+		"total": killer.kills if valid else 0,
 		"item": attack.get("item"), "streak": streak, "local": valid and killer == player,
 	})
+
+
+func claim_reward() -> bool:
+	if state != State.PLAYING or get_tree().paused or wheel_open or not player.alive or not player._controls_enabled or player.reward_charge < 5:
+		return false
+	var center := player.global_position
+	var location := Vector2.INF
+	var bounds := Rect2(Vector2.ZERO,arena.get_node("MinimalVisuals").map_size).grow(-68.0)
+	var drops := get_tree().get_nodes_in_group(ItemDrop.GROUP)
+	for radius: float in [132.0, 198.0, 252.0]:
+		for index in 12:
+			var point := center + Vector2.from_angle(index * TAU / 12.0) * radius
+			if not bounds.has_point(arena.to_local(point)) or not navigation.point_is_clear(point) or not combat.wall_hit(center, point, WORLD_MASK).is_empty():
+				continue
+			var free_space := true
+			for drop in drops:
+				if not drop.is_queued_for_deletion() and point.distance_squared_to(drop.global_position) < 138.0 ** 2:
+					free_space = false
+					break
+			if free_space:
+				location = point
+				break
+		if location.is_finite():
+			break
+	if not location.is_finite():
+		_report(&"reward_error", player, {"reason": "Cần thêm khoảng trống để nhận đồ"})
+		return false
+	if loot_table.pool(4).is_empty() or loot_table.pool(5).is_empty():
+		_report(&"reward_error", player, {"reason": "Kho thưởng chưa đủ vật phẩm"})
+		return false
+	var rank := 4 if loot_rng.randf() < 0.6 else 5
+	var item := loot_table.select_item(rank, loot_rng)
+	player.reward_charge = 0
+	var drop := ItemDrop.spawn(world_drops, location, item, 1, null, ItemDrop.PLAYER_DROP_LIFETIME)
+	drop.set_meta(&"streak_reward", true)
+	var beacon := preload("res://game/weapons/pickups/reward_light.gd").new()
+	beacon.tint = ItemDrop.COLORS[rank - 1]
+	drop.add_child(beacon)
+	_report(&"reward", player, {"tier": rank})
+	return true
 
 
 func can_reach(pawn: DemoPawn, point: Vector2, radius: float) -> bool:

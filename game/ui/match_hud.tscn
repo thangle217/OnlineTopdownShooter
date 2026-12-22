@@ -87,7 +87,7 @@ layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 script = ExtResource("4_minimap")
-modulate = Color(1,1,1,0.83)
+modulate = Color(1,1,1,0.76)
 
 [node name="FlagStrip" type="PanelContainer" parent="InGame"]
 layout_mode = 1
@@ -99,7 +99,7 @@ offset_right = 129
 offset_bottom = 74
 grow_horizontal = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("Glass")
+theme_override_styles/panel = SubResource("Clear")
 
 [node name="FlagDirections" type="HBoxContainer" parent="InGame/FlagStrip"]
 layout_mode = 2
@@ -133,7 +133,9 @@ ink = Color(0.37, 0.86, 1, 1)
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.37, 0.86, 1, 1)
-theme_override_font_sizes/font_size = 11
+theme_override_font_sizes/font_size = 12
+theme_override_constants/outline_size = 3
+theme_override_colors/font_outline_color = Color(0.016, 0.047, 0.09, 0.93)
 custom_minimum_size = Vector2(68, 0)
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -182,7 +184,9 @@ ink = Color(1, 0.54, 0.54, 1)
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.54, 0.54, 1)
-theme_override_font_sizes/font_size = 11
+theme_override_font_sizes/font_size = 12
+theme_override_constants/outline_size = 3
+theme_override_colors/font_outline_color = Color(0.016, 0.047, 0.09, 0.93)
 custom_minimum_size = Vector2(68, 0)
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -468,7 +472,15 @@ theme_override_font_sizes/font_size = 10
 text = "1"
 horizontal_alignment = 0
 
+[node name="Icon" type="Control" parent="InGame/Loadout/Slots/Slot1/Rows"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_icon")
+icon = 0
+
 [node name="Slot1Icon" type="TextureRect" parent="InGame/Loadout/Slots/Slot1/Rows" unique_id=93946042]
+visible = false
 unique_name_in_owner = true
 texture_filter = 1
 custom_minimum_size = Vector2(32, 32)
@@ -481,7 +493,6 @@ stretch_mode = 5
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 13
-text = "— / —"
 horizontal_alignment = 1
 text_overrun_behavior = 3
 
@@ -505,7 +516,15 @@ theme_override_font_sizes/font_size = 10
 text = "2"
 horizontal_alignment = 0
 
+[node name="Icon" type="Control" parent="InGame/Loadout/Slots/Slot2/Rows"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_icon")
+icon = 10
+
 [node name="Slot2Icon" type="TextureRect" parent="InGame/Loadout/Slots/Slot2/Rows" unique_id=66374349]
+visible = false
 unique_name_in_owner = true
 texture_filter = 1
 custom_minimum_size = Vector2(32, 32)
@@ -518,7 +537,6 @@ stretch_mode = 5
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 13
-text = "— / —"
 horizontal_alignment = 1
 text_overrun_behavior = 3
 
@@ -543,7 +561,7 @@ text = "3"
 horizontal_alignment = 0
 
 [node name="Icon" type="Control" parent="InGame/Loadout/Slots/Slot3/Rows" unique_id=401013437]
-custom_minimum_size = Vector2(30, 25)
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("3_icon")
@@ -554,7 +572,6 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
 theme_override_font_sizes/font_size = 15
-text = "—"
 horizontal_alignment = 1
 text_overrun_behavior = 3
 
@@ -579,7 +596,7 @@ text = "4"
 horizontal_alignment = 0
 
 [node name="Icon" type="Control" parent="InGame/Loadout/Slots/Slot4/Rows" unique_id=930548157]
-custom_minimum_size = Vector2(30, 25)
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("3_icon")
@@ -590,7 +607,6 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
 theme_override_font_sizes/font_size = 15
-text = "—"
 horizontal_alignment = 1
 text_overrun_behavior = 3
 
@@ -615,7 +631,7 @@ text = "5"
 horizontal_alignment = 0
 
 [node name="Icon" type="Control" parent="InGame/Loadout/Slots/Slot5/Rows" unique_id=1538761309]
-custom_minimum_size = Vector2(30, 25)
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("3_icon")
@@ -626,7 +642,6 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
 theme_override_font_sizes/font_size = 15
-text = "—"
 horizontal_alignment = 1
 text_overrun_behavior = 3
 
@@ -640,9 +655,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = 0
-offset_top = -159
+offset_top = -185
 offset_right = 0
-offset_bottom = -131
+offset_bottom = -157
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
@@ -789,10 +804,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -367.0
-offset_top = -194.0
-offset_right = 367.0
-offset_bottom = 194.0
+offset_left = -456.0
+offset_top = -212.0
+offset_right = 456.0
+offset_bottom = 212.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -929,10 +944,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -295.0
-offset_top = -149.0
-offset_right = 295.0
-offset_bottom = 149.0
+offset_left = -458.0
+offset_top = -256.0
+offset_right = 458.0
+offset_bottom = 256.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -977,63 +992,11 @@ text = "Rời trận"
 
 [node name="SettingsPanel" type="PanelContainer" parent="Overlays/Pause" unique_id=1565604157]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(368, 300)
+custom_minimum_size = Vector2(680, 510)
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_type_variation = &"Modal"
-
-[node name="Rows" type="VBoxContainer" parent="Overlays/Pause/SettingsPanel" unique_id=319543517]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 11
-
-[node name="Title" type="Label" parent="Overlays/Pause/SettingsPanel/Rows" unique_id=1109507435]
-layout_mode = 2
-theme_override_font_sizes/font_size = 21
-text = "CÀI ĐẶT"
-
-[node name="VolumeRow" type="HBoxContainer" parent="Overlays/Pause/SettingsPanel/Rows" unique_id=370724954]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 9
-
-[node name="Audio" type="Label" parent="Overlays/Pause/SettingsPanel/Rows/VolumeRow" unique_id=1386640193]
-layout_mode = 2
-theme_override_font_sizes/font_size = 15
-text = "Âm lượng"
-
-[node name="Volume" type="HSlider" parent="Overlays/Pause/SettingsPanel/Rows/VolumeRow" unique_id=282904034]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(130, 24)
-layout_mode = 2
-size_flags_horizontal = 3
-value = 100.0
-
-[node name="VolumeText" type="Label" parent="Overlays/Pause/SettingsPanel/Rows/VolumeRow" unique_id=1435415820]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(42, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 13
-text = "100%"
-
-[node name="Divider" type="HSeparator" parent="Overlays/Pause/SettingsPanel/Rows" unique_id=70601454]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Controls" type="Label" parent="Overlays/Pause/SettingsPanel/Rows" unique_id=1699030936]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.65, 0.76, 0.81, 1)
-theme_override_constants/line_spacing = 7
-theme_override_font_sizes/font_size = 15
-text = "WASD di chuyển   ·   Chuột trái tấn công
-1–5 chọn đồ   ·   R nạp   ·   F tương tác"
-
-[node name="Fullscreen" type="CheckButton" parent="Overlays/Pause/SettingsPanel/Rows" unique_id=483643261]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 38)
-layout_mode = 2
-text = "Toàn màn hình"
 
 [node name="Connection" type="PanelContainer" parent="Overlays" unique_id=883827173]
 unique_name_in_owner = true
@@ -1068,10 +1031,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -169.0
-offset_top = -86.0
-offset_right = 169.0
-offset_bottom = 86.0
+offset_left = -257.0
+offset_top = -110.0
+offset_right = 257.0
+offset_bottom = 110.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
