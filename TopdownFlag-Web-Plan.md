@@ -1,5 +1,7 @@
 # Kế hoạch triển khai website TopdownFlag
 
+> Cập nhật sau khi tích hợp. Bản Web đã nhận điểm và thời lượng từ trận bot thật. Khách xem điểm tại chỗ. Người dùng đã đăng nhập có thể lưu và mở lại trận trong hồ sơ. Hướng dẫn chạy ở [README web](TopdownFlag-web/README.md). Các mốc bên dưới là kế hoạch ban đầu. Xem [kế hoạch máy chủ](docs/server-outpost.md) cho phần tiếp theo.
+
 ## 1. Phạm vi bàn giao
 
 Người chơi mở website, xem hướng dẫn, chơi một trận Cướp cờ với bot trên trình duyệt, rồi xem kết quả. Người đăng nhập trước khi bắt đầu có thể mở lại kết quả từ hồ sơ sau khi tải lại trang hoặc đăng nhập trên máy khác.

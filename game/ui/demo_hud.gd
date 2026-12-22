@@ -27,6 +27,7 @@ var allies: Dictionary[DemoPawn,Label] = {}
 var _show_radar := true
 var dev_menu: Control
 var _last_screen_state := -1
+var web_round := preload("res://game/playtest/web_round.gd").new()
 var _inventory_dirty := true
 var _scoreboard_tick := 0.0
 
@@ -110,6 +111,7 @@ func _bind_match() -> void:
 	wheel.dropped.connect(_queue_drop)
 	if OS.has_feature("web") and not get_tree().get_meta(&"rematch", false):
 		hud.show_screen(MatchHud.Screen.LOBBY)
+		web_round.listen(hud.show_screen.bind(MatchHud.Screen.GAME))
 	if get_tree().has_meta(&"rematch"):
 		get_tree().remove_meta(&"rematch")
 
@@ -148,6 +150,7 @@ func _process(delta: float) -> void:
 				names[unit.team_id].append(unit.callsign)
 			hud.set_results(title, match_state.scores[0], match_state.scores[1], names[0], names[1])
 			hud.show_screen(MatchHud.Screen.RESULTS)
+			web_round.finish(match_state)
 	if match_state.state == DemoMatch.State.PLAYING:
 		if not pawn.alive:
 			_close_wheel()
@@ -353,6 +356,8 @@ func _lost_focus() -> void:
 
 
 func _screen_changed(screen: int) -> void:
+	if screen == MatchHud.Screen.LOBBY:
+		web_round.leave()
 	if _last_overlay == MatchHud.Screen.PAUSE and screen!=MatchHud.Screen.PAUSE:
 		preferences.cancel()
 	if screen==MatchHud.Screen.PAUSE:

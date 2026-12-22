@@ -68,9 +68,13 @@ function issueSession(userId, request) {
   return token;
 }
 
-export function requireUser(request, response, next) {
+function currentUser(request) {
   const hash = sessionHash(request);
-  const user = hash && readSession.get(hash, new Date().toISOString());
+  return hash ? readSession.get(hash, new Date().toISOString()) ?? null : null;
+}
+
+export function requireUser(request, response, next) {
+  const user = currentUser(request);
   if (!user) return fail(response, 401, 'AUTH_REQUIRED', 'Vui lòng đăng nhập để tiếp tục.');
   request.user = user;
   next();
@@ -131,4 +135,5 @@ auth.post('/logout', (request, response) => {
   response.clearCookie(cookieName, sessionCookieOptions(request)).sendStatus(204);
 });
 
+auth.get('/session', (request, response) => response.json(currentUser(request)));
 auth.get('/me', requireUser, (request, response) => response.json(request.user));

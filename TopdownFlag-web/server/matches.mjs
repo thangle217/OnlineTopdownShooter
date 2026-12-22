@@ -22,7 +22,7 @@ const finishMatch = db.prepare(`
   RETURNING ${fields}
 `);
 const listMatches = db.prepare(`
-  SELECT ${fields} FROM matches WHERE user_id = ? AND status = 'finished'
+  SELECT ${fields} FROM matches WHERE user_id = ? AND status = 'finished' AND source = 'game'
   ORDER BY finished_at DESC, id DESC LIMIT ? OFFSET ?
 `);
 const summarize = db.prepare(`
@@ -30,7 +30,7 @@ const summarize = db.prepare(`
     COUNT(CASE WHEN blue_score > red_score THEN 1 END) AS wins,
     COUNT(CASE WHEN blue_score < red_score THEN 1 END) AS losses,
     COUNT(CASE WHEN blue_score = red_score THEN 1 END) AS draws
-  FROM matches WHERE user_id = ? AND status = 'finished'
+  FROM matches WHERE user_id = ? AND status = 'finished' AND source = 'game'
 `);
 
 function result(match) {
@@ -66,7 +66,8 @@ matchApi.post('/matches', requireUser, (request, response) => {
 matchApi.put('/matches/:id/result', requireUser, (request, response) => {
   const { blueScore, redScore, durationSeconds } = request.body ?? {};
   if (!uuid.test(request.params.id)) return matchMissing(response);
-  if (![blueScore, redScore, durationSeconds].every(value => Number.isSafeInteger(value) && value >= 0)) {
+  if (![blueScore, redScore, durationSeconds].every(value => Number.isSafeInteger(value) && value >= 0)
+      || blueScore > 5 || redScore > 5 || durationSeconds > 600) {
     return fail(response, 400, 'INVALID_RESULT', 'Tỉ số và thời lượng phải là số nguyên không âm.');
   }
   const id = request.params.id.toLowerCase();

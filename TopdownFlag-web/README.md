@@ -45,17 +45,16 @@ npm start
 
 Mở [website qua Express](http://localhost:3001).
 
-## Chạy thử tuần 2
+## Chơi và lưu kết quả
 
-1. Mở `/register`, tạo tài khoản với mật khẩu tối thiểu 12 ký tự. Sau khi đăng ký, website đưa bạn vào hồ sơ.
-2. Chọn **Chạy trận mẫu** rồi **Bắt đầu trận mẫu**. Website tạo lượt `started` và hiển thị tỉ số mẫu Xanh 2–1 Đỏ.
-3. Chọn **Lưu kết quả mẫu**. API chốt lượt thành `finished` và website mở trang chi tiết. Từ **Xem lịch sử**, bạn có thể mở lại trận sau khi tải lại trang hoặc đăng nhập lại.
+Xuất Godot theo mục Cập nhật game bên dưới trước khi mở /play. Bản chạy cục bộ cần cả Express và bộ tệp Godot. Thư mục dist chỉ chứa giao diện React.
 
-Express tự áp dụng migration khi khởi động. SQLite mặc định đặt tại `data/topdownflag.sqlite`. Có thể đặt `TOPDOWNFLAG_DB` thành đường dẫn riêng để thử nghiệm với cơ sở dữ liệu khác. Khi triển khai qua HTTPS sau reverse proxy, đặt `TOPDOWNFLAG_ORIGIN` thành origin công khai của website.
-
-Các endpoint tài khoản, trận và thống kê nằm dưới `/api`. API tạo trận nhận thêm trường tùy chọn `source` với giá trị `sample` hoặc `game`. Trận mẫu được gắn nhãn trong lịch sử và được tính trong thống kê tuần 2. [Kế hoạch triển khai](../TopdownFlag-Web-Plan.md)
-
-Phần lưu mật khẩu dùng scrypt, phiên đăng nhập dùng cookie HttpOnly và SQLite lưu mã băm của token phiên. [OWASP Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#scrypt) · [OWASP Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
+- Khách chọn Chơi thử để vào Outpost và xem kết quả ngay tại trang.
+- Khi đăng nhập, mỗi lần vào trận sẽ được cấp mã lượt riêng. Hoàn thành trận sẽ lưu tỉ số và thời lượng vào SQLite rồi chuyển sang trang chi tiết. Hồ sơ chỉ tính những trận game đã hoàn thành.
+- Nếu mất kết nối lúc lưu, giữ nguyên trang và bấm Thử lưu lại. Nếu phiên đã hết hạn, đăng nhập lại bằng đúng tài khoản ban đầu. Thoát trận giữa chừng sẽ không tính vào thống kê.
+- Đường dẫn /play?mode=sample dùng riêng cho kiểm thử. Kết quả mẫu không tính trong hồ sơ.
+- Express tự áp dụng migration khi khởi động. SQLite mặc định nằm trong data/topdownflag.sqlite. Dùng TOPDOWNFLAG_DB để chọn vị trí khác. Sau reverse proxy HTTPS, đặt TOPDOWNFLAG_ORIGIN bằng origin công khai của website.
+- Bản hiện tại chạy trận đấu bot trên trình duyệt. Kết quả do máy người chơi báo chỉ dùng cho lịch sử cá nhân. Xem [lộ trình server](../docs/server-outpost.md) về trận nhiều người.
 
 ## Kiểm tra và phát hành
 
@@ -63,14 +62,12 @@ Chạy `npm ci` và `npm run check` trong thư mục web. Lệnh check chạy ES
 
 GitHub Actions chạy các bước này khi push hoặc mở pull request. Workflow xuất Web Demo từ Godot 4.7.2, build image chứa cả Express và game, rồi kiểm tra API, trang đăng ký và tệp WASM trong container. Khi push vào `main`, GitHub Actions phát hành image đã kiểm tra lên GHCR theo tag commit và `latest`. [Workflow GitHub Actions](../.github/workflows/topdownflag-web.yml)
 
-Image `ghcr.io/thientran06/onlinetopdownshooter-web` dùng cổng `3001`. Khi chạy trên máy chủ, gắn volume bền vững vào `/app/data` để giữ SQLite. Đặt `TOPDOWNFLAG_ORIGIN` theo tên miền HTTPS và chuyển tiếp yêu cầu qua reverse proxy tới cổng `3001`. [Tài liệu phát hành Docker image](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images)
+Image `ghcr.io/thangle217/onlinetopdownshooter-web` dùng cổng `3001`. Khi chạy trên máy chủ, gắn volume bền vững vào `/app/data` để giữ SQLite. Đặt `TOPDOWNFLAG_ORIGIN` theo tên miền HTTPS và chuyển tiếp yêu cầu qua reverse proxy tới cổng `3001`. [Tài liệu phát hành Docker image](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images)
 
 ## Cập nhật game
 
-Bản tích hợp ban đầu được xuất từ commit [4e4ab49](https://github.com/thangle217/OnlineTopdownShooter/commit/4e4ab49).
+1. Dùng Godot 4.7.2 Standard và Web export template tương ứng. Từ thư mục gốc của repo, xuất preset **Web Demo** dạng release vào `TopdownFlag-web/public/game/index.html`. Giữ toàn bộ HTML, JS, WASM và PCK cùng thư mục.
+2. Trong TopdownFlag-web chạy `npm run prepare:game` sau mỗi lần xuất để cài script giao tiếp. Git bỏ qua toàn bộ public/game/. Quy trình GitHub Actions tự thực hiện hai bước này.
+3. Vào /play để thử tích hợp. Đường dẫn /game/index.html vẫn có nút Play riêng.
 
-1. Mở [OnlineTopdownShooter](https://github.com/thangle217/OnlineTopdownShooter) bằng Godot 4.7.2 Standard có Web export templates tương ứng.
-2. Xuất preset **Web Demo** dạng release vào `public/game/index.html`. Giữ toàn bộ tệp JS, WASM và PCK cùng thư mục với HTML.
-3. Chạy `npm run prepare:game`. Lệnh nối trạng thái tải xong và lỗi tải của Godot với trang chơi. Bản game xuất có thể tạo lại và được bỏ qua trong Git.
-
-Nút **Chơi thử** tải iframe theo yêu cầu và dùng vòng đời trận sẵn có của Web Demo. Tuần 2 dùng dữ liệu mẫu để chạy luồng lưu kết quả. Tuần 3 nối sự kiện kết thúc trận từ Godot.
+[Play.jsx](src/Play.jsx) tạo lượt, nạp iframe và chờ Godot sẵn sàng. [Script nhúng](src/outpost-bridge.js) và [WebRound](../game/playtest/web_round.gd) trao đổi sự kiện phiên bản 1 gồm ready, start, started, finished, left và error. Mỗi iframe dùng một runId. Khi chơi lại, website tạo lượt mới.

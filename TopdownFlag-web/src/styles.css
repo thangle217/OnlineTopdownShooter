@@ -106,6 +106,18 @@ nav { min-height: 4.3rem; justify-content: space-between; gap: 1rem; }
   text-align: center;
 }
 .cover p { background: var(--ink); padding: .5rem .8rem; }
+.match-end {
+  background: linear-gradient(#110f0af2, #251c13f5), var(--outpost) center / cover;
+  overflow-y: auto;
+  align-content: safe center;
+}
+.match-end strong { font: 800 clamp(1.5rem, 4vw, 3rem)/1 var(--display); text-transform: uppercase; }
+.match-end a { font-size: .84rem; color: var(--accent-bright); }
+.round-score { font: 800 clamp(2.4rem, 6vw, 5rem)/1 var(--display); }
+.round-score b:first-child { color: #72dcff; }
+.round-score b:last-child { color: #ff836e; }
+.rejoin { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; }
+.rejoin input { padding: .55rem; width: 12rem; }
 .screen iframe { width: 100%; height: 100%; border: 0; display: block; }
 .player-bar { justify-content: space-between; gap: .6rem; padding: .5rem .7rem; color: var(--muted); font-size: .76rem; }
 .player-actions { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: flex-end; }

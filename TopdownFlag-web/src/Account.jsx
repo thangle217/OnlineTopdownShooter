@@ -23,7 +23,7 @@ function afterAuthentication() {
 export function PrivatePage({ session, children }) {
   if (session.data) return children;
   return <main className="wrap account-page" id="noi-dung">
-    {session.loading ? <p role="status">Đang kiểm tra đăng nhập…</p> : session.error?.status === 401 ? <>
+    {session.loading ? <p role="status">Đang kiểm tra đăng nhập…</p> : (!session.error || session.error.status === 401) ? <>
       <h1>Đăng nhập</h1>
       <p className="page-note">Đăng nhập để xem và lưu lịch sử trận của bạn.</p>
       <a className="button" href={loginLink()}>Đăng nhập</a>

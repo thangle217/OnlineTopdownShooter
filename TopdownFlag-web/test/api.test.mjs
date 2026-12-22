@@ -77,9 +77,13 @@ test('accounts can save and reopen their own match history', { timeout: 30000 },
   const other = client(server);
   const password = 'test-password-for-ci';
   const registration = { email: 'owner@example.test', displayName: 'Người chơi', password };
-  const attempt = { attemptId: randomUUID(), mapId: 'outpost', source: 'sample' };
+  const attempt = { attemptId: randomUUID(), mapId: 'outpost', source: 'game' };
   const score = { blueScore: 2, redScore: 1, durationSeconds: 184 };
 
+  assert.equal((await owner('/auth/session')).data, null);
+  const first = (await owner('/game')).data;
+  assert.ok(first.runId);
+  assert.notEqual((await owner('/game')).data.runId, first.runId);
   assert.equal((await owner('/matches')).status, 401);
   assert.equal((await owner('/auth/register', { method: 'POST', body: registration, origin: 'https://example.test' })).status, 403);
   const created = await owner('/auth/register', { method: 'POST', body: registration, origin: server.url });
@@ -105,6 +109,13 @@ test('accounts can save and reopen their own match history', { timeout: 30000 },
   assert.equal((await other(`/matches/${id}/result`, { method: 'PUT', body: score })).status, 404);
   assert.equal((await owner(`/matches/${id}/result`, { method: 'PUT', body: { ...score, blueScore: -1 } })).status, 400);
 
+  const demo = await owner('/matches', { method: 'POST', body: { ...attempt, attemptId: randomUUID(), source: 'sample' } });
+  await owner('/matches/' + demo.data.id + '/result', { method: 'PUT', body: score });
+  assert.equal((await owner('/profile/summary')).data.totalMatches, 0);
+  assert.equal((await owner('/matches')).data.total, 0);
+  for (const invalid of [{ blueScore: 6 }, { redScore: 6 }, { durationSeconds: 601 }]) {
+    assert.equal((await owner('/matches/' + id + '/result', { method: 'PUT', body: { ...score, ...invalid } })).status, 400);
+  }
   const saved = await owner(`/matches/${id}/result`, { method: 'PUT', body: score });
   const repeated = await owner(`/matches/${id}/result`, { method: 'PUT', body: score });
   assert.equal(saved.status, 200);

@@ -54,7 +54,7 @@ export function Profile({ user }) {
     <div className="page-heading">
       <div><h1>Hồ sơ</h1><p className="page-note">{user.displayName}</p></div>
       <div className="page-actions">
-        <a className="button" href="/play?mode=sample">Chạy trận mẫu</a>
+        <a className="button" href="/play">Chơi ngay</a>
         <button className="outline" disabled={loggingOut} onClick={logout}>{loggingOut ? 'Đang đăng xuất…' : 'Đăng xuất'}</button>
       </div>
     </div>
@@ -69,7 +69,7 @@ export function Profile({ user }) {
       <h2 id="history-heading">Lịch sử trận</h2>
       {history.loading && <p role="status">Đang tải lịch sử…</p>}
       {history.error && <RequestError request={history} />}
-      {historyData?.total === 0 && <p className="page-note">Bạn chưa có trận nào đã lưu. Chọn <strong>Chạy trận mẫu</strong> để thử luồng lưu kết quả.</p>}
+      {historyData?.total === 0 && <p className="page-note">Bạn chưa có trận nào đã lưu. Hoàn thành một trận Outpost để xem kết quả tại đây.</p>}
       {historyData?.items.length > 0 && <ul className="history-list">
         {historyData.items.map(match => <li key={match.id}>
           <a href={`/matches/${match.id}`}>
