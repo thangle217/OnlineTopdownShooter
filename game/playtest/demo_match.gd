@@ -82,6 +82,7 @@ var blood_limits := Vector2(0, 1)
 
 var scroll_queue: Array[int] = []
 var human_slots := {0:true}
+var local_callsign := ""
 var _tags := {}
 var _names := RandomNumberGenerator.new()
 
@@ -439,7 +440,7 @@ func _report(kind: StringName, actor: DemoPawn = null, extra := {}) -> void:
 	_event_number += 1
 	var event := {
 		"id": _event_number, "kind": kind, "tick": Engine.get_physics_frames(),
-		"is_solo_self": not remote_driver.is_valid() and actor == player,
+		"is_solo_self": local_callsign.is_empty() and not remote_driver.is_valid() and actor == player,
 		"actor_slot": combat.pawns.find(actor), "actor": actor.callsign if actor != null else "",
 		"team": actor.team_id if actor != null else -1, "local": actor != null and actor == player,
 	}
@@ -548,7 +549,7 @@ func on_pawn_killed(pawn: DemoPawn, source: int, attack := {}) -> void:
 			killer.reward_charge = mini(5, killer.reward_charge + 1)
 			streak = killer.kill_streak
 	_report(&"kill", killer, {
-		"solo_victim": not remote_driver.is_valid() and pawn == player,
+		"solo_victim": local_callsign.is_empty() and not remote_driver.is_valid() and pawn == player,
 		"victim_slot": combat.pawns.find(pawn), "local_victim": pawn == player, "stopped_carrier": stopped_carrier, "victim": pawn.callsign, "target_team": pawn.team_id, "self": killer == pawn,
 		"source_boss": attack.get("kind") == &"minigun",
 		"total": killer.kills if valid else 0,

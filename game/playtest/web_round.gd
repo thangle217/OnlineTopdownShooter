@@ -33,6 +33,11 @@ func leave() -> void:
 func is_online() -> bool:
 	return _page != null and str(_page.ticket).length() == 36
 
+func local_name() -> String:
+	if _page == null or is_online() or _page.playerName == null:
+		return ""
+	return str(_page.playerName).strip_edges().left(16)
+
 func attach_room() -> void:
 	_page = JavaScriptBridge.get_interface("window").OutpostPage
 	_active = is_online()

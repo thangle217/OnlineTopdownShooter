@@ -535,7 +535,7 @@ func language_changed() -> void:
 	preferences.refresh_match_info()
 	_inventory_dirty = true
 	_scoreboard_tick = 0.0
-	if not match_state.replica:
+	if not match_state.replica and match_state.local_callsign.is_empty():
 		match_state.player.callsign = ArenaText.t("Bạn")
 	hud.reports.retranslate()
 	for view in find_children("*","Control",true,false):
@@ -558,6 +558,9 @@ func _enter_web() -> void:
 		get_tree().paused = false
 		get_tree().change_scene_to_file("res://game/network/local_session.tscn")
 	else:
+		match_state.local_callsign = web_round.local_name()
+		if not match_state.local_callsign.is_empty():
+			match_state.player.callsign = match_state.local_callsign
 		hud.show_screen(MatchHud.Screen.GAME)
 
 

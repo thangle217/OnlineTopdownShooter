@@ -662,6 +662,9 @@ func _publish_roster() -> void:
 
 @rpc("authority","call_remote","reliable")
 func names_changed(names: PackedStringArray) -> void:
+	if _probe:
+		print("ROSTER ", JSON.stringify(names))
+		return
 	if game == null: return
 	var layer = game.get_node("HUD")
 	for i in names.size():

@@ -1,4 +1,4 @@
-import { version } from '../protocol.mjs';
+import { accountName, matchName, version } from '../protocol.mjs';
 import { tr } from './locale.js';
 import { useEffect, useRef, useState } from 'react';
 import { api, errorMessage } from './api.js';
@@ -7,8 +7,26 @@ import outpost from './art/outpost-aerial.webp';
 import { Roster } from './MatchHistory.jsx';
 import { language, changeLanguage } from './locale.js';
 
-function queue(op,token) {
-  return api('/queue',{method:'POST',body:{op,token,build:version},signal:AbortSignal.timeout(8000)});
+function queue(op,token,name) {
+  return api('/queue',{method:'POST',body:{op,token,build:version,name},signal:AbortSignal.timeout(8000)});
+}
+
+function NameEditor({ name, save, cancel }) {
+  const [draft, setDraft] = useState(name);
+  const valid = matchName(draft);
+  const invalid = Boolean(draft.trim() && !valid);
+  return <form className="name-editor" onSubmit={event=>{
+    event.preventDefault();
+    if (!invalid) save(valid);
+  }} onKeyDown={event=>{ if (event.key==='Escape') cancel(); }}>
+    <label htmlFor="match-name">{tr("Tên trong trận")}</label>
+    <input id="match-name" autoFocus autoComplete="off" spellCheck={false}
+      placeholder={tr("Nhập tên của bạn")} value={draft} aria-invalid={invalid}
+      aria-describedby="name-help" onChange={event=>setDraft(event.target.value)} />
+    <small id="name-help">{tr("2–16 ký tự gồm chữ, số, khoảng trắng hoặc . _ -")}</small>
+    <div><button type="button" className="outline" onClick={cancel}>{tr("Hủy")}</button>
+      <button className="button" disabled={invalid}>{valid ? tr("Lưu tên") : tr("Dùng tên mặc định")}</button></div>
+  </form>;
 }
 
 const keys = () => [
@@ -115,6 +133,16 @@ function focusCanvas(frame) {
 }
 
 export default function Play({ user, checking }) {
+  const nameKey = 'outpost-name:' + (user?.id ?? 'guest');
+  const [alias, setAlias] = useState(() => matchName(localStorage.getItem(nameKey)));
+  const playerName = alias || accountName(user?.displayName);
+  const [editing, setEditing] = useState(false);
+  function saveName(name) {
+    if (name) localStorage.setItem(nameKey,name);
+    else localStorage.removeItem(nameKey);
+    setAlias(name);
+    setEditing(false);
+  }
   const [state, setState] = useState('idle');
   const [failure, setFailure] = useState('');
   const [expanded, setExpanded] = useState(false);
@@ -169,13 +197,14 @@ export default function Play({ user, checking }) {
   async function quick(token) {
     const id = ++job.current;
     setFailure('');
+    setPending(null);
     setState('finding');
     setRound(null);
     try {
       const game = await api('/game');
       if (!game.available) throw Object.assign(new Error(tr("Bản Web của Outpost chưa sẵn sàng.")),{status:503});
       if (id !== job.current) return;
-      let result = await queue(token ? 'poll' : 'join',token);
+      let result = token ? await queue('poll',token) : await queue('join',undefined,playerName || undefined);
       while (id === job.current) {
         sessionStorage.setItem('outpost-seat',result.token);
         setResume(result.token);
@@ -232,6 +261,7 @@ export default function Play({ user, checking }) {
         current.phase = 'starting';
         event.source.postMessage({
           type: 'topdownflag:start', version: 1, runId: current.runId, mapId: 'outpost', ticket:current.online?.ticket,
+          playerName: current.playerName,
         }, event.origin);
         return;
       }
@@ -297,7 +327,7 @@ export default function Play({ user, checking }) {
         signal: AbortSignal.timeout(15000),
       });
       if (active.current !== attempt) return;
-      Object.assign(attempt, { prefix: game.prefix || "/game", online, lang:language(),runId, account, matchId: match?.id, phase: 'loading' });
+      Object.assign(attempt, { prefix: game.prefix || "/game", online, playerName, lang:language(),runId, account, matchId: match?.id, phase: 'loading' });
       attempt.timer = setTimeout(() => attempt.fail(tr("Game tải quá lâu. Hãy thử lại.")), 100000);
       setState('loading');
     } catch (error) {
@@ -322,8 +352,19 @@ export default function Play({ user, checking }) {
             {state === 'error' && <p role="alert">{tr(failure)}</p>}
             {state === 'checking' || state === 'loading'
               ? <p role="status">{tr("Đang tải Outpost…")}</p>
+              : editing ? <NameEditor name={playerName} save={saveName} cancel={()=>setEditing(false)} />
               : <div className="choices">
-                {state==='finding' && <p role="status">{tr("Đang tìm trận…")} {pending?.left ?? 25}s</p>}
+                {!checking && !resume && state!=='finding' && <div className="identity">
+                  <button type="button" className="name-button" onClick={()=>setEditing(true)}>
+                    <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                      <path d="M3 17l1-4L14.5 2.5l3 3L7 16zM12 5l3 3" />
+                    </svg>
+                    {playerName && <b>{playerName}</b>}
+                    <span>{playerName ? tr("Đổi tên") : tr("Đặt tên")}</span>
+                  </button>
+                </div>}
+                {state==='finding' && <p role="status">{pending?.state==='starting' ? tr("Đang mở phòng…") :
+                  <>{tr("Đang tìm trận…")} {pending?.left ?? 25}s</>}</p>}
                 {state==='busy' && <p>{tr("Phiên chơi vẫn đang kết nối.")}</p>}
                 {state==='alone' && <p>{tr("Chưa tìm thấy đối thủ.")}</p>}
                 {state==='alone' && <button className="button" onClick={async()=>{await cancel();quick();}}>{tr("Tìm tiếp")}</button>}

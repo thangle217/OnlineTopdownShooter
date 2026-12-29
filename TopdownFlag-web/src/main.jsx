@@ -41,7 +41,7 @@ if (title) document.title = `${title} — TopdownFlag`;
   const user = session.data;
   let content;
   if (sampleMode) content = <PrivatePage session={session}><SampleMatch /></PrivatePage>;
-  else if (path === '/play') content = <Play user={user} checking={session.loading} />;
+  else if (path === '/play') content = <Play key={user?.id ?? 'guest'} user={user} checking={session.loading} />;
   else if (path === '/profile') content = <PrivatePage session={session}><Profile user={user} /></PrivatePage>;
   else if (matchId) content = <PrivatePage session={session}><MatchDetail id={matchId} /></PrivatePage>;
   else if (path === '/login' || path === '/register') {

@@ -54,6 +54,14 @@ const dictionary = {
   "Tìm tiếp": "Keep searching",
   "Kết nối lại": "Reconnect",
   "Chơi nhanh": "Quick Play",
+  "Đặt tên": "Set name",
+  "Đổi tên": "Change name",
+  "Tên trong trận": "In-game name",
+  "Nhập tên của bạn": "Enter your name",
+  "Lưu tên": "Save name",
+  "Dùng tên mặc định": "Use default",
+  "2–16 ký tự gồm chữ, số, khoảng trắng hoặc . _ -": "2–16 characters including letters, numbers, spaces or . _ -",
+  "Đang mở phòng…": "Starting match…",
   "Chơi với máy": "Play with Bots",
   "Hủy": "Cancel",
   "Esc mở menu · F11 bật/tắt toàn màn hình": "Esc for menu · F11 to toggle fullscreen",
@@ -160,6 +168,7 @@ const dictionary = {
   "Thua": "Loss"
 };
 const errors = {
+  'Invalid player name.':'Tên trong trận không hợp lệ.',
   'Server full.':'Máy chủ đã đầy.',
   'Session expired.':'Phiên chơi đã hết hạn.',
   'Already playing in another tab.':'Bạn đang chơi ở thẻ khác.',

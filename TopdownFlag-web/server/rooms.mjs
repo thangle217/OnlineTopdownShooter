@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { currentUser } from './auth.mjs';
 import { resultInbox } from './results.mjs';
-import { version } from '../protocol.mjs';
+import { accountName, matchName, version } from '../protocol.mjs';
 import { fail } from './http.mjs';
 
 const inbox = resultInbox();
@@ -37,12 +37,11 @@ const wait = 25000;
 const hold = 60000;
 const team = i => Number(i >= 1 && i <= 5);
 const occupied = room => room.seats.filter(Boolean);
-const minimum = room => room.oldest + wait <= now() ? 1 : 2;
+const minimumPerTeam = 1;
 
 function manifest(room) {
   if (room.closed) return;
-  room.minimum = minimum(room);
-  const data = {minimum:room.minimum, seats:room.seats.map(p =>
+  const data = {minimum:minimumPerTeam, seats:room.seats.map(p =>
     p ? {id:p.id, name:p.name, ticket:p.ticket} : {})};
   // Never expose a half-written roster. A transient Windows sharing violation can
   // be retried next tick. Rebuild from current seats, never from a stale JSON blob.
@@ -128,8 +127,12 @@ function assign(room,p) {
   p.team = Number(count[0]>count[1]);
   // Slot 0 and 1 are the first Hard bots. Replace Medium bots first.
   p.seat = [6,2,7,3,8,4,9,5,0,1].find(i=>!room.seats[i] && team(i)===p.team);
-  const names = new Set(occupied(room).map(player=>player.name));
-  while(names.has(p.name)) p.name = p.name.slice(0,13)+randomUUID().slice(0,3);
+  const names = new Set(occupied(room).map(player=>player.name.toLowerCase()));
+  const original = Array.from(p.name);
+  for (let n=2; names.has(p.name.toLowerCase()); n++) {
+    const suffix = '-' + n;
+    p.name = original.slice(0,16-suffix.length).join('').trimEnd() + suffix;
+  }
   room.seats[p.seat] = p;
   room.members.set(p.id,p);
   p.room = room;
@@ -172,7 +175,6 @@ function match() {
       }
       cleanup(room);
     }
-    else if(!room.playing && room.minimum!==minimum(room)) manifest(room);
   }
   if(draining) {
     for(const p of queue.splice(0)) { p.expired = true; p.reason = 'OFFLINE'; p.expires=now()+30000; }
@@ -182,7 +184,7 @@ function match() {
     const room = [...rooms].find(r=>publicRoom(r) && occupied(r).length < capacity);
     if(room) { assign(room,queue.shift()); continue; }
     const oldest = queue[0].since;
-    if(queue.length<4 && now()-oldest<wait) break;
+    if(queue.length<2*minimumPerTeam && now()-oldest<wait) break;
     if(queue.length===1) {
       const p = queue.shift();
       if([...rooms].filter(r=>!r.finished).length>=maxRooms) p.reason='FULL';
@@ -246,8 +248,10 @@ export function registerQueue(app) {
     if(isOffline()) return fail(res,503,'OFFLINE','Quick Play is offline.');
     if(user && [...sessions.values()].some(p=>live(p)&&p.user===user.id)) return fail(res,409,'DUPLICATE','Already playing in another tab.');
     if([...sessions.values()].filter(live).length>=20) return fail(res,503,'FULL','Server full.');
+    const chosen = matchName(req.body.name);
+    if(req.body.name !== undefined && !chosen) return fail(res,400,'INVALID_NAME','Invalid player name.');
     const p = {token:randomUUID(),id:randomUUID(),since:now(),expires:now()+8000,
-      user:user?.id,name:user?.displayName.slice(0,16) || 'Ranger'+Math.floor(1000+Math.random()*9000)};
+      user:user?.id,name:chosen || accountName(user?.displayName) || 'Ranger'+Math.floor(1000+Math.random()*9000)};
     sessions.set(p.token,p);
     queue.push(p);
     match();

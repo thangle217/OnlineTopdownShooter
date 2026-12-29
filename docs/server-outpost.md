@@ -45,7 +45,7 @@ play.example.com {
 [Workflow hiện tại](../.github/workflows/topdownflag-web.yml) chạy kiểm thử Web, xuất Godot, build container và thử các tệp game. Khi push vào main và kiểm tra thành công, bước publish gửi image có tag theo SHA và latest lên GitHub Container Registry. Bước này chưa thay container trên VPS.
 
 - Lần đầu, dùng IMAGE_TAG trỏ tới SHA đã xuất bản rồi chạy `docker compose pull web` và `docker compose up -d --no-deps web` ở thư mục Compose. Kiểm tra /api/health, /api/game và chơi thử từ trang /play. Kiểm tra HTTPS, phiên, MIME của WASM và kết quả đã lưu.
-- Sau khi chạy tay thành công, thêm job deploy phụ thuộc publish, chỉ với push main trong môi trường production. Giới hạn một lần triển khai tại một thời điểm. Dùng kết nối tới VPS có quyền đủ để cập nhật riêng ứng dụng. Gắn SHA của chính lần build đó, theo dõi sức khỏe sau khi thay container. Lưu SHA trước đó để quay lại nếu kiểm tra lỗi. Không xóa volume khi nâng cấp. Mọi thay đổi cấu trúc dữ liệu phải có đường lui.
+- VPS hiện dùng [Compose trong deploy](../deploy/compose.yaml) với hai dịch vụ `app`, `proxy` và [lịch kiểm tra mỗi 5 phút](van-hanh-outpost.md#quản-lý-cập-nhật-qua-ssh). VPS tự tải image đã kiểm thử từ GHCR. Không cấp quyền SSH cho GitHub Actions. Mẫu `web` ở trên dành cho cấu hình Caddy cài trực tiếp trên máy.
 - Trình duyệt đã mở giữ code đang chạy. Mời tải lại sau khi kết thúc trận. Kiểm tra phiên bản trước khi mở trận mới, cho phép tải lại khi client cũ. Nếu phục vụ nhiều phiên bản song song, dùng đường dẫn game theo mã bản phát hành để tránh tải lẫn JS, WASM và PCK.
 
 ## Mốc 3. Hai trình duyệt chơi cùng một trận

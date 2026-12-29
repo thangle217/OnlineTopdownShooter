@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
+import {accountName,matchName} from '../protocol.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -24,6 +25,23 @@ function setup(embedded = true) {
 
 test('direct play keeps the original Godot menu', () => {
   assert.equal(setup(false).page, undefined);
+});
+
+test('names support Vietnamese, reject markup and keep the HUD limit', () => {
+  assert.equal(matchName(' Thắng   UIT '.normalize('NFD')), 'Thắng UIT');
+  assert.equal(accountName('0123456789ABCDEFG'), '0123456789ABCDEF');
+  for(const value of ['x','<b>X</b>','___','abc\nabc','0123456789ABCDEFG',null,{}])
+    assert.equal(matchName(value),'');
+});
+
+test('the local player name reaches Godot before startup, PvP uses the server roster', () => {
+  for(const ticket of [undefined,'online']) {
+    const {page,start}=setup();
+    let received;
+    page.ready(()=>{received=page.playerName;});
+    start({data:{type:'topdownflag:start',version:1,runId:'trial',mapId:'outpost',playerName:'Đội Xanh',ticket}});
+    assert.equal(received,ticket?'':'Đội Xanh');
+  }
 });
 
 test('a round starts once and publishes one final score to its own page', () => {

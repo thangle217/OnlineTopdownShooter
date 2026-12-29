@@ -1,4 +1,5 @@
 import { version } from '../protocol.mjs';
+import assert from 'node:assert/strict';
 import {createInterface} from 'node:readline';
 import {spawn} from 'node:child_process';
 import {setTimeout as delay} from 'node:timers/promises';
@@ -21,8 +22,10 @@ let scriptError=false;
 const pooled=count>4 && !process.env.FULL_CLIENTS;
 const seats=[],ended=new Set();
 const users=[],clients=[],probes=new Set(),playing=new Set();
-const post=async(op,token)=>{
- const res=await fetch('http://'+base+'/api/queue',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op,token,build:version})});
+const pair = count===2 && !process.env.FULL_CLIENTS;
+const rosters = new Map();
+const post=async(op,token,name)=>{
+ const res=await fetch('http://'+base+'/api/queue',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op,token,name,build:version})});
  if(!res.ok)throw Error(await res.text());
  return res.status===204?null:res.json();
 };
@@ -36,7 +39,9 @@ try{
      await delay(1000);
      if(freemem()<1200e6)throw Error('Low memory before room '+(i/2));
    }
-   users.push((await post('join')).token);
+   const entry = await post('join',undefined,pair?'Thắng UIT':undefined);
+   users.push(entry.token);
+   if(pair) assert.equal(entry.state,i===0?'waiting':'starting');
  }
  for(const [i,token] of users.entries()){
    let data;
@@ -46,6 +51,7 @@ try{
      await delay(250);
    }
    if(!data.ticket)throw Error(data.state);
+   if(pair) assert.equal(data.team,i);
    if(freemem()<1000e6)throw Error('Low memory');
    console.log('Seat',i,data.seat,data.room.slice(0,6));
    if(pooled){seats.push(data.ticket);continue;}
@@ -54,6 +60,9 @@ try{
      if(/PROBE|WELCOME/.test(data))probes.add(i);
      if(/SAMPLE \d+ \d+ 1 /.test(data))playing.add(i);
      if(i===0)process.stdout.write(data);
+   });
+   if(pair) createInterface({input:client.stdout}).on('line',line=>{
+     if(line.startsWith('ROSTER '))rosters.set(i,JSON.parse(line.slice(7)));
    });
    client.stderr.on('data',data=>{ if(/ERROR:/.test(data)) scriptError=true; process.stderr.write(data); });
    clients.push(client);
@@ -77,6 +86,15 @@ try{
    if(sec>30 && clients.every(c=>c.exitCode!==null)) break;
  }
  console.log('Connected',probes.size,'Playing',playing.size,'Free MB',Math.round(freemem()/1e6));
+ if(pair){
+   assert.equal(rosters.size,2);
+   assert.deepEqual(rosters.get(0),rosters.get(1));
+   const names=rosters.get(0);
+   assert.equal(names.length,10);
+   assert.equal(new Set(names).size,10);
+   assert.ok(names.includes('Thắng UIT') && names.includes('Thắng UIT-2'));
+   console.log('PASS both clients see two named players and eight bots');
+ }
  if(pooled) console.log('Completed',ended.size,'missing',seats.map((_,i)=>i).filter(i=>!playing.has(String(i))));
  if(scriptError || (pooled && process.env.REQUIRE_END && ended.size!==count) || probes.size!==count || (!process.env.FULL_CLIENTS&&playing.size!==count))process.exitCode=1;
 }finally{

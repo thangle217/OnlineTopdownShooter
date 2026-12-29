@@ -22,6 +22,7 @@ if (window.parent !== window && new URLSearchParams(location.search).get('embed'
     if (data?.version !== 1 || data.type !== 'topdownflag:start' || data.mapId !== 'outpost'
         || typeof data.runId !== 'string' || !data.runId) return;
     runId = data.runId;
+    if (!data.ticket && typeof data.playerName === 'string') window.OutpostPage.playerName = data.playerName;
     if (data.ticket) {
       window.OutpostPage.ticket=data.ticket;
       window.OutpostPage.endpoint=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/arena/'+data.ticket;
@@ -31,6 +32,7 @@ if (window.parent !== window && new URLSearchParams(location.search).get('embed'
   });
 
   window.OutpostPage = {
+    playerName:'',
     ticket:'',
     language:new URLSearchParams(location.search).get('lang')==='vi'?'vi':'en',
     setLanguage(language){ this.language=language; send('language',{language,runId}); },

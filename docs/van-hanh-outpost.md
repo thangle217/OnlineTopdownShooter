@@ -65,10 +65,26 @@ Chỉ kiểm tra /api/health là chưa đủ. Kiểm tra /api/ready cũng chưa 
 
 ### Cập nhật và phục hồi
 
-- Push lên main chỉ cập nhật GHCR khi CI thành công. [update.sh](../deploy/update.sh) phải được chạy trên máy chủ. Có thể hẹn giờ chạy sau đợt thử kín. Script so sánh digest, bỏ qua nếu không đổi, dừng nhận người mới, đợi tối đa 13 phút cho phòng cũ kết thúc, sao lưu, khởi động bản mới rồi kiểm tra readiness. Có một khoảng gián đoạn vì chỉ có một instance ứng dụng.
+- Sau khi push lên `main`, mở [GitHub Actions](https://github.com/thangle217/OnlineTopdownShooter/actions/workflows/topdownflag-web.yml) để xem kết quả. Trên VPS, [trình cập nhật](../deploy/auto_update.py) kiểm tra lần push mới nhất khoảng 5 phút một lần. Nếu CI thành công và SHA khác bản đang chạy, VPS tải image theo SHA, kiểm tra nhãn phiên bản rồi gọi [update.sh](../deploy/update.sh) bằng digest. Chỉ image ứng dụng được cập nhật. Nếu sửa cấu hình VPS, Caddy, Compose hoặc chính trình cập nhật, hãy kiểm tra và cài riêng các thay đổi đó.
+- Khi đổi phiên bản, server ngừng nhận trận mới, chờ tối đa 13 phút cho phòng cũ kết thúc, sao lưu SQLite rồi khởi động bản mới. Có thể có gián đoạn ngắn. Nếu thành công, `.env` lưu digest mới, giữ nguyên tên miền và cấu hình một phòng trong `compose.override.yaml`. Tải lại tab game để nhận phiên bản mới.
+- Nếu `update.sh` trả lỗi, trình cập nhật ghi SHA vào `.failed-release` để tránh lặp lại cùng bản lỗi. Kiểm tra log và xử lý nguyên nhân trước khi thử lại. Push bản sửa với SHA mới để tiếp tục tự động. Nếu ổ Docker còn dưới 2 GiB, trình cập nhật ngừng tải thêm. Kiểm tra dung lượng bằng `docker system df` và `df -h /`. Giữ bản đang chạy, bản dự phòng và volume dữ liệu.
 - Khi kiểm tra bản mới thất bại, script thử khởi động lại image trước. Để quay lại thủ công, kiểm tra digest rồi dùng `sh update.sh "$(cat .previous-image)"`. Dừng hẹn giờ cập nhật trước nếu đã bật. Nếu schema DB mới không tương thích, cần đối chiếu bản sao trước khi quay lại.
 - Chạy `sh backup.sh /duong-dan-da-gan-o-sao-luu` với đường dẫn tuyệt đối tới volume được bảo vệ ngoài máy. Script tạo snapshot SQLite kể cả WAL, kiểm tra tính toàn vẹn và khóa ngoại, so SHA-256 sau khi chép. Không tự gửi DB ra ngoài. Nên chạy hằng ngày qua timer của máy chủ, giới hạn truy cập, theo dõi dung lượng và áp dụng lịch lưu riêng. Bản backup tự tạo trước update nằm cùng volume DB, chỉ hỗ trợ quay lại nhanh.
 - Thử phục hồi trong DB mới bằng `docker compose exec -T -e TOPDOWNFLAG_DB=/app/data/restore-test.sqlite app node scripts/backup.mjs restore /app/data/snapshots/TEN_BAN_SAO.sqlite`. Công cụ từ chối ghi đè DB đã có. Kiểm tra lịch sử bằng môi trường thử riêng trước khi đổi đường dẫn DB của app. Không phục hồi chồng lên dữ liệu đang chạy.
+
+### Quản lý cập nhật qua SSH
+
+Chạy từng lệnh trên VPS bằng tài khoản quản trị.
+
+| Việc cần làm | Lệnh |
+|---|---|
+| Xem lần kiểm tra tiếp theo | `systemctl list-timers topdownflag-update.timer --no-pager` |
+| Xem kết quả các lần cập nhật | `journalctl -u topdownflag-update.service -n 40 --no-pager` |
+| Kiểm tra bản mới ngay | `systemctl start topdownflag-update.service` |
+| Tạm dừng lịch, để lượt đang chạy hoàn tất | `systemctl disable --now topdownflag-update.timer` |
+| Bật lịch lại | `systemctl enable --now topdownflag-update.timer` |
+
+Khi chuyển VPS, chuẩn bị ứng dụng đang chạy khỏe trong `/opt/topdownflag/deploy`, kiểm tra đúng repo công khai và mã cài đặt rồi chạy `python3 /opt/topdownflag/deploy/auto_update.py --install` một lần bằng root trên Ubuntu có systemd. Lệnh cài bản sao trong `/usr/local/libexec`, bật timer sau khi khởi động lại máy và chạy một lần ngay. Không cần cấp SSH cho GitHub. Giới hạn quyền ghi vào main cho thành viên đáng tin cậy vì mọi bản push vượt kiểm thử có thể lên máy chủ thật.
 
 ## 6. Kiểm thử và quyết định mở thử
 
